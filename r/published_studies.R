@@ -13,7 +13,10 @@ cat("dosresmeta", format(packageVersion("dosresmeta")), "\n")
 load_studies <- function(name) {
   data(list = name, package = "dosresmeta", envir = environment())
   d <- as.data.frame(get(name))
-  aliases <- c(logor = "logrr", peryears = "n", duration = "dose")
+  aliases <- c(
+    case = "cases", peryears = "n", logor = "logrr", se_logor = "se",
+    duration = "dose", bmi = "dose"
+  )
   for (old in names(aliases)) {
     if (!aliases[[old]] %in% names(d)) {
       names(d)[names(d) == old] <- aliases[[old]]
@@ -22,6 +25,7 @@ load_studies <- function(name) {
   if (is.null(d$id)) d$id <- 1
   if (is.null(d$type)) d$type <- c(ir_ex = "ir", ci_ex = "ci", cc_ex = "cc")[name]
   if (is.null(d$author)) d$author <- name
+  if (is.null(d$se)) d$se <- (log(d$ub) - log(d$lb)) / (2 * qnorm(0.975))
   d$type <- as.character(d$type)
   d$v <- ifelse(is.na(d$se), 0, d$se^2) # zero marks the reference group
   d$logrr[d$v == 0] <- 0
@@ -111,12 +115,15 @@ for (d in list(breast_cancer, colorectal_cancer)) {
   ))
 }
 
-# Section 3.2: every study with complete data in dosresmeta ----------------
+# Section 3.2: every published study with complete data in dosresmeta ------
 
+# The other data sets have no counts (coffee_mort_add), a continuous outcome
+# (ari), or simulated data (sim_os).
 datasets <- c(
-  "alcohol_crc", "alcohol_cvd", "alcohol_esoph", "alcohol_lc", "ci_ex",
-  "coffee_cancer", "coffee_cvd", "coffee_mort", "coffee_stroke", "fish_ra",
-  "ir_ex", "milk_mort", "oc_breast", "process_bc", "red_bc"
+  "alcohol_crc", "alcohol_cvd", "alcohol_esoph", "alcohol_lc", "bmi_rc",
+  "cc_ex", "ci_ex", "coffee_cancer", "coffee_cvd", "coffee_mort",
+  "coffee_stroke", "fish_ra", "ir_ex", "milk_mort", "milk_ov", "oc_breast",
+  "process_bc", "red_bc"
 )
 studies <- list()
 for (name in datasets) {
