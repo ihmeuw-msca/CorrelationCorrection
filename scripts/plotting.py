@@ -21,47 +21,44 @@ def save(figure, name: str) -> None:
     print(f"Saved {path}")
 
 
-def plot_matrices(panels: dict, name: str, label: str = "Covariance") -> None:
-    """Plot the entries below the diagonal of matrices on a shared scale."""
-    values = np.concatenate(
-        [matrix[np.tril_indices_from(matrix, -1)] for matrix in panels.values()]
-    )
-    # Start the scale at zero so that similar values get similar colors.
-    top = values.max()
-    exponent = int(np.floor(np.log10(top)))
-    decimals = max(0, 2 - exponent)
+def plot_matrices(panels: dict, name: str) -> None:
+    """Plot correlation matrices side by side, on a common scale from 0 to 1.
+
+    Values above one, which no correlation can take, are shown in red.
+    """
     figure, axes = plt.subplots(
         1,
         len(panels),
-        figsize=(4 * len(panels), 3.6),
+        figsize=(3.4 * len(panels), 3.2),
         squeeze=False,
         layout="constrained",
     )
+    colors = plt.get_cmap("Blues").with_extremes(over="#ec4647", bad="#efefef")
     for axis, (title, matrix) in zip(axes[0], panels.items()):
-        # The first row and last column are empty below the diagonal.
-        shown = np.ma.masked_where(
-            np.triu(np.ones_like(matrix, dtype=bool)), matrix
-        )[1:, :-1]
+        size = len(matrix)
+        shown = np.ma.masked_where(np.eye(size, dtype=bool), matrix)
         image = axis.pcolormesh(
-            shown, cmap="Blues", vmin=0, vmax=top, edgecolors="white", lw=2
+            shown, cmap=colors, vmin=0, vmax=1, edgecolors="white", lw=2
         )
-        for (row, column), value in np.ndenumerate(shown):
-            if row >= column:
+        for (row, column), value in np.ndenumerate(matrix):
+            if row != column:
                 axis.text(
                     column + 0.5,
                     row + 0.5,
-                    f"{value:.{decimals}f}",
+                    f"{value:.2f}",
                     ha="center",
                     va="center",
-                    color="white" if value > 0.6 * top else "#191919",
+                    color="white" if value > 0.6 else "#191919",
                 )
-        ticks = np.arange(len(shown)) + 0.5
-        axis.set_xticks(ticks, [f"Level {i + 1}" for i in range(len(shown))])
-        axis.set_yticks(ticks, [f"Level {i + 2}" for i in range(len(shown))])
+        ticks = np.arange(size) + 0.5
+        axis.set_xticks(ticks, range(1, size + 1))
+        axis.set_yticks(ticks, range(1, size + 1))
         axis.tick_params(length=0)
         axis.spines[:].set_visible(False)
-        axis.set_title(title)
+        axis.set_title(title, fontsize=11)
+        axis.set_xlabel("Exposed group")
         axis.invert_yaxis()
         axis.set_aspect("equal")
-    figure.colorbar(image, ax=axes[0], label=label, shrink=0.8)
+    axes[0][0].set_ylabel("Exposed group")
+    figure.colorbar(image, ax=axes[0], label="Correlation", shrink=0.8)
     save(figure, name)

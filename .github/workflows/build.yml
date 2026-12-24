@@ -24,8 +24,8 @@ jobs:
       run: pytest --cov=correlation_correction --cov-report=term-missing
     - name: Run the paper scripts
       run: |
-        python scripts/canonical_examples.py
-        python scripts/failure_modes.py
+        python scripts/correlation_figures.py
+        python scripts/relative_risk_solutions.py
         python scripts/simulation.py --realizations 5
 
   r:
@@ -46,4 +46,4 @@ jobs:
       run: |
         export RETICULATE_PYTHON="$(which python)"
         Rscript r/example.R
-        Rscript r/dosresmeta_comparison.R
+        Rscript r/published_studies.R

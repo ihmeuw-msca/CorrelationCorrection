@@ -55,9 +55,19 @@ fit_hamling <- function(log_ratio, variance, p, z, measure = "OR") {
     stop("No valid table matches these relative risks, variances, p and z.")
   }
   if (length(solutions) > 1) {
+    reference <- vapply(solutions, function(fit) {
+      noncases <- fit$noncases[1]
+      if (measure == "OR") {
+        sprintf("%.4g cases, %.4g non-cases", fit$cases[1], noncases)
+      } else {
+        sprintf("%.4g cases, %.4g subjects", fit$cases[1], fit$cases[1] + noncases)
+      }
+    }, "")
     warning(
-      length(solutions), " tables match the inputs. Returning the one with ",
-      "the lowest reference risk; see hamling_solutions() for all of them."
+      length(solutions), " tables match the inputs. Returning the first, ",
+      "which has the lowest reference risk. Compare the reference groups with ",
+      "the study, and use hamling_solutions() to choose another:\n",
+      paste0("  ", seq_along(reference), ". ", reference, collapse = "\n")
     )
   }
   solutions[[1]]

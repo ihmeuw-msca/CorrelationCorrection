@@ -1,4 +1,4 @@
-"""Figures 5-6: distance from the oracle in simulated studies (Section 3.4).
+"""Table 6: distance from the oracle in simulated studies (Section 3.4).
 
 Each realization simulates individuals, fits the covariate-adjusted logistic
 regression, and rebuilds its covariance matrix from summary data only.
@@ -7,9 +7,7 @@ regression, and rebuilds its covariance matrix from summary data only.
 import argparse
 from dataclasses import dataclass
 
-import matplotlib.pyplot as plt
 import numpy as np
-from plotting import plot_matrices, save
 from scipy.special import expit
 
 from correlation_correction import PseudoCounts, fit_gl, fit_hamling, gls_slope
@@ -78,64 +76,41 @@ def simulate(scenario: Scenario, rng: np.random.Generator):
     return [matrices[m] for m in METHODS], slopes
 
 
+def to_correlation(covariance):
+    scale = np.sqrt(np.diagonal(covariance, axis1=-2, axis2=-1))
+    return covariance / (scale[..., :, None] * scale[..., None, :])
+
+
 def run(name: str, realizations: int, seed: int) -> None:
     rng = np.random.default_rng(seed)
     results = [simulate(SCENARIOS[name], rng) for _ in range(realizations)]
     matrices = np.array([result[0] for result in results])
     slopes = np.array([result[1] for result in results])
-    error = np.abs(matrices - matrices[:, :1]).mean(axis=0)
 
-    print(f"\nScenario: {name}, {SCENARIOS[name]}")
-    print("Mean absolute error x 1e5, then slope mean and SD, variance mean")
-    print("and SD x 1e5, and coverage of 95% intervals")
-    print(
-        f"{'':9s}{'(1,2)':>8s}{'(1,3)':>8s}{'(2,3)':>8s}"
-        f"{'slope':>9s}{'SD':>8s}{'variance':>10s}{'SD':>8s}{'cover':>7s}"
-    )
-    mean, spread = slopes.mean(axis=0), slopes.std(axis=0, ddof=1)
+    correlations = to_correlation(matrices)
+    pairs = np.triu_indices(3, 1)
+    error = np.abs(correlations - correlations[:, :1])[:, :, pairs[0], pairs[1]]
     covered = np.abs(slopes[..., 0] - SLOPE) < 1.96 * np.sqrt(slopes[..., 1])
+    columns = {
+        "Corr.": correlations[:, :, pairs[0], pairs[1]].mean(axis=(0, 2)),
+        "Error": error.mean(axis=(0, 2)),
+        "Slope": slopes[..., 0].mean(axis=0),
+        "SD": slopes[..., 0].std(axis=0, ddof=1),
+        "SE": np.sqrt(slopes[..., 1]).mean(axis=0),
+        "Cover": covered.mean(axis=0),
+    }
+    print(f"\nScenario: {name}, {SCENARIOS[name]}")
+    print("Mean correlation, its mean absolute error, slope mean and SD,")
+    print("mean standard error, and coverage of 95% intervals")
+    print(f"{'':9s}" + "".join(f"{column:>9s}" for column in columns))
     for i, method in enumerate(METHODS):
-        entries = "".join(
-            f"{1e5 * error[i][pair]:8.2f}" for pair in ((0, 1), (0, 2), (1, 2))
-        )
-        print(
-            f"{method:9s}{entries}{mean[i, 0]:9.4f}{spread[i, 0]:8.4f}"
-            f"{1e5 * mean[i, 1]:10.3f}{1e5 * spread[i, 1]:8.3f}"
-            f"{covered[:, i].mean():7.3f}"
-        )
-
-    plot_matrices(
-        {m: error[METHODS.index(m)] for m in ("GL", "Hamling", "Crude")},
-        f"MAE_cov_mat_{name}",
-        label="Mean absolute error",
-    )
-    figure, axes = plt.subplots(
-        1, 2, figsize=(9, 3), sharey=True, layout="constrained"
-    )
-    titles = ("Slope estimate", "Variance estimate")
-    for column, (axis, title) in enumerate(zip(axes, titles)):
-        axis.errorbar(
-            mean[:, column],
-            METHODS,
-            xerr=spread[:, column],
-            fmt="o",
-            capsize=4,
-            color="#257de0",
-        )
-        axis.set_xlabel(f"{title} (mean ± 1 SD)")
-        axis.locator_params(axis="x", nbins=6)
-        axis.grid(axis="x", color="#e5e5e5")
-        axis.set_axisbelow(True)
-        axis.spines[["top", "right", "left"]].set_visible(False)
-        axis.tick_params(axis="y", length=0)
-    axes[0].axvline(SLOPE, color="#666666", ls="--", lw=1)
-    axes[0].invert_yaxis()
-    save(figure, f"sim_results_{name}")
+        row = "".join(f"{values[i]:9.4f}" for values in columns.values())
+        print(f"{method:9s}{row}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--realizations", type=int, default=500)
+    parser.add_argument("--realizations", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=0)
     arguments = parser.parse_args()
     for scenario in SCENARIOS:

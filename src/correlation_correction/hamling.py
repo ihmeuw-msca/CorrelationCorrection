@@ -62,9 +62,16 @@ def fit_hamling(
             "No valid table matches these relative risks, variances, p and z."
         )
     if len(solutions) > 1:
+        listing = "\n".join(
+            f"  {i}. {fit.cases[0]:.4g} cases, {fit.denominator[0]:.4g} "
+            f"{'non-cases' if measure == 'OR' else 'subjects'}"
+            for i, fit in enumerate(solutions, start=1)
+        )
         warnings.warn(
-            f"{len(solutions)} tables match the inputs. Returning the one with "
-            "the lowest reference risk; see hamling_solutions for all of them.",
+            f"{len(solutions)} tables match the inputs. Returning the first, "
+            "which has the lowest reference risk. Compare the reference "
+            f"groups with the study, and use hamling_solutions to choose "
+            f"another:\n{listing}",
             stacklevel=2,
         )
     return solutions[0]

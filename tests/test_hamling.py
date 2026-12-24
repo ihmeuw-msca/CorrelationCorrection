@@ -94,8 +94,11 @@ def test_relative_risks_with_two_solutions():
     assert len(solutions) == 2
     correlations = [fit.correlation()[0, 1] for fit in solutions]
     assert_allclose(sorted(correlations), [0.04, 0.30], atol=0.005)
-    with pytest.warns(UserWarning, match="2 tables match"):
+    with pytest.warns(UserWarning, match="2 tables match") as record:
         fit = fit_hamling(*summaries(table))
+    message = str(record[0].message)
+    assert "1. 100 cases, 200 subjects" in message
+    assert "2. 34.46 cases, 35.18 subjects" in message
     assert_allclose(fit.cases, solutions[0].cases)
 
 

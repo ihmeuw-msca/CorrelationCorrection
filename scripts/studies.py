@@ -1,8 +1,7 @@
 """Published studies used in the paper, reference group first.
 
-The data are from the R package dosresmeta: ``cc_ex`` (odds ratios),
-``alcohol_crc`` with id "atm" (relative risks), and the first study of
-``alcohol_cvd`` (treated as odds ratios).
+The data are from the R package dosresmeta: ``cc_ex`` (odds ratios) and
+``alcohol_crc`` with id "atm" (relative risks).
 """
 
 from dataclasses import dataclass
@@ -48,13 +47,4 @@ ALCOHOL_COLORECTAL_CANCER = Study(
     log_ratio=np.array([-0.41673, -0.39555, -0.48842, -0.27903, 0.20232]),
     variance=np.square([0.2510976, 0.2456013, 0.2633819, 0.3208115, 0.2861643]),
     measure="RR",
-)
-
-ALCOHOL_CARDIOVASCULAR = Study(
-    exposure=np.array([0, 9.06, 27, 45, 64.8]),
-    cases=np.array([126.0, 61, 69, 22, 19]),
-    subjects=np.array([414.0, 261, 228, 44, 34]),
-    log_ratio=np.array([-0.2231435, -0.0001, 0.5306283, 0.8754687]),
-    variance=np.square([0.2233380, 0.2337519, 0.3765137, 0.4440046]),
-    measure="OR",
 )

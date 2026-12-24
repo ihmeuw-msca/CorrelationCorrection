@@ -10,7 +10,7 @@ In a dose-response study, the log odds ratios (ORs) or log relative risks (RRs) 
 | Greenland and Longnecker (`fit_gl`) | subjects per group, total cases | ORs: always one. RRs: at most one |
 | Hamling et al. (`fit_hamling`) | variances, `p`, `z` | ORs: always at least one. RRs: none, one or several |
 
-Neither method needs starting values, and the counts are always positive. If no valid table exists, the functions raise an error. If several exist, `fit_hamling` warns, and `hamling_solutions` returns all of them.
+Neither method needs starting values, and the counts are always positive. If no valid table exists, the functions raise an error. If several exist, `fit_hamling` warns and lists the reference group of each, to compare with the study, and `hamling_solutions` returns all of them.
 
 ## Installation
 
@@ -66,18 +66,19 @@ covariance_matrix(fit, c(0.0542, 0.0563, 0.0563))
 
 `py_require` needs reticulate 1.41 or later. To use a Python environment that already has the package, set `RETICULATE_PYTHON` to its Python instead.
 
-[`r/example.R`](r/example.R) is a complete example, including how to pass the covariance matrix to `dosresmeta`. [`r/dosresmeta_comparison.R`](r/dosresmeta_comparison.R) shows inputs for which the solvers in `dosresmeta` fail.
+[`r/example.R`](r/example.R) is a complete example, including how to pass the covariance matrix to `dosresmeta`. [`r/published_studies.R`](r/published_studies.R) compares the two packages on every study with complete data in `dosresmeta`, including three for which its Hamling solver returns negative counts.
 
 ## Results in the paper
 
 ```
 pip install -e ".[paper]"
-python scripts/canonical_examples.py  # Tables 2-5, Figures 1-2
-python scripts/failure_modes.py       # Table 6, Figures 3-4, example without solution
-python scripts/simulation.py          # Figures 5-6
+Rscript r/published_studies.R              # Tables 2-4 (needs the R package dosresmeta)
+python scripts/correlation_figures.py      # Figures 1-2
+python scripts/relative_risk_solutions.py  # Table 5, Figure 3
+python scripts/simulation.py               # Table 6
 ```
 
-Tables are printed, and figures are saved in `scripts/output`. All scripts together take under a minute.
+Tables are printed, and figures are saved in `scripts/output`. All scripts together take about a minute.
 
 ## Development
 
