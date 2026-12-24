@@ -1,9 +1,13 @@
 # Sections 3.1 and 3.2 of the paper: the package dosresmeta and our solvers on
-# published studies. Requires dosresmeta (tested with 2.2.0). Run from the top
-# folder of the repository: Rscript r/published_studies.R
+# published studies. Run from the top folder of the repository:
+# Rscript r/published_studies.R
+#
+# Requires dosresmeta (tested with the CRAN release 2.2.0). Its own code and
+# default settings are used throughout, also to estimate every slope.
 
 suppressMessages(library(dosresmeta))
 source("r/correlation_correction.R")
+cat("dosresmeta", format(packageVersion("dosresmeta")), "\n")
 
 # Load a data set of dosresmeta with common column names, one row per group.
 load_studies <- function(name) {
@@ -26,17 +30,20 @@ load_studies <- function(name) {
 }
 
 # Both methods in both implementations, for one study with the reference first.
-# Person-time (type "ir") is treated as the number of subjects.
 compare <- function(d) {
   measure <- if (d$type[1] == "cc") "OR" else "RR"
-  total <- if (measure == "OR") d$n - d$cases else d$n
+  # For incidence rates (type "ir") person-time takes the place of subjects. The
+  # variance of a log rate ratio does not depend on it, so we express it in very
+  # small units, which removes its reciprocals from the formulas.
+  subjects <- if (d$type[1] == "ir") d$n * 1e8 else d$n
+  total <- if (measure == "OR") subjects - d$cases else subjects
   p <- total[1] / sum(total)
   z <- sum(total) / sum(d$cases)
   y <- d$logrr[-1]
   v <- d$v[-1]
   solutions <- hamling_solutions(y, v, p, z, measure)
   list(
-    solved_gl = fit_gl(y, d$n, sum(d$cases), measure),
+    solved_gl = fit_gl(y, subjects, sum(d$cases), measure),
     solved_hamling = solutions[[1]],
     solutions = length(solutions),
     gl = grl(logrr, v, cases, n, type, data = d),
@@ -45,10 +52,24 @@ compare <- function(d) {
     hamling_covariance = covar.logrr(
       cases, n, logrr, v, type, data = d, covariance = "hamling"
     ),
-    # The reference variance at the starting value of dosresmeta.
-    bad_start = 1 / d$cases[1] +
-      (if (measure == "OR") 1 else -1) / total[1] >= min(v)
+    # Whether dosresmeta has negative counts already at its starting value.
+    bad_start = min(
+      dosresmeta:::est.ps.h(c(d$cases[1], d$n[1]), d$v, d$logrr, d$type)
+    ) < 0
   )
+}
+
+# Slope and standard error from dosresmeta, or NA if it stops with an error.
+estimate_slope <- function(d, ...) {
+  model <- tryCatch(
+    dosresmeta(
+      logrr ~ dose, id = study, type = type, cases = cases, n = n,
+      se = sqrt(v), data = d, ...
+    ),
+    error = function(e) NULL
+  )
+  if (is.null(model)) return(c(slope = NA, se = NA))
+  c(slope = coef(model)[[1]], se = sqrt(vcov(model)[[1]]))
 }
 
 to_correlation <- function(covariance) {
@@ -59,29 +80,34 @@ largest <- function(correlation) max(correlation[upper.tri(correlation)])
 # Section 3.1: two standard examples --------------------------------------
 
 breast_cancer <- data.frame(
-  type = "cc", dose = c(0, 2, 6, 11), cases = c(165, 74, 90, 122),
-  n = c(337, 167, 186, 212), logrr = log(c(1, 0.80, 1.16, 1.57)),
-  v = c(0, 0.0542, 0.0563, 0.0563)
+  study = "breast cancer", type = "cc", dose = c(0, 2, 6, 11),
+  cases = c(165, 74, 90, 122), n = c(337, 167, 186, 212),
+  logrr = log(c(1, 0.80, 1.16, 1.57)), v = c(0, 0.0542, 0.0563, 0.0563)
 )
 colorectal_cancer <- load_studies("alcohol_crc")
 colorectal_cancer <- subset(colorectal_cancer, study == "alcohol_crc atm")
 
 for (d in list(breast_cancer, colorectal_cancer)) {
   fit <- compare(d)
-  row <- function(cases, covariance) {
-    slope <- gls_slope(d$dose[-1] - d$dose[1], d$logrr[-1], covariance)
-    c(cases = round(as.numeric(cases), 2), signif(slope, 4))
+  row <- function(cases, ...) {
+    slope <- estimate_slope(d, ...)
+    c(
+      cases = round(as.numeric(cases), 2), slope = signif(slope[["slope"]], 4),
+      variance = signif(slope[["se"]]^2, 4)
+    )
   }
-  v <- d$v[-1]
+  ours <- function(fit) {
+    row(
+      fit$cases, covariance = "user", Slist = covariance_matrix(fit, d$v[-1])
+    )
+  }
   cat("\nTable 2, type", d$type[1], "\n")
   print(rbind(
-    Unadjusted = row(NA * d$cases, diag(v)),
-    "GL, dosresmeta" = row(fit$gl[, 1], fit$gl_covariance),
-    "GL, new" = row(fit$solved_gl$cases, covariance_matrix(fit$solved_gl, v)),
-    "Hamling, dosresmeta" = row(fit$hamling[, 1], fit$hamling_covariance),
-    "Hamling, new" = row(
-      fit$solved_hamling$cases, covariance_matrix(fit$solved_hamling, v)
-    )
+    Independent = row(NA * d$cases, covariance = "indep"),
+    "GL, dosresmeta" = row(fit$gl[, 1], covariance = "gl"),
+    "GL, new" = ours(fit$solved_gl),
+    "Hamling, dosresmeta" = row(fit$hamling[, 1], covariance = "h"),
+    "Hamling, new" = ours(fit$solved_hamling)
   ))
 }
 
@@ -99,9 +125,7 @@ for (name in datasets) {
     study <- study[order(study$v != 0), ] # reference first
     numbers <- study[c("cases", "n", "logrr", "v")]
     if (anyNA(numbers) || sum(study$v == 0) != 1 || nrow(study) < 3) next
-    # Some studies appear in several data sets. Keep the first copy.
-    key <- paste(signif(unlist(numbers), 6), collapse = " ")
-    if (is.null(studies[[key]])) studies[[key]] <- study
+    studies[[study$study[1]]] <- study
   }
 }
 fits <- lapply(studies, compare)
@@ -109,7 +133,7 @@ get_each <- function(f) unname(mapply(f, studies, fits))
 
 type <- get_each(function(d, fit) d$type[1])
 negative <- get_each(function(d, fit) min(fit$hamling) <= 0)
-cat("\nDistinct studies by type\n")
+cat("\nStudies by type\n")
 print(addmargins(table(type)))
 cat("Largest number of Hamling solutions:")
 cat(max(get_each(function(d, fit) fit$solutions)), "\n")
@@ -118,20 +142,23 @@ cat(sum(get_each(function(d, fit) fit$bad_start)), "studies\n")
 cat("Negative counts from dosresmeta Hamling:", sum(negative), "studies\n")
 
 difference <- data.frame(
-  gl = get_each(function(d, fit) {
+  gl_cases = get_each(function(d, fit) {
     max(abs(fit$gl[, 1] / fit$solved_gl$cases - 1))
   }),
-  hamling = get_each(function(d, fit) {
+  hamling_cases = get_each(function(d, fit) {
     max(abs(fit$hamling[, 1] / fit$solved_hamling$cases - 1))
   }),
-  # How far the RRs of the dosresmeta GL counts are from the reported RRs.
-  gl_ratio = get_each(function(d, fit) {
-    total <- fit$gl[, 2] - (d$type[1] == "cc") * fit$gl[, 1]
-    ratio <- fit$gl[, 1] / total
-    max(abs(ratio / ratio[1] / exp(d$logrr) - 1))
+  gl_correlation = get_each(function(d, fit) {
+    max(abs(to_correlation(fit$gl_covariance) - fit$solved_gl$correlation))
+  }),
+  hamling_correlation = get_each(function(d, fit) {
+    max(abs(
+      to_correlation(fit$hamling_covariance) - fit$solved_hamling$correlation
+    ))
   })
 )
-cat("\nLargest relative differences where dosresmeta gives positive counts\n")
+cat("\nLargest differences where dosresmeta gives positive counts:")
+cat(" relative for\ncases, absolute for correlations\n")
 print(
   aggregate(difference[!negative, ], list(type = type[!negative]), max),
   digits = 2
@@ -173,17 +200,6 @@ write.csv(
 cat("\nTable 4. Pooled slopes\n")
 for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
   d <- load_studies(name)
-  pool <- function(...) {
-    model <- tryCatch(
-      dosresmeta(
-        logrr ~ dose, id = study, type = type, cases = cases, n = n,
-        se = sqrt(v), data = d, ...
-      ),
-      error = function(e) NULL
-    )
-    if (is.null(model)) return(c(slope = NA, se = NA, tau = NA))
-    c(slope = coef(model)[[1]], se = sqrt(vcov(model)), tau = sqrt(model$Psi))
-  }
   covariances <- function(method) {
     lapply(split(d, factor(d$study, unique(d$study))), function(study) {
       ordered <- study[order(study$v != 0), ]
@@ -191,12 +207,14 @@ for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
     })
   }
   result <- rbind(
-    Independent = pool(covariance = "indep"),
-    "GL, dosresmeta" = pool(covariance = "gl"),
-    "GL, new" = pool(covariance = "user", Slist = covariances("solved_gl")),
-    "Hamling, dosresmeta" = pool(covariance = "h"),
-    "Hamling, new" = pool(
-      covariance = "user", Slist = covariances("solved_hamling")
+    Independent = estimate_slope(d, covariance = "indep"),
+    "GL, dosresmeta" = estimate_slope(d, covariance = "gl"),
+    "GL, new" = estimate_slope(
+      d, covariance = "user", Slist = covariances("solved_gl")
+    ),
+    "Hamling, dosresmeta" = estimate_slope(d, covariance = "h"),
+    "Hamling, new" = estimate_slope(
+      d, covariance = "user", Slist = covariances("solved_hamling")
     )
   )
   cat(name, "with", length(unique(d$study)), "studies (NA: error)\n")

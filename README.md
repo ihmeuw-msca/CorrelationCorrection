@@ -12,6 +12,8 @@ In a dose-response study, the log odds ratios (ORs) or log relative risks (RRs) 
 
 Neither method needs starting values, and the counts are always positive. If no valid table exists, the functions raise an error. If several exist, `fit_hamling` warns and lists the reference group of each, to compare with the study, and `hamling_solutions` returns all of them.
 
+For incidence rate ratios, use `"RR"` with person-time in place of subjects. The variance of a log rate ratio does not depend on person-time, so give it in very small units, for example by multiplying by `1e8`.
+
 ## Installation
 
 ```

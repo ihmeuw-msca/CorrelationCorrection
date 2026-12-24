@@ -1,7 +1,7 @@
 """Published studies used in the paper, reference group first.
 
 The data are from the R package dosresmeta: ``cc_ex`` (odds ratios) and
-``alcohol_crc`` with id "atm" (relative risks).
+``alcohol_crc`` with id "atm" (incidence rate ratios).
 """
 
 from dataclasses import dataclass
@@ -41,9 +41,10 @@ ALCOHOL_BREAST_CANCER = Study(
 ALCOHOL_COLORECTAL_CANCER = Study(
     exposure=np.array([0, 1.8286, 9.1992, 22.8571, 35.6667, 58.4257]),
     cases=np.array([28.0, 38, 43, 32, 16, 27]),
-    subjects=np.array(
-        [22185.73, 43030.54, 53088.96, 45348.09, 19790.79, 19919.85]
-    ),
+    # Person-time takes the place of subjects for incidence rates. The variance
+    # of a log rate ratio does not depend on it, so it is in very small units.
+    subjects=1e8
+    * np.array([22185.73, 43030.54, 53088.96, 45348.09, 19790.79, 19919.85]),
     log_ratio=np.array([-0.41673, -0.39555, -0.48842, -0.27903, 0.20232]),
     variance=np.square([0.2510976, 0.2456013, 0.2633819, 0.3208115, 0.2861643]),
     measure="RR",
