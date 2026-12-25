@@ -1,4 +1,4 @@
-# Table 6, last rows: the Hamling method of dosresmeta on the simulated studies
+# Table 7, last rows: the Hamling method of dosresmeta on the simulated studies
 # (Section 3.4). Run from the top folder of the repository, after
 # scripts/simulation.py: Rscript r/simulated_studies.R
 

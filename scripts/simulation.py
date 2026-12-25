@@ -1,4 +1,4 @@
-"""Tables 6 and 9 and Figure 4: simulated studies (Sections 3.4-3.5).
+"""Tables 7 and 10 and Figure 5: simulated studies (Sections 3.4-3.5).
 
 Each study simulates individuals, fits the covariate-adjusted logistic
 regression, and rebuilds the covariance matrix of its log odds ratios from
@@ -61,12 +61,11 @@ def fit_logistic(matrix, outcome, beta):
     return None
 
 
-def simulate_study(design: Design, rng: np.random.Generator):
-    """Simulate one study, and estimate its slope with each method.
+def simulate_groups(design: Design, rng: np.random.Generator):
+    """Simulate the individuals of one study, and fit the adjusted regression.
 
-    Returns the summary data (cases, subjects, log odds ratios and variances,
-    with zeros for the reference group), the slope and its variance for each
-    method, and the mean correlation for each method.
+    Returns the cases and subjects of each group, and the log odds ratios of the
+    exposed groups with their covariance matrix.
     """
     size, others = design.size, (1 - design.share) / 3
     beta_y, beta_w = CONFOUNDING[design.confounding]
@@ -81,11 +80,20 @@ def simulate_study(design: Design, rng: np.random.Generator):
         truth = np.array([*slope * LEVELS[1:], -0.1, beta_y, -0.05, beta_w])
         outcome = rng.random(size) < expit(matrix @ truth)
         fit = fit_logistic(matrix, outcome, truth)
-    log_ratio, oracle = fit[0][:3], fit[1][:3, :3]
-    variance = np.diag(oracle)
-
     subjects = np.bincount(x, minlength=4)
     cases = np.bincount(x, weights=outcome, minlength=4)
+    return cases, subjects, fit[0][:3], fit[1][:3, :3]
+
+
+def simulate_study(design: Design, rng: np.random.Generator):
+    """Simulate one study, and estimate its slope with each method.
+
+    Returns the summary data (cases, subjects, log odds ratios and variances,
+    with zeros for the reference group), the slope and its variance for each
+    method, and the mean correlation for each method.
+    """
+    cases, subjects, log_ratio, oracle = simulate_groups(design, rng)
+    variance = np.diag(oracle)
     crude = PseudoCounts(cases, subjects - cases, "OR")
     gl = fit_gl(log_ratio, subjects, cases.sum())
     hamling = fit_hamling(log_ratio, variance, crude.p, crude.z)
@@ -168,10 +176,10 @@ def coverage(estimates, errors) -> float:
 
 
 def single_studies(count: int, pool: ProcessPoolExecutor) -> None:
-    """Print Table 6, and save studies for r/simulated_studies.R."""
+    """Print Table 7, and save studies for r/simulated_studies.R."""
     designs = [Design(c, share) for c in CONFOUNDING for share in SHARES]
     studies = simulate(designs, count, pool)
-    print("\nTable 6. Coverage of 95% intervals for the slope of one study.")
+    print("\nTable 7. Coverage of 95% intervals for the slope of one study.")
     print("Below: mean correlation, and the mean slope, its SD, and mean SE")
     for measure in ("coverage", "correlation", "slope", "SD", "SE"):
         print(f"\n{measure:12s}", end="")
@@ -209,13 +217,15 @@ def single_studies(count: int, pool: ProcessPoolExecutor) -> None:
 
 
 def meta_analyses(count: int, pool: ProcessPoolExecutor) -> None:
-    """Print Table 9 and draw Figure 4."""
+    """Print Table 10 and draw Figure 5."""
     settings = [(size, h) for size in SIZES for h in HETEROGENEITY]
     results = {}
     for confounding, share in (("mild", 0.25), ("strong", 0.02)):
         designs = [Design(confounding, share, *setting) for setting in settings]
         studies = simulate(designs, count, pool)
-        print(f"\nTable 9. {confounding} confounding, {share:.0%} in reference")
+        print(
+            f"\nTable 10. {confounding} confounding, {share:.0%} in reference"
+        )
         print("Coverage, median estimated heterogeneity, and variance of the")
         print("pooled slope relative to the oracle")
         print(f"{'size':>6s}{'SD':>5s}{'number':>7s}  ", end="")
@@ -246,7 +256,7 @@ def meta_analyses(count: int, pool: ProcessPoolExecutor) -> None:
 
 
 def plot_meta_analyses(results: dict) -> None:
-    """Coverage and heterogeneity against the number of studies (Figure 4)."""
+    """Coverage and heterogeneity against the number of studies (Figure 5)."""
     styles = {
         "Oracle": ("#b4b4b4", "o", 6),
         "Hamling": ("#257de0", "o", 2),
