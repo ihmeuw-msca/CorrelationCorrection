@@ -1,4 +1,5 @@
-# Published studies in the package dosresmeta, for the other scripts.
+# Published studies for the other scripts, one data frame per study with the
+# reference group first: from the package dosresmeta and from the folder data.
 
 # Load a data set of dosresmeta with common column names, one row per group.
 load_studies <- function(name) {
@@ -45,6 +46,33 @@ published_studies <- function() {
     }
   }
   studies
+}
+
+# The data sets in data/published_covariances.csv, in the same format. There the
+# reference group has an interval of its own, so the variance of a log ratio is
+# the sum of two group variances, and the variance of the reference group is the
+# covariance that all log ratios share. That covariance is in the column
+# "shared", and the exposure is the position of the group in the table. Other
+# files with these columns can have a column "dose" instead of "position", and no
+# interval for the reference group. The level of the intervals is 95 by default.
+read_studies <- function(file = "data/published_covariances.csv") {
+  d <- read.csv(file, encoding = "UTF-8")
+  if (is.null(d$level)) d$level <- 95
+  if (is.null(d$dose)) d$dose <- d$position
+  z <- qnorm(0.5 + d$level / 200)
+  d$v <- ((log(d$upper) - log(d$lower)) / (2 * z))^2
+  d$logrr <- log(d$estimate)
+  lapply(split(d, factor(d$id, unique(d$id))), function(study) {
+    study$study <- study$id
+    study$author <- study$pmcid
+    study$shared <- study$v[1]
+    if (is.na(study$v[1])) study$v[1] <- 0
+    study$v <- c(0, study$v[-1] + study$v[1])
+    study[c(
+      "study", "author", "exposure", "outcome", "type", "dose", "cases", "n",
+      "logrr", "v", "shared"
+    )]
+  })
 }
 
 # Our two solvers for one study with the reference first. The estimates and

@@ -2,27 +2,39 @@
 # published studies. Run from the top folder of the repository:
 # Rscript r/published_studies.R
 #
+# The paper has a third collection, whose data are not in this repository. Files
+# with more data sets, in the format of data/published_covariances.csv, can be
+# given as arguments.
+#
 # Requires dosresmeta (tested with the CRAN release 2.2.0). Its own code and
-# default settings are used throughout, also to estimate every slope.
+# default settings are used throughout, also to estimate the pooled slopes.
 
 suppressMessages(library(dosresmeta))
 source("r/correlation_correction.R")
 source("r/studies.R")
 cat("dosresmeta", format(packageVersion("dosresmeta")), "\n")
+options(width = 120)
+
+# The value of an expression, or NULL if it stops with an error.
+attempt <- function(expr) {
+  tryCatch(suppressWarnings(expr), error = function(e) NULL)
+}
 
 # Both methods in both implementations, for one study with the reference first.
+# A result is NULL if there is none.
 compare <- function(d) {
   solutions <- solve_hamling(d)
+  covariance <- function(method) {
+    attempt(covar.logrr(cases, n, logrr, v, type, data = d, covariance = method))
+  }
   list(
-    solved_gl = solve_gl(d),
-    solved_hamling = solutions[[1]],
+    solved_gl = attempt(solve_gl(d)),
+    solved_hamling = if (length(solutions) > 0) solutions[[1]],
     solutions = length(solutions),
-    gl = grl(logrr, v, cases, n, type, data = d),
-    hamling = hamling(logrr, v, cases, n, type, data = d),
-    gl_covariance = covar.logrr(cases, n, logrr, v, type, data = d),
-    hamling_covariance = covar.logrr(
-      cases, n, logrr, v, type, data = d, covariance = "hamling"
-    ),
+    gl = attempt(grl(logrr, v, cases, n, type, data = d)),
+    hamling = attempt(hamling(logrr, v, cases, n, type, data = d)),
+    gl_covariance = covariance("gl"),
+    hamling_covariance = covariance("hamling"),
     # Whether dosresmeta has negative counts already at its starting value.
     bad_start = min(
       dosresmeta:::est.ps.h(c(d$cases[1], d$n[1]), d$v, d$logrr, d$type)
@@ -77,86 +89,108 @@ for (d in list(breast_cancer, colorectal_cancer)) {
   ))
 }
 
-# Section 3.2: every published study with complete data in dosresmeta ------
+# Section 3.2: collections of published data sets --------------------------
 
-studies <- published_studies()
+files <- commandArgs(trailingOnly = TRUE)
+collections <- c(
+  list(
+    "dosresmeta" = published_studies(),
+    "Published covariance" = read_studies()
+  ),
+  lapply(setNames(files, basename(files)), read_studies)
+)
+studies <- unlist(unname(collections), recursive = FALSE)
+collection <- factor(
+  rep(names(collections), lengths(collections)), names(collections)
+)
 fits <- lapply(studies, compare)
 get_each <- function(f) unname(mapply(f, studies, fits))
 
 type <- get_each(function(d, fit) d$type[1])
-negative <- get_each(function(d, fit) min(fit$hamling) <= 0)
-cat("\nStudies by type\n")
-print(addmargins(table(type)))
+cat("\nTable 3. Data sets by type\n")
+print(addmargins(table(collection, type)))
+
+# The new solvers.
+solved <- get_each(function(d, fit) {
+  !is.null(fit$solved_gl) && !is.null(fit$solved_hamling)
+})
+cat("\nSolved by the new solvers:", sum(solved), "of", length(studies), "\n")
+cat("No valid table exists:", names(studies)[!solved], "\n")
 cat("Largest number of Hamling solutions:")
-cat(max(get_each(function(d, fit) fit$solutions)), "\n")
-cat("Starting value has a negative denominator:")
-cat(sum(get_each(function(d, fit) fit$bad_start)), "studies\n")
-cat("Negative counts from dosresmeta Hamling:", sum(negative), "studies\n")
-
-difference <- data.frame(
-  gl_cases = get_each(function(d, fit) {
-    max(abs(fit$gl[, 1] / fit$solved_gl$cases - 1))
-  }),
-  hamling_cases = get_each(function(d, fit) {
-    max(abs(fit$hamling[, 1] / fit$solved_hamling$cases - 1))
-  }),
-  gl_correlation = get_each(function(d, fit) {
-    max(abs(to_correlation(fit$gl_covariance) - fit$solved_gl$correlation))
-  }),
-  hamling_correlation = get_each(function(d, fit) {
-    max(abs(
-      to_correlation(fit$hamling_covariance) - fit$solved_hamling$correlation
-    ))
-  })
-)
-cat("\nLargest differences where dosresmeta gives positive counts:")
-cat(" relative for\ncases, absolute for correlations\n")
-print(
-  aggregate(difference[!negative, ], list(type = type[!negative]), max),
-  digits = 2
-)
-
-# How much the choice between GL and Hamling matters, with the new solvers.
-slope_error <- function(d, fit) {
-  slope <- gls_slope(
-    d$dose[-1] - d$dose[1], d$logrr[-1], covariance_matrix(fit, d$v[-1])
-  )
-  sqrt(slope[["variance"]])
-}
-between_methods <- get_each(function(d, fit) {
-  max(abs(fit$solved_gl$correlation - fit$solved_hamling$correlation))
-})
-error_ratio <- get_each(function(d, fit) {
-  slope_error(d, fit$solved_gl) / slope_error(d, fit$solved_hamling)
-})
-reference_share <- get_each(function(d, fit) d$n[1] / sum(d$n))
-cat("\nGL and Hamling: correlations differ by more than 0.1 in")
-cat("", sum(between_methods > 0.1), "studies\n")
-cat("Standard error of the slope, GL relative to Hamling\n")
-print(quantile(error_ratio, c(0, 0.05, 0.5, 0.95, 1)), digits = 3)
-cat("Studies with less than 5% and 10% of subjects in the reference group:")
-cat("", sum(reference_share < 0.05), sum(reference_share < 0.1), "\n")
-
-cat("\nTable 3. Studies with negative counts\n")
-failed <- which(negative)
+cat("", max(get_each(function(d, fit) fit$solutions)), "\n")
+d <- studies[[which(!solved)]]
+fit <- fits[[which(!solved)]]
+risk <- fit$gl[, 1] / d$n
+cat("What dosresmeta returns for it, without a warning\n")
 print(data.frame(
-  study = sapply(studies[failed], function(d) paste(d$study[1], d$author[1])),
-  smallest_count = sapply(fits[failed], function(f) min(f$hamling)),
-  largest_correlation = sapply(fits[failed], function(f) {
-    largest(to_correlation(f$hamling_covariance))
-  }),
-  solved = sapply(fits[failed], function(f) {
-    largest(f$solved_hamling$correlation)
-  }),
-  gl = sapply(fits[failed], function(f) largest(f$solved_gl$correlation)),
-  smallest_eigenvalue = sapply(fits[failed], function(f) {
-    min(eigen(f$hamling_covariance)$values)
-  }),
-  row.names = NULL
+  ratio = exp(d$logrr), subjects = d$n, gl_cases = fit$gl[, 1],
+  gl_ratio = risk / risk[1], hamling_cases = fit$hamling[, 1],
+  hamling_subjects = fit$hamling[, 2]
 ), digits = 3)
+undefined <- is.nan(fit$hamling_covariance)
+cat("Undefined Hamling correlations:", sum(undefined[upper.tri(undefined)]))
+cat("\n")
+
+# dosresmeta fails if it stops with an error, or if it returns a count that is
+# not positive or a correlation that is not below one.
+fails <- function(counts, covariance) {
+  if (is.null(counts) || any(counts <= 0)) return(TRUE)
+  correlation <- to_correlation(covariance)
+  !isTRUE(all(correlation[upper.tri(correlation)] < 1))
+}
+gl_fails <- get_each(function(d, fit) fails(fit$gl, fit$gl_covariance))
+hamling_fails <- get_each(function(d, fit) {
+  fails(fit$hamling, fit$hamling_covariance)
+})
+cat("Starting value of dosresmeta has a negative denominator:")
+cat("", sum(get_each(function(d, fit) fit$bad_start)), "data sets\n")
+
+cat("\nTable 4. Data sets with a valid table for which dosresmeta fails\n")
+table_4 <- function(failed, counts, covariance) {
+  do.call(rbind, lapply(which(failed & solved), function(i) {
+    d <- studies[[i]]
+    fit <- fits[[i]]
+    # Published covariances with a very short interval are too rounded to use.
+    k <- nrow(d) - 1
+    usable <- !is.null(d$shared) && !is.na(d$shared[1]) &&
+      2 * qnorm(0.975) * sqrt(d$shared[1]) >= 0.1
+    published <- if (usable) d$shared[1] + diag(d$v[-1] - d$shared[1], k)
+    top <- function(x) if (is.null(x)) NA else largest(x)
+    correlation <- function(x) if (!is.null(x)) to_correlation(x)
+    data.frame(
+      study = paste(d$study[1], d$author[1]),
+      smallest_count = if (is.null(fit[[counts]])) NA else min(fit[[counts]]),
+      dosresmeta = top(correlation(fit[[covariance]])),
+      new_hamling = largest(fit$solved_hamling$correlation),
+      new_gl = largest(fit$solved_gl$correlation),
+      published = top(correlation(published)),
+      smallest_eigenvalue = if (is.null(fit[[covariance]])) {
+        NA
+      } else {
+        min(eigen(fit[[covariance]])$values)
+      }
+    )
+  }))
+}
+cat("Hamling\n")
+print(
+  table_4(hamling_fails, "hamling", "hamling_covariance"),
+  digits = 3, row.names = FALSE
+)
+cat("GL (NA: error)\n")
+print(
+  table_4(gl_fails, "gl", "gl_covariance"),
+  digits = 3, row.names = FALSE
+)
+
+# The first Newton step of GL, which dosresmeta returns for a large tolerance.
+d <- studies[[which(gl_fails & solved)[1]]]
+step <- grl(logrr, v, cases, n, type, data = d, tol = Inf)
+cat("After the first step, the smallest numbers of cases and non-cases are")
+cat("", round(c(min(step[, 1]), min(d$n - step[, 1]))), "\n")
 
 # Matrices for Figure 2, which scripts/correlation_figures.py draws.
-paul <- fits[[which(get_each(function(d, fit) d$study[1]) == "oc_breast 17")]]
+paul <- fits[["oc_breast 17"]]
 dir.create("scripts/output", showWarnings = FALSE)
 write.csv(
   rbind(
@@ -168,18 +202,96 @@ write.csv(
   row.names = FALSE
 )
 
-# The meta-analyses that contain these studies ------------------------------
+# Differences between dosresmeta and the new solvers where both succeed.
+difference <- function(f, failed) {
+  values <- rep(NA, length(studies))
+  use <- which(solved & !failed)
+  values[use] <- mapply(f, studies[use], fits[use])
+  values
+}
+differences <- data.frame(
+  gl_cases = difference(function(d, fit) {
+    max(abs(fit$gl[, 1] / fit$solved_gl$cases - 1))
+  }, gl_fails),
+  hamling_cases = difference(function(d, fit) {
+    max(abs(fit$hamling[, 1] / fit$solved_hamling$cases - 1))
+  }, hamling_fails),
+  gl_correlation = difference(function(d, fit) {
+    max(abs(to_correlation(fit$gl_covariance) - fit$solved_gl$correlation))
+  }, gl_fails),
+  hamling_correlation = difference(function(d, fit) {
+    max(abs(
+      to_correlation(fit$hamling_covariance) - fit$solved_hamling$correlation
+    ))
+  }, hamling_fails)
+)
+cat("\nLargest differences where both succeed: relative for cases, absolute for")
+cat(" correlations\n")
+print(aggregate(differences, list(type = type), max, na.rm = TRUE), digits = 2)
+far <- pmax(differences$gl_correlation, differences$hamling_correlation) > 0.1
+cat("Correlations differ by more than 0.1:", names(studies)[which(far)], "\n")
 
-cat("\nTable 4. Pooled slopes\n")
-for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
-  d <- load_studies(name)
+# How much the choice between GL and Hamling matters, with the new solvers.
+# Slopes use the groups whose exposure is known.
+known <- function(d) which(!is.na(d$dose[-1]))
+has_slope <- function(d) {
+  !is.na(d$dose[1]) && length(known(d)) > 1 && !anyDuplicated(na.omit(d$dose))
+}
+slope_error <- function(d, fit) {
+  if (!has_slope(d)) return(NA)
+  use <- known(d)
+  slope <- gls_slope(
+    d$dose[-1][use] - d$dose[1], d$logrr[-1][use],
+    covariance_matrix(fit, d$v[-1])[use, use]
+  )
+  sqrt(slope[["variance"]])
+}
+between_methods <- difference(function(d, fit) {
+  max(abs(fit$solved_gl$correlation - fit$solved_hamling$correlation))
+}, FALSE)
+error_ratio <- difference(function(d, fit) {
+  slope_error(d, fit$solved_gl) / slope_error(d, fit$solved_hamling)
+}, FALSE)
+cat("\nGL and Hamling: correlations differ by more than 0.1\n")
+print(table(collection, between_methods > 0.1))
+cat("Standard error of the slope, GL relative to Hamling\n")
+quantiles <- function(x) quantile(x, c(0, 0.05, 0.5, 0.95, 1), na.rm = TRUE)
+print(rbind(
+  do.call(rbind, tapply(error_ratio, collection, quantiles)),
+  All = quantiles(error_ratio)
+), digits = 3)
+cat("Within 2%, 5% and 10%:")
+cat("", round(100 * sapply(c(0.02, 0.05, 0.1), function(x) {
+  mean(abs(error_ratio - 1) <= x, na.rm = TRUE)
+})), "percent of", sum(!is.na(error_ratio)), "\n")
+
+# The setting in which the simulations of Section 3.4 separate the methods.
+share <- get_each(function(d, fit) d$n[1] / sum(d$n))
+adjustment <- get_each(function(d, fit) {
+  crude <- log(d$cases) - log(if (d$type[1] == "cc") d$n - d$cases else d$n)
+  max(abs(d$logrr - (crude - crude[1])))
+})
+cat("\nLess than 5% and 10% of subjects in the reference group, and adjustment")
+cat(" that changes a log ratio by more than 0.5\n")
+print(aggregate(
+  data.frame(
+    under_5 = share < 0.05, under_10 = share < 0.1, strong = adjustment > 0.5,
+    strong_under_10 = share < 0.1 & adjustment > 0.5, data_sets = TRUE
+  ),
+  list(collection = collection), sum
+))
+
+# Pooled slopes ------------------------------------------------------------
+
+# A meta-analysis with each within-study covariance matrix.
+pool <- function(studies, fits) {
+  d <- do.call(rbind, studies)
   covariances <- function(method) {
-    lapply(split(d, factor(d$study, unique(d$study))), function(study) {
-      ordered <- study[order(study$v != 0), ]
-      covariance_matrix(compare(ordered)[[method]], ordered$v[-1])
-    })
+    Map(function(d, fit) {
+      covariance_matrix(fit[[method]], d$v[-1])
+    }, studies, fits)
   }
-  result <- rbind(
+  rbind(
     Independent = estimate_slope(d, covariance = "indep"),
     "GL, dosresmeta" = estimate_slope(d, covariance = "gl"),
     "GL, new" = estimate_slope(
@@ -190,24 +302,14 @@ for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
       d, covariance = "user", Slist = covariances("solved_hamling")
     )
   )
-  cat(name, "with", length(unique(d$study)), "studies (NA: error)\n")
-  print(signif(result, 3))
 }
 
-# GL with very few non-cases ------------------------------------------------
-
-d <- load_studies("alcohol_cvd")
-d <- subset(d, study == "alcohol_cvd 1")
-fails <- function(t) {
-  d$n <- d$cases + t
-  fit_gl(d$logrr[-1], d$n, sum(d$cases)) # stops if it fails
-  result <- try(suppressWarnings(
-    grl(logrr, v, cases, n, type, data = d)
-  ), silent = TRUE)
-  inherits(result, "try-error") || any(!is.finite(result))
+cat("\nTable 5. Pooled slopes (NA: error)\n")
+for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
+  use <- sub(" .*", "", names(studies)) == name
+  cat(name, "with", sum(use), "studies\n")
+  print(signif(pool(studies[use], fits[use]), 3))
 }
-cat("\nWith t non-cases per group, dosresmeta GL fails for t =")
-cat("", Filter(fails, 1:20), "\n")
 
 # Computing time -----------------------------------------------------------
 
@@ -217,8 +319,9 @@ solvers <- list(
   "Hamling, dosresmeta" = function(d) hamling(logrr, v, cases, n, type, data = d),
   "Hamling, new" = solve_hamling
 )
-cat("\nMilliseconds per study, including the calls from R to Python\n")
+timed <- studies[solved & !gl_fails]
+cat("\nMilliseconds per data set, including the calls from R to Python\n")
 print(sapply(solvers, function(solver) {
-  time <- system.time(for (i in 1:10) lapply(studies, solver))
-  round(1000 * time[["elapsed"]] / (10 * length(studies)), 2)
+  time <- system.time(for (i in 1:5) lapply(timed, solver))
+  round(1000 * time[["elapsed"]] / (5 * length(timed)), 2)
 }))
