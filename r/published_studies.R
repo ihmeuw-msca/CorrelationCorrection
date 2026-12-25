@@ -7,47 +7,14 @@
 
 suppressMessages(library(dosresmeta))
 source("r/correlation_correction.R")
+source("r/studies.R")
 cat("dosresmeta", format(packageVersion("dosresmeta")), "\n")
-
-# Load a data set of dosresmeta with common column names, one row per group.
-load_studies <- function(name) {
-  data(list = name, package = "dosresmeta", envir = environment())
-  d <- as.data.frame(get(name))
-  aliases <- c(
-    case = "cases", peryears = "n", logor = "logrr", se_logor = "se",
-    duration = "dose", bmi = "dose"
-  )
-  for (old in names(aliases)) {
-    if (!aliases[[old]] %in% names(d)) {
-      names(d)[names(d) == old] <- aliases[[old]]
-    }
-  }
-  if (is.null(d$id)) d$id <- 1
-  if (is.null(d$type)) d$type <- c(ir_ex = "ir", ci_ex = "ci", cc_ex = "cc")[name]
-  if (is.null(d$author)) d$author <- name
-  if (is.null(d$se)) d$se <- (log(d$ub) - log(d$lb)) / (2 * qnorm(0.975))
-  d$type <- as.character(d$type)
-  d$v <- ifelse(is.na(d$se), 0, d$se^2) # zero marks the reference group
-  d$logrr[d$v == 0] <- 0
-  d$study <- paste(name, d$id)
-  d[c("study", "author", "type", "dose", "cases", "n", "logrr", "v")]
-}
 
 # Both methods in both implementations, for one study with the reference first.
 compare <- function(d) {
-  measure <- if (d$type[1] == "cc") "OR" else "RR"
-  # For incidence rates (type "ir") person-time takes the place of subjects. The
-  # variance of a log rate ratio does not depend on it, so we express it in very
-  # small units, which removes its reciprocals from the formulas.
-  subjects <- if (d$type[1] == "ir") d$n * 1e8 else d$n
-  total <- if (measure == "OR") subjects - d$cases else subjects
-  p <- total[1] / sum(total)
-  z <- sum(total) / sum(d$cases)
-  y <- d$logrr[-1]
-  v <- d$v[-1]
-  solutions <- hamling_solutions(y, v, p, z, measure)
+  solutions <- solve_hamling(d)
   list(
-    solved_gl = fit_gl(y, subjects, sum(d$cases), measure),
+    solved_gl = solve_gl(d),
     solved_hamling = solutions[[1]],
     solutions = length(solutions),
     gl = grl(logrr, v, cases, n, type, data = d),
@@ -75,11 +42,6 @@ estimate_slope <- function(d, ...) {
   if (is.null(model)) return(c(slope = NA, se = NA))
   c(slope = coef(model)[[1]], se = sqrt(vcov(model)[[1]]))
 }
-
-to_correlation <- function(covariance) {
-  covariance / sqrt(outer(diag(covariance), diag(covariance)))
-}
-largest <- function(correlation) max(correlation[upper.tri(correlation)])
 
 # Section 3.1: two standard examples --------------------------------------
 
@@ -117,24 +79,7 @@ for (d in list(breast_cancer, colorectal_cancer)) {
 
 # Section 3.2: every published study with complete data in dosresmeta ------
 
-# The other data sets have no counts (coffee_mort_add), a continuous outcome
-# (ari), or simulated data (sim_os).
-datasets <- c(
-  "alcohol_crc", "alcohol_cvd", "alcohol_esoph", "alcohol_lc", "bmi_rc",
-  "cc_ex", "ci_ex", "coffee_cancer", "coffee_cvd", "coffee_mort",
-  "coffee_stroke", "fish_ra", "ir_ex", "milk_mort", "milk_ov", "oc_breast",
-  "process_bc", "red_bc"
-)
-studies <- list()
-for (name in datasets) {
-  d <- load_studies(name)
-  for (study in split(d, factor(d$study, unique(d$study)))) {
-    study <- study[order(study$v != 0), ] # reference first
-    numbers <- study[c("cases", "n", "logrr", "v")]
-    if (anyNA(numbers) || sum(study$v == 0) != 1 || nrow(study) < 3) next
-    studies[[study$study[1]]] <- study
-  }
-}
+studies <- published_studies()
 fits <- lapply(studies, compare)
 get_each <- function(f) unname(mapply(f, studies, fits))
 
@@ -170,6 +115,27 @@ print(
   aggregate(difference[!negative, ], list(type = type[!negative]), max),
   digits = 2
 )
+
+# How much the choice between GL and Hamling matters, with the new solvers.
+slope_error <- function(d, fit) {
+  slope <- gls_slope(
+    d$dose[-1] - d$dose[1], d$logrr[-1], covariance_matrix(fit, d$v[-1])
+  )
+  sqrt(slope[["variance"]])
+}
+between_methods <- get_each(function(d, fit) {
+  max(abs(fit$solved_gl$correlation - fit$solved_hamling$correlation))
+})
+error_ratio <- get_each(function(d, fit) {
+  slope_error(d, fit$solved_gl) / slope_error(d, fit$solved_hamling)
+})
+reference_share <- get_each(function(d, fit) d$n[1] / sum(d$n))
+cat("\nGL and Hamling: correlations differ by more than 0.1 in")
+cat("", sum(between_methods > 0.1), "studies\n")
+cat("Standard error of the slope, GL relative to Hamling\n")
+print(quantile(error_ratio, c(0, 0.05, 0.5, 0.95, 1)), digits = 3)
+cat("Studies with less than 5% and 10% of subjects in the reference group:")
+cat("", sum(reference_share < 0.05), sum(reference_share < 0.1), "\n")
 
 cat("\nTable 3. Studies with negative counts\n")
 failed <- which(negative)
@@ -242,3 +208,17 @@ fails <- function(t) {
 }
 cat("\nWith t non-cases per group, dosresmeta GL fails for t =")
 cat("", Filter(fails, 1:20), "\n")
+
+# Computing time -----------------------------------------------------------
+
+solvers <- list(
+  "GL, dosresmeta" = function(d) grl(logrr, v, cases, n, type, data = d),
+  "GL, new" = solve_gl,
+  "Hamling, dosresmeta" = function(d) hamling(logrr, v, cases, n, type, data = d),
+  "Hamling, new" = solve_hamling
+)
+cat("\nMilliseconds per study, including the calls from R to Python\n")
+print(sapply(solvers, function(solver) {
+  time <- system.time(for (i in 1:10) lapply(studies, solver))
+  round(1000 * time[["elapsed"]] / (10 * length(studies)), 2)
+}))

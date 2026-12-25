@@ -74,13 +74,15 @@ covariance_matrix(fit, c(0.0542, 0.0563, 0.0563))
 
 ```
 pip install -e ".[paper]"
-Rscript r/published_studies.R              # Tables 2-4 (needs the R package dosresmeta)
+Rscript r/published_studies.R              # Tables 2-4, computing time
 python scripts/correlation_figures.py      # Figures 1-2
 python scripts/relative_risk_solutions.py  # Table 5, Figure 3
-python scripts/simulation.py               # Table 6
+python scripts/simulation.py               # Tables 6 and 9, Figure 4
+Rscript r/simulated_studies.R              # Table 6, last rows
+Rscript r/noisy_inputs.R                   # Table 7
 ```
 
-Tables are printed, and figures are saved in `scripts/output`. All scripts together take about a minute.
+The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on eight cores; add `--studies 4000` for a quick, less precise version. The other scripts take about two minutes together.
 
 ## Development
 

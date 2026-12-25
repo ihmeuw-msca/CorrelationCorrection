@@ -26,7 +26,7 @@ jobs:
       run: |
         python scripts/correlation_figures.py
         python scripts/relative_risk_solutions.py
-        python scripts/simulation.py --realizations 5
+        python scripts/simulation.py --studies 200
 
   r:
     runs-on: ubuntu-latest
@@ -40,10 +40,13 @@ jobs:
         use-public-rspm: true
     - name: Install dependencies
       run: |
-        python -m pip install .
+        python -m pip install ".[paper]"
         Rscript -e 'install.packages(c("reticulate", "dosresmeta"))'
     - name: Run the R examples
       run: |
         export RETICULATE_PYTHON="$(which python)"
         Rscript r/example.R
         Rscript r/published_studies.R
+        Rscript r/noisy_inputs.R 1
+        python scripts/simulation.py --studies 200
+        Rscript r/simulated_studies.R
