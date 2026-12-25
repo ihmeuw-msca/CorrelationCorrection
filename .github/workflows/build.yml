@@ -1,0 +1,49 @@
+name: build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+    - name: Install dependencies
+      run: python -m pip install ".[dev]"
+    - name: Lint
+      run: ruff check . && ruff format --check .
+    - name: Test
+      run: pytest --cov=correlation_correction --cov-report=term-missing
+    - name: Run the paper scripts
+      run: |
+        python scripts/correlation_figures.py
+        python scripts/relative_risk_solutions.py
+        python scripts/simulation.py --realizations 5
+
+  r:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - uses: r-lib/actions/setup-r@v2
+      with:
+        use-public-rspm: true
+    - name: Install dependencies
+      run: |
+        python -m pip install .
+        Rscript -e 'install.packages(c("reticulate", "dosresmeta"))'
+    - name: Run the R examples
+      run: |
+        export RETICULATE_PYTHON="$(which python)"
+        Rscript r/example.R
+        Rscript r/published_studies.R

@@ -1,18 +1,32 @@
 [build-system]
-requires = ["setuptools>=62", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "correlation_correction"
-dynamic = ["version"]
-dependencies = [
-  "cvxpy==1.5.1",
-  "numpy==1.26.4",
-  "scipy==1.13.0",
+name = "correlation-correction"
+version = "0.1.0"
+description = "Within-study correlations of dose-response estimates from summary data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+authors = [
+    { name = "IHME Math Sciences", email = "ihme.math.sciences@gmail.com" },
 ]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: English",
+]
+dependencies = ["numpy", "scipy"]
 
-[tool.setuptools]
-packages = ["correlation_correction"]
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+paper = ["matplotlib"]
+dev = ["pytest", "pytest-cov", "matplotlib", "pre-commit", "ruff"]
 
-[tool.setuptools_scm]
-version_file = "correlation_correction/_version.py"
+[project.urls]
+github = "https://github.com/ihmeuw-msca/CorrelationCorrection"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
