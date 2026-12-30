@@ -1,4 +1,4 @@
-"""Tables 7 and 10 and Figure 5: simulated studies (Sections 3.4-3.5).
+"""Tables 6 and 9 and Figure 5: simulated studies (Sections 3.4-3.5).
 
 Each study simulates individuals, fits the covariate-adjusted logistic
 regression, and rebuilds the covariance matrix of its log odds ratios from
@@ -176,10 +176,10 @@ def coverage(estimates, errors) -> float:
 
 
 def single_studies(count: int, pool: ProcessPoolExecutor) -> None:
-    """Print Table 7, and save studies for r/simulated_studies.R."""
+    """Print Table 6, and save studies for r/simulated_studies.R."""
     designs = [Design(c, share) for c in CONFOUNDING for share in SHARES]
     studies = simulate(designs, count, pool)
-    print("\nTable 7. Coverage of 95% intervals for the slope of one study.")
+    print("\nTable 6. Coverage of 95% intervals for the slope of one study.")
     print("Below: mean correlation, and the mean slope, its SD, and mean SE")
     for measure in ("coverage", "correlation", "slope", "SD", "SE"):
         print(f"\n{measure:12s}", end="")
@@ -217,15 +217,13 @@ def single_studies(count: int, pool: ProcessPoolExecutor) -> None:
 
 
 def meta_analyses(count: int, pool: ProcessPoolExecutor) -> None:
-    """Print Table 10 and draw Figure 5."""
+    """Print Table 9 and draw Figure 5."""
     settings = [(size, h) for size in SIZES for h in HETEROGENEITY]
     results = {}
     for confounding, share in (("mild", 0.25), ("strong", 0.02)):
         designs = [Design(confounding, share, *setting) for setting in settings]
         studies = simulate(designs, count, pool)
-        print(
-            f"\nTable 10. {confounding} confounding, {share:.0%} in reference"
-        )
+        print(f"\nTable 9. {confounding} confounding, {share:.0%} in reference")
         print("Coverage, median estimated heterogeneity, and variance of the")
         print("pooled slope relative to the oracle")
         print(f"{'size':>6s}{'SD':>5s}{'number':>7s}  ", end="")

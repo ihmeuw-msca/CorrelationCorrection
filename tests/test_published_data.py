@@ -64,6 +64,33 @@ def test_one_valid_table():
             )
 
 
+def test_targeted_search():
+    rows = read_rows("targeted_search")
+    papers = {row["pmcid"] for row in read_rows("targeted_search_papers")}
+    assert {row["pmcid"] for row in rows} == papers
+    # These papers are not among those with known covariances.
+    assert not papers & {row["pmcid"] for row in read_rows("papers")}
+
+    count = {}
+    for key, study in read_studies("targeted_search").items():
+        crude, total = study.crude, study.cases.sum()
+        gl = fit_gl(study.log_ratio, study.subjects, total, study.measure)
+        np.testing.assert_allclose(gl.cases.sum(), total, err_msg=key)
+        solutions = hamling_solutions(
+            study.log_ratio, study.variance, crude.p, crude.z, study.measure
+        )
+        count[key] = len(solutions)
+        for table in gl, *solutions:
+            assert (table.cases > 0).all(), key
+            assert (table.noncases > 0).all(), key
+            np.testing.assert_allclose(
+                table.log_ratio, study.log_ratio, atol=1e-9, err_msg=key
+            )
+    assert len(count) == 741
+    assert [key for key, n in count.items() if n > 1] == ["PMC13278409-1"]
+    assert sum(n == 0 for n in count.values()) == 6
+
+
 def test_hazard_ratios_with_a_common_outcome():
     study = read_studies()[NO_SOLUTION]
     crude, total = study.crude, study.cases.sum()

@@ -52,13 +52,12 @@ published_studies <- function() {
 # reference group has an interval of its own, so the variance of a log ratio is
 # the sum of two group variances, and the variance of the reference group is the
 # covariance that all log ratios share. That covariance is in the column
-# "shared", and the exposure is the position of the group in the table. Other
-# files with these columns can have a column "dose" instead of "position", and no
-# interval for the reference group. The level of the intervals is 95 by default.
+# "shared", and the exposure is the position of the group in the table. In
+# data/targeted_search.csv the reference group has no interval, and "shared" is
+# missing.
 read_studies <- function(file = "data/published_covariances.csv") {
   d <- read.csv(file, encoding = "UTF-8")
-  if (is.null(d$level)) d$level <- 95
-  if (is.null(d$dose)) d$dose <- d$position
+  d$dose <- d$position
   z <- qnorm(0.5 + d$level / 200)
   d$v <- ((log(d$upper) - log(d$lower)) / (2 * z))^2
   d$logrr <- log(d$estimate)
@@ -69,8 +68,7 @@ read_studies <- function(file = "data/published_covariances.csv") {
     if (is.na(study$v[1])) study$v[1] <- 0
     study$v <- c(0, study$v[-1] + study$v[1])
     study[c(
-      "study", "author", "exposure", "outcome", "type", "dose", "cases", "n",
-      "logrr", "v", "shared"
+      "study", "author", "type", "dose", "cases", "n", "logrr", "v", "shared"
     )]
   })
 }

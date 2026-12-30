@@ -1,4 +1,8 @@
-# Published data sets with known covariances
+# Published data sets
+
+The folder has two collections. In the first, the covariances of the estimates are known. The second comes from a targeted search for data that are hard for the original algorithms.
+
+## Data sets with known covariances
 
 These 196 data sets come from the tables of 40 open-access papers that also give the reference group a confidence interval. This shows the covariances of the estimates, which papers rarely report. A *data set* is one set of estimates that share a reference group, so a paper can have several.
 
@@ -9,7 +13,7 @@ These 196 data sets come from the tables of 40 open-access papers that also give
 
 The functions `read_studies` in `scripts/studies.py` and `r/studies.R` read the first file.
 
-## Columns
+### Columns
 
 Each row is one exposure group. The reference group comes first.
 
@@ -28,13 +32,13 @@ Each row is one exposure group. The reference group comes first.
 
 Each interval describes one group instead of a comparison of two. If the log-scale variances of the groups are `v[0]` for the reference group and `v[1], v[2], ...` for the others, log ratio `i` has variance `v[i] + v[0]`, and any two log ratios have covariance `v[0]` (Easton et al. 1991, Plummer 2004).
 
-## Selection
+### Selection
 
-We searched the open-access papers in Europe PMC for terms like "floating absolute risk", "group-specific confidence intervals" and "quasi-variances". Of the 490 papers found, 109 have a table with an interval for the reference group. We used all data sets for which the paper also prints the number of cases and the size of every group. We also looked through the open-access papers behind the Burden of Proof analyses, which added one paper, PMC4896382. Several papers come from the same cohort: 15 from the China Kadoorie Biobank, 5 from the Million Women Study, and 4 from a cohort of people with diabetes in Hong Kong.
+We searched the open-access papers in Europe PMC for terms like "floating absolute risk", "group-specific confidence intervals" and "quasi-variances". Of the 490 papers found, 109 have a table with an interval for the reference group. We used all data sets for which the paper also prints the number of cases and the size of every group. One more paper, PMC4896382, was found outside this search. Several papers come from the same cohort: 15 from the China Kadoorie Biobank, 5 from the Million Women Study, and 4 from a cohort of people with diabetes in Hong Kong.
 
 All numbers were compared with the tables in the papers.
 
-## Misprints
+### Misprints
 
 These numbers are misprinted in the paper. The file has the corrected value.
 
@@ -45,7 +49,7 @@ These numbers are misprinted in the paper. The file has the corrected value.
 | PMC4896382 | 0.82 | 0.92 | Middle of the interval |
 | PMC3502092 | 0.1 (0.7 to 1.9) | 1.1 | Middle of the interval |
 
-## Numbers given indirectly
+### Numbers given indirectly
 
 | Paper | Numbers |
 |---|---|
@@ -56,7 +60,36 @@ These numbers are misprinted in the paper. The file has the corrected value.
 | PMC6753229 | Group size is negative plus positive |
 | PMC7980059 | Group size is men plus women |
 
-## References
+## Targeted search
+
+The original Hamling algorithm fails most easily when the reference group is small or the outcome is common. We searched for such data. The result is 741 data sets from 229 open-access papers, none of which is in the first collection.
+
+| File | Contents |
+|---|---|
+| `targeted_search.csv` | The data sets |
+| `targeted_search_papers.csv` | The papers, with the same columns as `papers.csv` |
+
+The columns are the same as above, without `exposure`, `outcome` and `subset`. The column `group` has the name of the group in the table. The reference group has no interval, so the covariances are not known.
+
+### How the search was done
+
+**Papers.** On 29 December 2026 we searched Europe PMC for open-access papers in English with one of 40 terms in the title or abstract, and took at most 1000 papers for each term. This gave 7566 papers, whose full text we downloaded from PubMed Central.
+
+- 35 terms for exposures whose reference group is often small, in abstracts that also have a ratio and a confidence interval: healthy lifestyle score(s), healthy lifestyle index, healthy lifestyle factors, combined lifestyle factors, low-risk lifestyle factors, lifestyle risk factors score, number of healthy lifestyle, Life's Simple 7, Life's Essential 8, ideal cardiovascular health (metrics), optimal risk factor, number of risk factors, risk factor burden, lifetime abstainers, never drinkers, nulliparous women, parity and, lactation duration, duration of breastfeeding, breastfeeding duration, visit-to-visit variability, deciles of, number of chronic conditions, number of comorbidities, (combined) healthy behaviours or behaviors, steps per day, nut consumption, fish consumption, coffee consumption, alcohol consumption.
+- 5 terms for risk and prevalence ratios: prevalence ratio(s), modified Poisson, robust Poisson, log-binomial.
+
+**Data sets.** A program read all tables and collected ratios with confidence intervals that share a reference group, with at least two other groups, and with the number of cases and the size of every group in the same table. If a paper has several models for the same groups, we used the last one that is not crude. We kept a data set if
+
+- the reference group has less than 10% of the subjects or person-time, or
+- the outcome occurs in at least 30% of some group (type `ci` only).
+
+**Checks.** These do not use GL or Hamling.
+
+- Every reported variance is between 0.8 and 3 times the variance from the counts, and every log ratio is within 1 of the crude one. This removes most misread tables and misprints, and some correct tables with strong adjustment.
+- Estimates that equal the crude ratios are left out.
+- We read the column labels of all data sets, and compared the numbers with the papers for 80 data sets drawn at random and for all data sets where an algorithm fails or the Hamling equations have no solution or two. Misread tables found in this way are left out. The other data sets were read by the program only.
+
+### References
 
 - Easton DF, Peto J, Babiker AG. Floating absolute risk: an alternative to relative risk in survival and case-control analysis avoiding an arbitrary reference group. *Statistics in Medicine*. 1991;10(7):1025-1035.
 - Plummer M. Improved estimates of floating absolute risk. *Statistics in Medicine*. 2004;23(1):93-104.

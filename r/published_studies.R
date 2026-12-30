@@ -2,10 +2,6 @@
 # published studies. Run from the top folder of the repository:
 # Rscript r/published_studies.R
 #
-# The paper has a third collection, whose data are not in this repository. Files
-# with more data sets, in the format of data/published_covariances.csv, can be
-# given as arguments.
-#
 # Requires dosresmeta (tested with the CRAN release 2.2.0). Its own code and
 # default settings are used throughout, also to estimate the pooled slopes.
 
@@ -91,13 +87,9 @@ for (d in list(breast_cancer, colorectal_cancer)) {
 
 # Section 3.2: collections of published data sets --------------------------
 
-files <- commandArgs(trailingOnly = TRUE)
-collections <- c(
-  list(
-    "dosresmeta" = published_studies(),
-    "Published covariance" = read_studies()
-  ),
-  lapply(setNames(files, basename(files)), read_studies)
+collections <- list(
+  "dosresmeta" = published_studies(),
+  "Published covariance" = read_studies()
 )
 studies <- unlist(unname(collections), recursive = FALSE)
 collection <- factor(
@@ -107,7 +99,7 @@ fits <- lapply(studies, compare)
 get_each <- function(f) unname(mapply(f, studies, fits))
 
 type <- get_each(function(d, fit) d$type[1])
-cat("\nTable 3. Data sets by type\n")
+cat("\nData sets by type\n")
 print(addmargins(table(collection, type)))
 
 # The new solvers.
@@ -145,8 +137,8 @@ hamling_fails <- get_each(function(d, fit) {
 cat("Starting value of dosresmeta has a negative denominator:")
 cat("", sum(get_each(function(d, fit) fit$bad_start)), "data sets\n")
 
-cat("\nTable 4. Data sets with a valid table for which dosresmeta fails\n")
-table_4 <- function(failed, counts, covariance) {
+cat("\nTable 3. Data sets with a valid table for which dosresmeta fails\n")
+failures <- function(failed, counts, covariance) {
   do.call(rbind, lapply(which(failed & solved), function(i) {
     d <- studies[[i]]
     fit <- fits[[i]]
@@ -174,12 +166,12 @@ table_4 <- function(failed, counts, covariance) {
 }
 cat("Hamling\n")
 print(
-  table_4(hamling_fails, "hamling", "hamling_covariance"),
+  failures(hamling_fails, "hamling", "hamling_covariance"),
   digits = 3, row.names = FALSE
 )
 cat("GL (NA: error)\n")
 print(
-  table_4(gl_fails, "gl", "gl_covariance"),
+  failures(gl_fails, "gl", "gl_covariance"),
   digits = 3, row.names = FALSE
 )
 
@@ -304,12 +296,81 @@ pool <- function(studies, fits) {
   )
 }
 
-cat("\nTable 5. Pooled slopes (NA: error)\n")
+cat("\nTable 4. Pooled slopes (NA: error)\n")
 for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
   use <- sub(" .*", "", names(studies)) == name
   cat(name, "with", sum(use), "studies\n")
   print(signif(pool(studies[use], fits[use]), 3))
 }
+
+# A harder test ------------------------------------------------------------
+
+# Data sets from a search for small reference groups and common outcomes, where
+# failures are more likely. data/README.md describes the search.
+hard <- read_studies("data/targeted_search.csv")
+hard_fits <- lapply(hard, compare)
+get_hard <- function(f) unname(mapply(f, hard, hard_fits))
+solutions <- get_hard(function(d, fit) fit$solutions)
+hard_fails <- data.frame(
+  gl = get_hard(function(d, fit) fails(fit$gl, fit$gl_covariance)),
+  hamling = get_hard(function(d, fit) {
+    fails(fit$hamling, fit$hamling_covariance)
+  })
+)
+share <- get_hard(function(d, fit) d$n[1] / sum(d$n))
+risk <- get_hard(function(d, fit) {
+  if (d$type[1] == "ci") max(d$cases / d$n) else 0
+})
+paper <- get_hard(function(d, fit) d$author[1])
+cat("\nTargeted search:", length(hard), "data sets from")
+cat("", length(unique(paper)), "papers\n")
+cat("New GL and Hamling solvers find a valid table:")
+cat("", sum(get_hard(function(d, fit) !is.null(fit$solved_gl))), "and")
+cat("", sum(solutions > 0), "\n")
+cat("No Hamling solution:", names(hard)[solutions == 0], "\n")
+cat("Several Hamling solutions:", names(hard)[solutions > 1], "\n")
+groups <- list(
+  All = TRUE, "Reference group under 10%" = share < 0.1,
+  "Reference group under 5%" = share < 0.05,
+  "Risk of at least 30%" = risk >= 0.3, "Risk of at least 50%" = risk >= 0.5
+)
+cat("Failures of dosresmeta among the data sets with a valid table\n")
+print(t(sapply(groups, function(group) {
+  use <- group & solutions > 0
+  c(
+    data_sets = sum(use), gl = sum(hard_fails$gl[use]),
+    hamling = sum(hard_fails$hamling[use]),
+    hamling_papers = length(unique(paper[use & hard_fails$hamling]))
+  )
+})))
+smallest <- get_hard(function(d, fit) min(fit$hamling))
+cat("Hamling failures with a negative count:")
+cat("", sum(smallest[hard_fails$hamling & solutions > 0] < 0), "\n")
+
+# One of the papers with a failure also gives the adjusted prevalence in every
+# group, with an interval on the logit scale. If these are independent, the
+# variance of a log ratio is the sum of the variances of two log prevalences, and
+# the variance for the reference group is the covariance.
+name <- "PMC12553185-1"
+prevalence <- c(0.706, 0.695, 0.677, 0.613)
+lower <- c(0.614, 0.634, 0.613, 0.479)
+upper <- c(0.783, 0.750, 0.735, 0.731)
+group_variance <- (1 - prevalence)^2 *
+  ((qlogis(upper) - qlogis(lower)) / (2 * qnorm(0.975)))^2
+v <- hard[[name]]$v[-1]
+cat("\nCorrelations for", name, "\n")
+cat("Reported variances, relative to the sums of the group variances:")
+cat("", round(v / (group_variance[-1] + group_variance[1]), 2), "\n")
+pairs <- function(correlation) correlation[upper.tri(correlation)]
+fit <- hard_fits[[name]]
+print(rbind(
+  "From the prevalences" = pairs(
+    to_correlation(group_variance[1] + diag(v - group_variance[1]))
+  ),
+  "Hamling, new" = pairs(fit$solved_hamling$correlation),
+  "GL, new" = pairs(fit$solved_gl$correlation),
+  "Hamling, dosresmeta" = pairs(to_correlation(fit$hamling_covariance))
+), digits = 2)
 
 # Computing time -----------------------------------------------------------
 

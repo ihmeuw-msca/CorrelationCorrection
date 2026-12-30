@@ -49,9 +49,13 @@ class Study:
         )
 
 
-def read_studies() -> dict[str, Study]:
-    """Read the data sets in data/published_covariances.csv, by their id."""
-    path = DATA / "published_covariances.csv"
+def read_studies(name: str = "published_covariances") -> dict[str, Study]:
+    """Read the data sets in a file of the folder data, by their id.
+
+    In ``targeted_search`` the reference group has no interval, so the
+    covariance is not known.
+    """
+    path = DATA / f"{name}.csv"
     with open(path, encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
     return {
@@ -62,24 +66,25 @@ def read_studies() -> dict[str, Study]:
 
 def _as_study(rows: list[dict[str, str]]) -> Study:
     def column(name: str) -> NDArray:
-        return np.array([float(row[name]) for row in rows])
+        return np.array([float(row[name] or "nan") for row in rows])
 
-    # Every interval describes one group, so the variance of a log ratio is the
-    # sum of two variances.
+    # If the reference group has an interval, every interval describes one group,
+    # and the variance of a log ratio is the sum of two variances.
     length = np.log(column("upper") / column("lower"))
     quantile = NormalDist().inv_cdf(0.5 + column("level")[0] / 200)
     variance = (length / (2 * quantile)) ** 2
+    known = bool(rows[0]["lower"])
     rate = rows[0]["type"] == "ir"
     return Study(
         exposure=column("position"),
         cases=column("cases"),
         subjects=column("n") * (PERSON_TIME_UNIT if rate else 1),
         log_ratio=np.log(column("estimate")[1:]),
-        variance=variance[1:] + variance[0],
+        variance=variance[1:] + (variance[0] if known else 0),
         measure="OR" if rows[0]["type"] == "cc" else "RR",
         rate=rate,
-        covariance=variance[0],
-        reference_interval=length[0],
+        covariance=variance[0] if known else None,
+        reference_interval=length[0] if known else None,
     )
 
 

@@ -72,19 +72,19 @@ covariance_matrix(fit, c(0.0542, 0.0563, 0.0563))
 
 ## Published data sets
 
-The folder [`data`](data) has 196 published data sets from 40 papers for which the covariances are known, because the paper also gives the reference group a confidence interval. It also lists their sources. The scripts use them together with the 181 data sets in the package `dosresmeta`. The paper also gives summary results for a third collection, from the Burden of Proof analyses. Its data are not part of this repository.
+The folder [`data`](data) has 196 published data sets from 40 papers for which the covariances are known, because the paper also gives the reference group a confidence interval. It also lists their sources. The scripts use them together with the 181 data sets in the package `dosresmeta`. A second file has 741 data sets from 229 papers with small reference groups or common outcomes, where the original algorithms fail more often.
 
 ## Results in the paper
 
 ```
 pip install -e ".[paper]"
-Rscript r/published_studies.R              # Tables 2-5 without the third collection
+Rscript r/published_studies.R              # Tables 2-4, targeted search
 python scripts/correlation_figures.py      # Figures 1-2
 python scripts/published_covariances.py    # Figure 3
-python scripts/relative_risk_solutions.py  # Figure 4, Table 6
-python scripts/simulation.py               # Tables 7 and 10, Figure 5
-Rscript r/simulated_studies.R              # Table 7, last rows
-Rscript r/noisy_inputs.R                   # Table 8
+python scripts/relative_risk_solutions.py  # Figure 4, Table 5
+python scripts/simulation.py               # Tables 6 and 9, Figure 5
+Rscript r/simulated_studies.R              # Table 6, last rows
+Rscript r/noisy_inputs.R                   # Table 7
 ```
 
 The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on eight cores; add `--studies 4000` for a quick, less precise version. The other scripts take about two minutes together.
