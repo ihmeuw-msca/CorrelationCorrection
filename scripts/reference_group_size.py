@@ -1,7 +1,8 @@
 """Figure 5: accuracy of GL and Hamling by the size of the reference group.
 
-The error is that of the standard error of the slope. In published data it is
-relative to the published covariances, and in simulated studies to the oracle.
+The error is that of the standard error of the slope, relative to the oracle in
+simulated studies. The same errors in published data, relative to the published
+covariances, are printed.
 """
 
 from concurrent.futures import ProcessPoolExecutor
@@ -58,7 +59,7 @@ def print_errors(title: str, shares: NDArray, values: NDArray, papers=None):
 
 def plot(panels: dict[str, tuple[NDArray, NDArray]]) -> None:
     figure, axes = plt.subplots(
-        1, len(panels), figsize=(9, 3.1), sharey=True, layout="constrained"
+        1, len(panels), figsize=(7.2, 3.1), sharey=True, layout="constrained"
     )
     for axis, (title, (shares, values)) in zip(axes, panels.items()):
         for method, error in zip(SHOWN, values.T):
@@ -84,7 +85,7 @@ def plot(panels: dict[str, tuple[NDArray, NDArray]]) -> None:
 if __name__ == "__main__":
     shares, values, papers = published()
     print_errors("Published covariances", shares, values, papers)
-    panels = {"Published data": (shares, values)}
+    panels = {}
     limits = np.log([SMALLEST, LARGEST])
     shares = np.exp(np.random.default_rng(1).uniform(*limits, STUDIES))
     with ProcessPoolExecutor() as pool:
