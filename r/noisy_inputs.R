@@ -1,4 +1,4 @@
-# Table 6: what noise in the reported inputs does to the reconstructed
+# Table 5: what noise in the reported inputs does to the reconstructed
 # correlations (Section 3.5). Run from the top folder of the repository:
 # Rscript r/noisy_inputs.R
 #
@@ -56,7 +56,7 @@ reported <- lapply(studies, function(d) {
   lapply(fits, function(fit) c(fit, list(slope = slope_of(d, fit))))
 })
 
-cat("Table 6. Median and 95th percentile over", length(studies), "studies and")
+cat("Table 5. Median and 95th percentile over", length(studies), "studies and")
 cat("", draws, "draws: largest\nchange in a correlation of the study, and change")
 cat(" in its slope in standard errors\n")
 for (name in names(noise)) {

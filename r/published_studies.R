@@ -170,7 +170,7 @@ print(t(sapply(groups, function(group) {
   )
 })))
 
-cat("\nTable 7. Data sets with a solution for which dosresmeta fails\n")
+cat("\nTable 6. Data sets with a solution for which dosresmeta fails\n")
 failures <- function(failed, counts, covariance) {
   do.call(rbind, lapply(which(failed), function(i) {
     d <- studies[[i]]
@@ -339,7 +339,7 @@ pool <- function(studies, fits) {
   )
 }
 
-cat("\nTable 4. Pooled slopes (NA: error)\n")
+cat("\nPooled slopes of three meta-analyses, not in the paper (NA: error)\n")
 for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
   use <- sub(" .*", "", names(studies)) == name
   cat(name, "with", sum(use), "studies\n")

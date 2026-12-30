@@ -1,4 +1,4 @@
-"""Figure 4 and Table 5: RRs with no solution or with two (Section 3.3)."""
+"""Figure 4 and Table 4: RRs with no solution or with two (Section 3.3)."""
 
 import matplotlib.pyplot as plt
 import numpy as np
