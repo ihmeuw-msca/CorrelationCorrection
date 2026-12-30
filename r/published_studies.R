@@ -170,7 +170,7 @@ print(t(sapply(groups, function(group) {
   )
 })))
 
-cat("\nTable 10. Data sets with a solution for which dosresmeta fails\n")
+cat("\nTable 9. Data sets with a solution for which dosresmeta fails\n")
 failures <- function(failed, counts, covariance) {
   do.call(rbind, lapply(which(failed), function(i) {
     d <- studies[[i]]
