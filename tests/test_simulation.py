@@ -7,8 +7,8 @@ from scipy.special import expit
 from simulation import (
     LEVELS,
     MATRIX,
+    adjustment,
     compare,
-    confounding,
     fit_logistic,
     fit_shared_correlation,
     meta_analyze,
@@ -18,7 +18,7 @@ from simulation import (
     simulate_groups,
 )
 
-from correlation_correction import gls_slope
+from correlation_correction import PseudoCounts, gls_slope
 
 
 def test_pooling_matches_dosresmeta():
@@ -49,14 +49,17 @@ def test_pooling_without_heterogeneity():
 @pytest.mark.parametrize("reference", (0.03, 0.25, 0.9))
 @pytest.mark.parametrize("cases", (0.001, 0.2, 0.8))
 def test_design(reference, cases):
-    # In a large study, the shares and the confounding are as intended. The
-    # typical confounding in the published data is 0.19.
+    # In a large study, the shares and the confounding are as intended. In the
+    # published data, the typical change of a log ratio is 0.19.
     studies = plan_studies(10**10, reference, cases)
     groups = simulate_groups(studies, 0, np.random.default_rng(1))
-    study = [part[0] for part in groups]
-    assert_allclose(study[1][0] / 10**10, reference, rtol=0.01)
-    assert_allclose(study[0].sum() / 10**10, cases, rtol=0.01)
-    assert_allclose(confounding(*study[:3]), 0.19, atol=0.03)
+    cases_, subjects, log_ratio, covariance = (part[0] for part in groups)
+    assert_allclose(subjects[0] / 10**10, reference, rtol=0.01)
+    assert_allclose(cases_.sum() / 10**10, cases, rtol=0.01)
+    crude = PseudoCounts(cases_, subjects - cases_, "OR")
+    change, ratio = adjustment(crude, log_ratio, np.diag(covariance))
+    assert_allclose(change, 0.19, atol=0.01)
+    assert 1 < ratio < 1.25
 
 
 def test_study_sizes():
@@ -131,6 +134,7 @@ def test_comparison_of_equal_methods():
     log_ratio, variance = log_ratio[:, 0], variance[:, 0]
     slope, error, _ = shared_slopes(log_ratio, variance, 0.5)
     slopes = np.repeat(np.column_stack([slope, error])[:, None], 6, axis=1)
-    rows, correlation = compare(slopes, log_ratio, variance, 10)
-    assert_allclose(rows[:6], rows[:1].repeat(6, axis=0))
+    comparisons, correlation = compare(slopes, log_ratio, variance, 10)
+    assert_allclose(comparisons[:6], comparisons[:1] * 6)
+    assert comparisons[0][:3] == (0, 0, 1)
     assert correlation.shape == (20,)

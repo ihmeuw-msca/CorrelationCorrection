@@ -2,9 +2,11 @@
 
 Every simulated study takes its number of subjects, the share in the reference
 group, and the share of cases from a real study in the R package dosresmeta. It
-has four exposure levels and one binary confounder, which is as strong as the
-typical covariate adjustment in the published data. The adjusted logistic
-regression gives the log odds ratios and their covariance matrix, the oracle.
+has four exposure levels and one binary confounder, which is less common in the
+reference group. Adjusting for it changes the log odds ratios and their
+variances as much as the typical adjustment in published data with odds ratios.
+The adjusted logistic regression gives the log odds ratios and their covariance
+matrix, the oracle.
 Every other method approximates this matrix from summary data only. The slopes
 of the studies are then pooled in random-effects meta-analyses.
 """
@@ -29,8 +31,8 @@ LEVELS = np.arange(4)
 SLOPE = 0.1
 # Log odds ratio of the confounder, and the share of the subjects at each
 # exposure level who have it.
-CONFOUNDER = 1.0
-PREVALENCE = 0.3 + LEVELS / 15
+CONFOUNDER = np.log(1.38)
+PREVALENCE = np.array([0.2, 0.6, 0.7, 0.8])
 # Subjects with the same exposure and confounder are exchangeable, so a study is
 # a table with one cell for each combination. The columns of the regression are
 # the exposed groups, the intercept, and the confounder.
@@ -287,12 +289,20 @@ def fit_shared_correlation(log_ratio, variance):
     return np.tanh(angle)
 
 
-def compare(slopes, log_ratio, variance, number: int):
-    """Meta-analyses of the given number of studies, one row for each method.
+class Comparison(NamedTuple):
+    """Meta-analyses with one method, compared with the oracle."""
 
-    The columns are the variance of the pooled slope relative to the oracle, the
-    coverage of its 95% interval, and the median estimate of the heterogeneity.
-    Also returns the shared correlations.
+    typical_error: float  # of the standard error of the pooled slope, median
+    large_errors: float  # share of the meta-analyses with more than 10%
+    variance: float  # of the pooled slope, relative to the oracle
+    coverage: float  # of the 95% interval
+    heterogeneity: float  # median estimate, as a standard deviation
+
+
+def compare(slopes, log_ratio, variance, number: int):
+    """Compare the methods in meta-analyses of the given number of studies.
+
+    Returns one comparison for each method, and the shared correlations.
     """
     used = len(slopes) // number * number
     slopes, log_ratio, variance = (
@@ -302,71 +312,103 @@ def compare(slopes, log_ratio, variance, number: int):
     correlation = fit_shared_correlation(log_ratio, variance)
     shared = shared_slopes(log_ratio, variance, correlation[:, None])[:2]
     studies = [(s[..., 0], s[..., 1]) for s in np.moveaxis(slopes, 2, 0)]
-    rows = []
-    for estimates, variances in (*studies, shared):
-        pooled, error, heterogeneity = meta_analyze(estimates, variances)
-        coverage = 100 * np.mean(np.abs(pooled - SLOPE) < 1.96 * error)
-        rows.append((pooled.var(), coverage, np.median(heterogeneity)))
-    rows = np.array(rows)
-    rows[:, 0] /= rows[0, 0]
-    return rows, correlation
+    results = [meta_analyze(*study) for study in (*studies, shared)]
+    oracle, oracle_error, _ = results[0]
+    comparisons = []
+    for pooled, error, heterogeneity in results:
+        difference = np.abs(error / oracle_error - 1)
+        comparisons.append(
+            Comparison(
+                np.median(difference),
+                np.mean(difference > 0.1),
+                pooled.var() / oracle.var(),
+                np.mean(np.abs(pooled - SLOPE) < 1.96 * error),
+                np.median(heterogeneity),
+            )
+        )
+    return comparisons, correlation
 
 
-def confounding(cases, subjects, log_ratio) -> float:
-    """Largest difference between adjusted and crude log ratios."""
-    crude = PseudoCounts(cases, subjects - cases, "OR").log_ratio
-    return np.abs(log_ratio - crude).max()
+def adjustment(crude: PseudoCounts, log_ratio, variance) -> tuple:
+    """What adjustment does to a study: the largest change of a log ratio, and
+    the median ratio of the adjusted and crude variances.
+    """
+    change = np.abs(log_ratio - crude.log_ratio).max()
+    return change, np.median(variance / crude.variance)
 
 
-def print_confounding() -> None:
-    """How much adjustment changes published and simulated log ratios."""
+def print_adjustment() -> None:
+    """Compare the adjustment in published and simulated studies."""
     published = [
-        np.abs(study.log_ratio - study.crude.log_ratio).max()
+        study
         for name in ("published_covariances", "targeted_search")
         for study in read_studies(name).values()
     ]
-    print("Largest change of a log ratio by adjustment")
-    print(f"{len(published)} published data sets, median: ", end="")
-    print(f"{np.median(published):.2f}")
     # Without sampling variation: the same shares, but many subjects.
-    changes = []
     rng = np.random.default_rng(1)
+    simulated = []
     for studies in read_sizes().values():
         large = studies._replace(size=np.full(len(studies.size), 10**10))
-        groups = simulate_groups(large, 0, rng)
-        changes += [confounding(*study[:3]) for study in zip(*groups)]
-    print(f"{len(changes)} simulated studies: ", end="")
-    print(f"{min(changes):.2f} to {max(changes):.2f}")
+        for cases, subjects, log_ratio, covariance in zip(
+            *simulate_groups(large, 0, rng)
+        ):
+            crude = PseudoCounts(cases, subjects - cases, "OR")
+            simulated.append((crude, log_ratio, np.diag(covariance)))
+    groups = {
+        "Published": [(s.crude, s.log_ratio, s.variance) for s in published],
+        "Published, odds ratios": [
+            (s.crude, s.log_ratio, s.variance)
+            for s in published
+            if s.measure == "OR"
+        ],
+        "Simulated": simulated,
+    }
+    print("Effect of adjustment: largest change of a log ratio, and ratio of")
+    print("adjusted and crude variances (medians)")
+    for name, studies in groups.items():
+        change, ratio = np.median([adjustment(*s) for s in studies], axis=0)
+        print(f"{name:24}{len(studies):4d}{change:8.2f}{ratio:8.2f}")
 
 
 def print_single_studies(slopes) -> None:
     """Errors of the standard errors in single studies."""
     print("\nStandard error of the slope of one study, relative to the oracle")
-    print(f"{'':20}      5%  median     95%  error under 5%")
+    print(f"{'':20}      5%  median     95%   typical  over 10%")
     ratios = np.sqrt(slopes[:, :, 1] / slopes[:, :1, 1])
     for method, ratio in zip(METHODS, ratios.T):
         quantiles = np.quantile(ratio, (0.05, 0.5, 0.95))
         print(f"{method:20}" + "".join(f"{x:8.3f}" for x in quantiles), end="")
-        print(f"{np.mean(np.abs(ratio - 1) < 0.05):16.1%}")
+        error = np.abs(ratio - 1)
+        print(f"{np.median(error):10.1%}{np.mean(error > 0.1):10.1%}")
 
 
 def print_meta_analyses(results: dict) -> None:
     """Meta-analyses in every setting."""
-    print("\nVariance of the pooled slope relative to the oracle, coverage of")
-    print("its 95% interval, and median estimate of the heterogeneity")
-    print(f"{'':32}" + "".join(f"{method:>20}" for method in METHODS))
-    for (size, heterogeneity, number), (rows, correlation) in results.items():
-        print(f"{size:20}{heterogeneity:6.2f}{number:4d}  ", end="")
-        print(
-            "".join("{:8.3f}{:6.1f}{:6.3f}".format(*row) for row in rows),
-            end="",
-        )
+    titles = {
+        "typical_error": "Typical error of the standard error (%)",
+        "large_errors": "Meta-analyses in which it is more than 10% off (%)",
+        "variance": "Variance of the pooled slope, relative to the oracle",
+        "coverage": "Coverage of the 95% interval (%)",
+        "heterogeneity": "Median estimate of the heterogeneity",
+    }
+    for name, title in titles.items():
+        scale = 100 if "(%)" in title else 1
+        digits = 1 if scale == 100 else 3
+        print(f"\n{title}")
+        print(f"{'':32}" + "".join(f"{method:>20}" for method in METHODS))
+        for (*setting, number), (comparisons, _) in results.items():
+            values = [scale * getattr(row, name) for row in comparisons]
+            print("{:20}{:6.2f}{:4d}  ".format(*setting, number), end="")
+            print("".join(f"{value:20.{digits}f}" for value in values))
+    print("\nShared correlation: median (5%-95%)")
+    for (*setting, number), (_, correlation) in results.items():
         low, middle, high = np.quantile(correlation, (0.05, 0.5, 0.95))
-        print(f"  r: {middle:.2f} ({low:.2f}-{high:.2f})")
+        print("{:20}{:6.2f}{:4d}  ".format(*setting, number), end="")
+        print(f"{middle:.2f} ({low:.2f}-{high:.2f})")
 
 
 def plot(results: dict) -> None:
-    """Variance of the pooled slope against the number of studies (Figure 5)."""
+    """Error of the standard error against the number of studies (Figure 5)."""
     styles = {
         "Independent": ("#00b894", "s", 5),
         "Shared correlation": ("#8e5bb5", "D", 5),
@@ -384,16 +426,15 @@ def plot(results: dict) -> None:
     )
     for row, size in zip(axes, SIZES):
         for axis, heterogeneity in zip(row, HETEROGENEITY):
-            axis.axhline(1, color="#666666", ls="--", lw=1)
             for method, (color, marker, points) in styles.items():
+                place = METHODS.index(method)
+                comparisons = [
+                    results[size, heterogeneity, number][0][place]
+                    for number in NUMBERS
+                ]
                 axis.plot(
                     NUMBERS,
-                    [
-                        results[size, heterogeneity, number][0][
-                            METHODS.index(method), 0
-                        ]
-                        for number in NUMBERS
-                    ],
+                    [100 * row.typical_error for row in comparisons],
                     color=color,
                     marker=marker,
                     ms=points,
@@ -410,9 +451,11 @@ def plot(results: dict) -> None:
         axis.set_xlabel("Number of studies")
         axis.set_xscale("log", base=2)
         axis.set_xticks(NUMBERS, NUMBERS)
-    figure.supylabel(
-        "Variance of the pooled slope, relative to the oracle", fontsize=11
-    )
+    ticks = (0.5, 1, 2, 5, 10, 20)
+    axes[0, 0].set_yscale("log")
+    axes[0, 0].set_yticks(ticks, [f"{tick:g}%" for tick in ticks])
+    axes[0, 0].yaxis.minorticks_off()
+    figure.supylabel("Typical error of the standard error", fontsize=11)
     figure.legend(
         *axes[0, 0].get_legend_handles_labels(),
         loc="outside upper center",
@@ -430,7 +473,7 @@ if __name__ == "__main__":
     parser.add_argument("--workers", type=int, help="default: all processors")
     arguments = parser.parse_args()
 
-    print_confounding()
+    print_adjustment()
     settings = list(product(SIZES, HETEROGENEITY))
     chunks = range(-(-arguments.studies // CHUNK))
     count = min(CHUNK, arguments.studies)
