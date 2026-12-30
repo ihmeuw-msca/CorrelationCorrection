@@ -12,7 +12,7 @@ In a dose-response study, the log odds ratios (ORs) or log relative risks (RRs) 
 
 Neither method needs starting values, and the counts are always positive. If no valid table exists, the functions raise an error. If several exist, `fit_hamling` warns and lists the reference group of each, to compare with the study, and `hamling_solutions` returns all of them.
 
-For incidence rate ratios, use `"RR"` with person-time in place of subjects. The variance of a log rate ratio does not depend on person-time, so give it in very small units, for example by multiplying by `1e8`.
+For incidence rate ratios, use `"RR"` with person-time in place of subjects. The variance of a log rate ratio does not depend on person-time, so give it in very small units, for example by multiplying by `1e8`. A hazard ratio is a ratio of rates too. If a paper gives only the numbers of subjects, use these in place of person-time. For rates, both methods always have exactly one solution.
 
 ## Installation
 
@@ -68,21 +68,25 @@ covariance_matrix(fit, c(0.0542, 0.0563, 0.0563))
 
 `py_require` needs reticulate 1.41 or later. To use a Python environment that already has the package, set `RETICULATE_PYTHON` to its Python instead.
 
-[`r/example.R`](r/example.R) is a complete example, including how to pass the covariance matrix to `dosresmeta`. [`r/published_studies.R`](r/published_studies.R) compares the two packages on every study with complete data in `dosresmeta`, including three for which its Hamling solver returns negative counts.
+[`r/example.R`](r/example.R) is a complete example, including how to pass the covariance matrix to `dosresmeta`.
+
+## Published data sets
+
+The paper uses 1118 published data sets: 181 from the package `dosresmeta`, and 937 from 269 open-access papers, which are in the folder [`data`](data) with their sources. For 196 of the 937, the covariances are known, because the paper also gives the reference group a confidence interval. The other 741 come from a search for small reference groups and common outcomes, where numerical failures are most likely.
 
 ## Results in the paper
 
 ```
 pip install -e ".[paper]"
-Rscript r/published_studies.R              # Tables 2-4, computing time
+Rscript r/published_studies.R              # Tables 2, 3 and 6
 python scripts/correlation_figures.py      # Figures 1-2
-python scripts/relative_risk_solutions.py  # Table 5, Figure 3
-python scripts/simulation.py               # Tables 6 and 9, Figure 4
-Rscript r/simulated_studies.R              # Table 6, last rows
-Rscript r/noisy_inputs.R                   # Table 7
+python scripts/published_covariances.py    # Figure 3
+python scripts/relative_risk_solutions.py  # Figure 4, Table 4
+python scripts/simulation.py               # Figure 5
+Rscript r/noisy_inputs.R                   # Table 5
 ```
 
-The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on eight cores; add `--studies 4000` for a quick, less precise version. The other scripts take about two minutes together.
+The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about five minutes on twelve cores; add `--studies 10000` for a quick, less precise version. The other scripts take about two minutes together.
 
 ## Development
 

@@ -1,0 +1,898 @@
+id,pmcid,exposure,outcome,subset,table,type,level,position,cases,n,estimate,lower,upper
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,0,377,718,1,0.86,1.16
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,1,162,328,0.89,0.72,1.12
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,2,97,181,1.04,0.77,1.4
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,3,254,526,0.84,0.71,1
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,4,249,468,1.05,0.88,1.27
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,5,133,263,0.92,0.72,1.18
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,6,73,152,0.85,0.61,1.17
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,7,105,229,0.79,0.61,1.03
+PMC2361642-1,PMC2361642,Body fatness at age 10 and at diagnosis,Breast cancer,premenopausal,Table 2,cc,95,8,108,240,0.75,0.58,0.97
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,0,1478,6031,1,0.95,1.06
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,-1,872,3265,1.11,1.03,1.19
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,1,1319,5902,1.02,0.97,1.08
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,2,22,63,1.55,1.02,2.35
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,3,54,125,1.72,1.3,2.24
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,4,240,908,1.39,1.22,1.58
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,5,20,63,1.9,1.22,2.96
+PMC2948649-1,PMC2948649,Kidney function,Coronary heart disease,,Table 3,ci,95,6,5,12,4.29,1.78,10.3
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,0,1404,6031,1,0.95,1.06
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,-1,803,3265,1.13,1.05,1.21
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,1,1346,5902,0.95,0.9,1
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,2,13,63,1.33,0.77,2.29
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,3,21,125,0.76,0.5,1.17
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,4,258,908,1.06,0.94,1.21
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,5,26,63,1.82,1.24,2.68
+PMC2948649-2,PMC2948649,Kidney function,Nonvascular death,,Table 3,ci,95,6,4,12,5.97,2.24,15.9
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,0,15792,233516,1,0.98,1.02
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,1,14213,196773,1.08,1.07,1.1
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,2,28806,388515,1.12,1.11,1.14
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,3,22571,288893,1.2,1.18,1.22
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,4,11902,143289,1.28,1.25,1.3
+PMC3148429-1,PMC3148429,Height,Cancer,,Table 2,ci,95,5,4092,46138,1.37,1.33,1.42
+PMC3317899-1,PMC3317899,Height,Ovarian cancer,,Table 2,cc,99,0,5221,23555,1,0.95,1.05
+PMC3317899-1,PMC3317899,Height,Ovarian cancer,,Table 2,cc,99,1,5678,24909,1.1,1.05,1.16
+PMC3317899-1,PMC3317899,Height,Ovarian cancer,,Table 2,cc,99,2,4961,21459,1.15,1.1,1.21
+PMC3317899-1,PMC3317899,Height,Ovarian cancer,,Table 2,cc,99,3,3587,14646,1.27,1.2,1.35
+PMC3317899-2,PMC3317899,Weight,Ovarian cancer,,Table 2,cc,99,0,5870,25774,1,0.95,1.05
+PMC3317899-2,PMC3317899,Weight,Ovarian cancer,,Table 2,cc,99,1,6379,28576,1.02,0.97,1.06
+PMC3317899-2,PMC3317899,Weight,Ovarian cancer,,Table 2,cc,99,2,3939,17122,1.07,1.02,1.14
+PMC3317899-2,PMC3317899,Weight,Ovarian cancer,,Table 2,cc,99,3,3114,12242,1.18,1.1,1.26
+PMC3317899-3,PMC3317899,Body mass index,Ovarian cancer,,Table 2,cc,99,0,6299,27308,1,0.95,1.05
+PMC3317899-3,PMC3317899,Body mass index,Ovarian cancer,,Table 2,cc,99,1,4024,17578,1.05,1,1.11
+PMC3317899-3,PMC3317899,Body mass index,Ovarian cancer,,Table 2,cc,99,2,4351,19141,1.08,1.02,1.13
+PMC3317899-3,PMC3317899,Body mass index,Ovarian cancer,,Table 2,cc,99,3,1771,7663,1.07,0.99,1.17
+PMC3317899-3,PMC3317899,Body mass index,Ovarian cancer,,Table 2,cc,99,4,3043,12478,1.13,1.06,1.2
+PMC3389421-1,PMC3389421,Body mass index,Endometrial cancer,,Table 2,ci,95,0,139,50231,1,0.84,1.19
+PMC3389421-1,PMC3389421,Body mass index,Endometrial cancer,,Table 2,ci,95,1,465,121047,1.4,1.27,1.53
+PMC3389421-1,PMC3389421,Body mass index,Endometrial cancer,,Table 2,ci,95,2,390,54417,2.63,2.39,2.91
+PMC3389421-1,PMC3389421,Body mass index,Endometrial cancer,,Table 2,ci,95,3,158,11464,5.07,4.33,5.93
+PMC3389421-1,PMC3389421,Body mass index,Endometrial cancer,,Table 2,ci,95,4,258,12632,7.72,6.79,8.77
+PMC3389421-2,PMC3389421,Body size at age 10,Endometrial cancer,,Table 2,ci,95,0,392,72971,1,0.9,1.11
+PMC3389421-2,PMC3389421,Body size at age 10,Endometrial cancer,,Table 2,ci,95,1,724,138523,0.87,0.81,0.94
+PMC3389421-2,PMC3389421,Body size at age 10,Endometrial cancer,,Table 2,ci,95,2,294,38297,0.9,0.8,1.02
+PMC3389421-3,PMC3389421,Clothes size at age 20,Endometrial cancer,,Table 2,ci,95,0,244,67492,1,0.88,1.14
+PMC3389421-3,PMC3389421,Clothes size at age 20,Endometrial cancer,,Table 2,ci,95,1,484,96505,1.1,1.01,1.2
+PMC3389421-3,PMC3389421,Clothes size at age 20,Endometrial cancer,,Table 2,ci,95,2,682,85794,1.03,0.94,1.14
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,0,109,41818,1,0.83,1.21
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,1,660,180331,1.41,1.3,1.52
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,2,1620,313534,1.98,1.89,2.08
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,3,1614,251549,2.47,2.35,2.59
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,4,1204,162477,2.87,2.71,3.04
+PMC3405513-1,PMC3405513,Body mass index,Ankle fracture,,Table 2,ci,95,5,1600,205595,3.09,2.94,3.26
+PMC3405513-2,PMC3405513,Strenuous exercise,Ankle fracture,,Table 2,ci,95,0,3295,553040,1,0.96,1.04
+PMC3405513-2,PMC3405513,Strenuous exercise,Ankle fracture,,Table 2,ci,95,1,2068,356539,1.03,0.99,1.08
+PMC3405513-2,PMC3405513,Strenuous exercise,Ankle fracture,,Table 2,ci,95,2,1444,245725,1.06,1.01,1.12
+PMC3405513-3,PMC3405513,Any exercise,Ankle fracture,,Table 2,ci,95,0,1293,221077,1,0.95,1.06
+PMC3405513-3,PMC3405513,Any exercise,Ankle fracture,,Table 2,ci,95,1,1425,251069,1.01,0.96,1.07
+PMC3405513-3,PMC3405513,Any exercise,Ankle fracture,,Table 2,ci,95,2,1395,248279,1,0.95,1.06
+PMC3405513-3,PMC3405513,Any exercise,Ankle fracture,,Table 2,ci,95,3,1981,325241,1.11,1.06,1.16
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,0,442,41818,1,0.91,1.1
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,1,1800,180331,0.94,0.9,0.99
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,2,2892,313534,0.85,0.82,0.88
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,3,2079,251549,0.74,0.71,0.77
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,4,1224,162477,0.67,0.63,0.71
+PMC3405513-4,PMC3405513,Body mass index,Wrist fracture,,Table 2,ci,95,5,1296,205595,0.57,0.54,0.6
+PMC3405513-5,PMC3405513,Strenuous exercise,Wrist fracture,,Table 2,ci,95,0,4654,553040,1,0.97,1.03
+PMC3405513-5,PMC3405513,Strenuous exercise,Wrist fracture,,Table 2,ci,95,1,2910,356539,0.98,0.94,1.01
+PMC3405513-5,PMC3405513,Strenuous exercise,Wrist fracture,,Table 2,ci,95,2,2169,245725,1.02,0.98,1.07
+PMC3405513-6,PMC3405513,Any exercise,Wrist fracture,,Table 2,ci,95,0,1823,221077,1,0.95,1.05
+PMC3405513-6,PMC3405513,Any exercise,Wrist fracture,,Table 2,ci,95,1,1952,251069,0.95,0.91,0.99
+PMC3405513-6,PMC3405513,Any exercise,Wrist fracture,,Table 2,ci,95,2,2088,248279,0.94,0.9,0.98
+PMC3405513-6,PMC3405513,Any exercise,Wrist fracture,,Table 2,ci,95,3,2874,325241,0.94,0.91,0.98
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,0,497,41818,1,0.91,1.09
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,1,1168,180331,0.62,0.58,0.66
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,2,1451,313534,0.44,0.42,0.46
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,3,1032,251549,0.37,0.35,0.39
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,4,543,162477,0.28,0.26,0.31
+PMC3405513-7,PMC3405513,Body mass index,Hip fracture,,Table 2,ci,95,5,576,205595,0.23,0.21,0.25
+PMC3405513-8,PMC3405513,Strenuous exercise,Hip fracture,,Table 2,ci,95,0,3149,553040,1,0.96,1.04
+PMC3405513-8,PMC3405513,Strenuous exercise,Hip fracture,,Table 2,ci,95,1,1292,356539,0.74,0.7,0.79
+PMC3405513-8,PMC3405513,Strenuous exercise,Hip fracture,,Table 2,ci,95,2,826,245725,0.63,0.59,0.67
+PMC3405513-9,PMC3405513,Any exercise,Hip fracture,,Table 2,ci,95,0,1252,221077,1,0.94,1.06
+PMC3405513-9,PMC3405513,Any exercise,Hip fracture,,Table 2,ci,95,1,937,251069,0.78,0.74,0.84
+PMC3405513-9,PMC3405513,Any exercise,Hip fracture,,Table 2,ci,95,2,912,248279,0.67,0.63,0.72
+PMC3405513-9,PMC3405513,Any exercise,Hip fracture,,Table 2,ci,95,3,1505,325241,0.72,0.68,0.76
+PMC3502092-1,PMC3502092,Parental education,Drop-out from a cohort,not traced,Table 2,cc,95,0,28,413,1,0.7,1.5
+PMC3502092-1,PMC3502092,Parental education,Drop-out from a cohort,not traced,Table 2,cc,95,-1,5,201,0.3,0.1,0.7
+PMC3502092-1,PMC3502092,Parental education,Drop-out from a cohort,not traced,Table 2,cc,95,1,18,191,1.4,0.8,2.4
+PMC3502092-2,PMC3502092,Walking ability,Drop-out from a cohort,refusal,Table 2,cc,95,0,51,225,1,0.7,1.4
+PMC3502092-2,PMC3502092,Walking ability,Drop-out from a cohort,refusal,Table 2,cc,95,1,15,147,0.3,0.2,0.6
+PMC3502092-2,PMC3502092,Walking ability,Drop-out from a cohort,refusal,Table 2,cc,95,2,25,126,0.8,0.5,1.3
+PMC3502092-2,PMC3502092,Walking ability,Drop-out from a cohort,refusal,Table 2,cc,95,3,15,100,0.5,0.3,0.9
+PMC3502092-2,PMC3502092,Walking ability,Drop-out from a cohort,refusal,Table 2,cc,95,4,13,112,0.4,0.2,0.8
+PMC3502092-3,PMC3502092,Parental education,Drop-out from a cohort,refusal,Table 2,cc,95,0,57,359,1,0.8,1.3
+PMC3502092-3,PMC3502092,Parental education,Drop-out from a cohort,refusal,Table 2,cc,95,-1,25,190,0.6,0.4,0.9
+PMC3502092-3,PMC3502092,Parental education,Drop-out from a cohort,refusal,Table 2,cc,95,1,37,161,1.9,1.2,3
+PMC3502092-4,PMC3502092,Parental stress,Drop-out from a cohort,refusal,Table 2,cc,95,0,73,517,1,0.7,1.3
+PMC3502092-4,PMC3502092,Parental stress,Drop-out from a cohort,refusal,Table 2,cc,95,1,36,166,2.2,1.5,3.3
+PMC3502092-4,PMC3502092,Parental stress,Drop-out from a cohort,refusal,Table 2,cc,95,2,10,27,4.3,1.8,10.3
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,0,22,102,1,0.6,1.7
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,1,8,93,0.3,0.2,0.7
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,2,6,74,0.4,0.2,1
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,3,26,103,2.1,1.3,3.5
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,4,12,85,0.7,0.3,1.3
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,5,22,63,2.6,1.5,4.5
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,6,7,57,0.5,0.2,1.2
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,7,10,63,0.7,0.4,1.5
+PMC3502092-5,PMC3502092,Region,Drop-out from a cohort,refusal,Table 2,cc,95,8,6,70,0.3,0.1,0.8
+PMC3502092-6,PMC3502092,Parental education,Drop-out from a cohort,all reasons,Table 2,cc,95,0,111,412,1,0.8,1.2
+PMC3502092-6,PMC3502092,Parental education,Drop-out from a cohort,all reasons,Table 2,cc,95,-1,36,201,0.4,0.3,0.7
+PMC3502092-6,PMC3502092,Parental education,Drop-out from a cohort,all reasons,Table 2,cc,95,1,67,191,1.7,1.2,2.4
+PMC3502092-7,PMC3502092,Parental stress,Drop-out from a cohort,all reasons,Table 2,cc,95,0,138,581,1,0.8,1.3
+PMC3502092-7,PMC3502092,Parental stress,Drop-out from a cohort,all reasons,Table 2,cc,95,1,60,190,1.8,1.3,2.5
+PMC3502092-7,PMC3502092,Parental stress,Drop-out from a cohort,all reasons,Table 2,cc,95,2,16,33,3.6,1.7,7.6
+PMC3502092-8,PMC3502092,Family structure,Drop-out from a cohort,all reasons,Table 2,cc,95,0,135,567,1,0.8,1.2
+PMC3502092-8,PMC3502092,Family structure,Drop-out from a cohort,all reasons,Table 2,cc,95,1,35,81,2.7,1.7,4.3
+PMC3502092-8,PMC3502092,Family structure,Drop-out from a cohort,all reasons,Table 2,cc,95,2,10,18,4.7,1.7,13
+PMC3502092-8,PMC3502092,Family structure,Drop-out from a cohort,all reasons,Table 2,cc,95,3,34,138,1.1,0.7,1.6
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,0,34,114,1,0.6,1.5
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,1,16,101,0.4,0.2,0.7
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,2,13,81,0.4,0.2,0.8
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,3,36,113,1.9,1.2,3
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,4,23,96,0.8,0.5,1.3
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,5,44,85,3.3,2.1,5.2
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,6,17,67,0.9,0.5,1.7
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,7,21,73,1.1,0.7,1.9
+PMC3502092-9,PMC3502092,Region,Drop-out from a cohort,all reasons,Table 2,cc,95,8,10,74,0.3,0.2,0.7
+PMC4008623-1,PMC4008623,Years of smoking,Symptoms of tuberculosis,men,Table 3,cc,99,0,209,15058,1,0.81,1.23
+PMC4008623-1,PMC4008623,Years of smoking,Symptoms of tuberculosis,men,Table 3,cc,99,1,71,4817,1.06,0.74,1.52
+PMC4008623-1,PMC4008623,Years of smoking,Symptoms of tuberculosis,men,Table 3,cc,99,2,45,2804,1.16,0.76,1.78
+PMC4008623-1,PMC4008623,Years of smoking,Symptoms of tuberculosis,men,Table 3,cc,99,3,34,1574,1.57,1,2.54
+PMC4008623-2,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,men,Table 3,cc,99,0,209,15058,1,0.87,1.21
+PMC4008623-2,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,men,Table 3,cc,99,1,84,5673,1.09,0.62,1.93
+PMC4008623-2,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,men,Table 3,cc,99,2,38,2685,1.09,0.57,2.09
+PMC4008623-2,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,men,Table 3,cc,99,3,28,837,2.19,1.08,4.44
+PMC4008623-3,PMC4008623,Alcohol,Symptoms of tuberculosis,men,Table 3,cc,99,0,211,15126,1,0.82,1.23
+PMC4008623-3,PMC4008623,Alcohol,Symptoms of tuberculosis,men,Table 3,cc,99,1,150,9896,1.25,0.94,1.66
+PMC4008623-3,PMC4008623,Alcohol,Symptoms of tuberculosis,men,Table 3,cc,99,2,24,1459,1.31,0.74,2.3
+PMC4008623-4,PMC4008623,Body mass index,Symptoms of tuberculosis,men,Table 3,cc,99,0,204,18469,1,0.79,1.19
+PMC4008623-4,PMC4008623,Body mass index,Symptoms of tuberculosis,men,Table 3,cc,99,1,37,1855,1.65,1.01,2.67
+PMC4008623-4,PMC4008623,Body mass index,Symptoms of tuberculosis,men,Table 3,cc,99,2,22,566,3.4,1.95,5.94
+PMC4008623-4,PMC4008623,Body mass index,Symptoms of tuberculosis,men,Table 3,cc,99,3,26,674,3.47,1.91,6.3
+PMC4008623-5,PMC4008623,Years of smoking,Symptoms of tuberculosis,women,Table 3,cc,99,0,316,28298,1,0.83,1.2
+PMC4008623-5,PMC4008623,Years of smoking,Symptoms of tuberculosis,women,Table 3,cc,99,1,37,1315,2.78,1.65,4.7
+PMC4008623-5,PMC4008623,Years of smoking,Symptoms of tuberculosis,women,Table 3,cc,99,2,9,648,1.38,0.53,3.57
+PMC4008623-5,PMC4008623,Years of smoking,Symptoms of tuberculosis,women,Table 3,cc,99,3,13,471,2.04,0.82,5.08
+PMC4008623-6,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,women,Table 3,cc,99,0,316,28298,1,0.81,1.23
+PMC4008623-6,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,women,Table 3,cc,99,1,45,1971,1.71,1.12,2.61
+PMC4008623-6,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,women,Table 3,cc,99,2,11,383,2.52,1.13,5.63
+PMC4008623-6,PMC4008623,Cigarettes per day,Symptoms of tuberculosis,women,Table 3,cc,99,3,3,80,2.96,0.64,13.62
+PMC4008623-7,PMC4008623,Alcohol,Symptoms of tuberculosis,women,Table 3,cc,99,0,296,25155,1,0.86,1.16
+PMC4008623-7,PMC4008623,Alcohol,Symptoms of tuberculosis,women,Table 3,cc,99,1,91,5906,1.58,1.08,2.31
+PMC4008623-7,PMC4008623,Alcohol,Symptoms of tuberculosis,women,Table 3,cc,99,2,7,213,3.16,0.84,11.89
+PMC4008623-8,PMC4008623,Body mass index,Symptoms of tuberculosis,women,Table 3,cc,99,0,192,19357,1,0.79,1.17
+PMC4008623-8,PMC4008623,Body mass index,Symptoms of tuberculosis,women,Table 3,cc,99,1,35,2371,1.51,0.93,2.45
+PMC4008623-8,PMC4008623,Body mass index,Symptoms of tuberculosis,women,Table 3,cc,99,2,14,774,1.78,0.86,3.68
+PMC4008623-8,PMC4008623,Body mass index,Symptoms of tuberculosis,women,Table 3,cc,99,3,26,961,2.66,1.53,4.63
+PMC4340062-1,PMC4340062,Tea,Endometrial cancer,,Table 3,ci,95,0,893,130682,1,0.94,1.07
+PMC4340062-1,PMC4340062,Tea,Endometrial cancer,,Table 3,ci,95,-1,647,87124,1.04,0.96,1.14
+PMC4340062-1,PMC4340062,Tea,Endometrial cancer,,Table 3,ci,95,1,1374,184707,1.05,1,1.11
+PMC4340062-1,PMC4340062,Tea,Endometrial cancer,,Table 3,ci,95,2,1153,157843,1.01,0.95,1.08
+PMC4340062-2,PMC4340062,Coffee,Endometrial cancer,,Table 4,ci,95,0,1839,246885,1,0.95,1.05
+PMC4340062-2,PMC4340062,Coffee,Endometrial cancer,,Table 4,ci,95,-1,1009,140498,0.99,0.92,1.06
+PMC4340062-2,PMC4340062,Coffee,Endometrial cancer,,Table 4,ci,95,1,842,118551,0.94,0.88,1.01
+PMC4340062-2,PMC4340062,Coffee,Endometrial cancer,,Table 4,ci,95,2,377,54422,0.92,0.82,1.03
+PMC4896382-1,PMC4896382,Fresh fruit,Cardiovascular death,,Table 2,ci,95,0,735,28479,1,0.93,1.08
+PMC4896382-1,PMC4896382,Fresh fruit,Cardiovascular death,,Table 2,ci,95,1,2341,156098,0.82,0.78,0.86
+PMC4896382-1,PMC4896382,Fresh fruit,Cardiovascular death,,Table 2,ci,95,2,1375,143183,0.76,0.72,0.8
+PMC4896382-1,PMC4896382,Fresh fruit,Cardiovascular death,,Table 2,ci,95,3,270,42519,0.64,0.57,0.72
+PMC4896382-1,PMC4896382,Fresh fruit,Cardiovascular death,,Table 2,ci,95,4,452,81386,0.6,0.54,0.67
+PMC4896382-2,PMC4896382,Fresh fruit,Major coronary events,,Table 2,ci,95,0,335,28479,1,0.89,1.12
+PMC4896382-2,PMC4896382,Fresh fruit,Major coronary events,,Table 2,ci,95,1,1043,156098,0.83,0.77,0.89
+PMC4896382-2,PMC4896382,Fresh fruit,Major coronary events,,Table 2,ci,95,2,687,143183,0.77,0.71,0.83
+PMC4896382-2,PMC4896382,Fresh fruit,Major coronary events,,Table 2,ci,95,3,142,42519,0.64,0.54,0.75
+PMC4896382-2,PMC4896382,Fresh fruit,Major coronary events,,Table 2,ci,95,4,344,81386,0.66,0.58,0.75
+PMC4896382-3,PMC4896382,Fresh fruit,Ischemic stroke,,Table 2,ci,95,0,1477,28479,1,0.95,1.06
+PMC4896382-3,PMC4896382,Fresh fruit,Ischemic stroke,,Table 2,ci,95,1,5194,156098,0.9,0.87,0.93
+PMC4896382-3,PMC4896382,Fresh fruit,Ischemic stroke,,Table 2,ci,95,2,3917,143183,0.83,0.81,0.86
+PMC4896382-3,PMC4896382,Fresh fruit,Ischemic stroke,,Table 2,ci,95,3,1034,42519,0.79,0.74,0.84
+PMC4896382-3,PMC4896382,Fresh fruit,Ischemic stroke,,Table 2,ci,95,4,2957,81386,0.75,0.72,0.79
+PMC4896382-4,PMC4896382,Fresh fruit,Hemorrhagic stroke,,Table 2,ci,95,0,399,28479,1,0.9,1.11
+PMC4896382-4,PMC4896382,Fresh fruit,Hemorrhagic stroke,,Table 2,ci,95,1,1621,156098,0.86,0.82,0.91
+PMC4896382-4,PMC4896382,Fresh fruit,Hemorrhagic stroke,,Table 2,ci,95,2,1009,143183,0.81,0.76,0.86
+PMC4896382-4,PMC4896382,Fresh fruit,Hemorrhagic stroke,,Table 2,ci,95,3,225,42519,0.76,0.66,0.87
+PMC4896382-4,PMC4896382,Fresh fruit,Hemorrhagic stroke,,Table 2,ci,95,4,269,81386,0.64,0.56,0.74
+PMC4896382-5,PMC4896382,Fresh fruit,Other ischemic heart disease,,Table 2,ci,95,0,1190,28479,1,0.94,1.06
+PMC4896382-5,PMC4896382,Fresh fruit,Other ischemic heart disease,,Table 2,ci,95,1,5694,156098,0.96,0.93,0.99
+PMC4896382-5,PMC4896382,Fresh fruit,Other ischemic heart disease,,Table 2,ci,95,2,4573,143183,0.9,0.88,0.93
+PMC4896382-5,PMC4896382,Fresh fruit,Other ischemic heart disease,,Table 2,ci,95,3,1421,42519,0.92,0.88,0.97
+PMC4896382-5,PMC4896382,Fresh fruit,Other ischemic heart disease,,Table 2,ci,95,4,3685,81386,0.88,0.85,0.92
+PMC4896382-6,PMC4896382,Fresh fruit,Other cerebrovascular disease,,Table 2,ci,95,0,717,28479,1,0.93,1.08
+PMC4896382-6,PMC4896382,Fresh fruit,Other cerebrovascular disease,,Table 2,ci,95,1,4013,156098,1.02,0.98,1.06
+PMC4896382-6,PMC4896382,Fresh fruit,Other cerebrovascular disease,,Table 2,ci,95,2,3309,143183,0.96,0.93,0.99
+PMC4896382-6,PMC4896382,Fresh fruit,Other cerebrovascular disease,,Table 2,ci,95,3,894,42519,0.92,0.86,0.98
+PMC4896382-6,PMC4896382,Fresh fruit,Other cerebrovascular disease,,Table 2,ci,95,4,2121,81386,0.88,0.84,0.93
+PMC4973709-1,PMC4973709,Body mass index,Femur fracture (not neck),,Table 2,ci,95,0,414,493662,1,0.9,1.11
+PMC4973709-1,PMC4973709,Body mass index,Femur fracture (not neck),,Table 2,ci,95,-1,65,41785,1.73,1.35,2.21
+PMC4973709-1,PMC4973709,Body mass index,Femur fracture (not neck),,Table 2,ci,95,1,396,413866,1.04,0.94,1.15
+PMC4973709-1,PMC4973709,Body mass index,Femur fracture (not neck),,Table 2,ci,95,2,183,146079,1.25,1.08,1.45
+PMC4973709-1,PMC4973709,Body mass index,Femur fracture (not neck),,Table 2,ci,95,3,108,59429,1.74,1.43,2.12
+PMC4973709-2,PMC4973709,Strenuous exercise,Femur fracture (not neck),,Table 2,ci,95,0,737,552793,1,0.91,1.1
+PMC4973709-2,PMC4973709,Strenuous exercise,Femur fracture (not neck),,Table 2,ci,95,1,251,356399,0.73,0.64,0.82
+PMC4973709-2,PMC4973709,Strenuous exercise,Femur fracture (not neck),,Table 2,ci,95,2,178,245629,0.68,0.58,0.8
+PMC4973709-3,PMC4973709,Any exercise,Femur fracture (not neck),,Table 2,ci,95,0,332,220982,1,0.88,1.14
+PMC4973709-3,PMC4973709,Any exercise,Femur fracture (not neck),,Table 2,ci,95,1,189,250970,0.69,0.6,0.8
+PMC4973709-3,PMC4973709,Any exercise,Femur fracture (not neck),,Table 2,ci,95,2,177,248189,0.67,0.58,0.78
+PMC4973709-3,PMC4973709,Any exercise,Femur fracture (not neck),,Table 2,ci,95,3,320,325081,0.87,0.77,0.98
+PMC4973709-4,PMC4973709,Body mass index,Femoral neck fracture,,Table 2,ci,95,0,4839,493662,1,0.97,1.03
+PMC4973709-4,PMC4973709,Body mass index,Femoral neck fracture,,Table 2,ci,95,-1,854,41785,1.87,1.74,2
+PMC4973709-4,PMC4973709,Body mass index,Femoral neck fracture,,Table 2,ci,95,1,2978,413866,0.68,0.66,0.71
+PMC4973709-4,PMC4973709,Body mass index,Femoral neck fracture,,Table 2,ci,95,2,887,146079,0.55,0.51,0.58
+PMC4973709-4,PMC4973709,Body mass index,Femoral neck fracture,,Table 2,ci,95,3,329,59429,0.5,0.45,0.56
+PMC4973709-5,PMC4973709,Strenuous exercise,Femoral neck fracture,,Table 2,ci,95,0,5867,552793,1,0.97,1.03
+PMC4973709-5,PMC4973709,Strenuous exercise,Femoral neck fracture,,Table 2,ci,95,1,2398,356399,0.79,0.76,0.82
+PMC4973709-5,PMC4973709,Strenuous exercise,Femoral neck fracture,,Table 2,ci,95,2,1622,245629,0.71,0.67,0.74
+PMC4973709-6,PMC4973709,Any exercise,Femoral neck fracture,,Table 2,ci,95,0,2334,220982,1,0.95,1.05
+PMC4973709-6,PMC4973709,Any exercise,Femoral neck fracture,,Table 2,ci,95,1,1741,250970,0.84,0.8,0.88
+PMC4973709-6,PMC4973709,Any exercise,Femoral neck fracture,,Table 2,ci,95,2,1715,248189,0.8,0.76,0.84
+PMC4973709-6,PMC4973709,Any exercise,Femoral neck fracture,,Table 2,ci,95,3,2835,325081,0.88,0.85,0.91
+PMC4973709-7,PMC4973709,Body mass index,Lower leg fracture,,Table 2,ci,95,0,1230,493662,1,0.94,1.06
+PMC4973709-7,PMC4973709,Body mass index,Lower leg fracture,,Table 2,ci,95,-1,123,41785,1.14,0.95,1.36
+PMC4973709-7,PMC4973709,Body mass index,Lower leg fracture,,Table 2,ci,95,1,1183,413866,1.12,1.06,1.19
+PMC4973709-7,PMC4973709,Body mass index,Lower leg fracture,,Table 2,ci,95,2,472,146079,1.24,1.13,1.36
+PMC4973709-7,PMC4973709,Body mass index,Lower leg fracture,,Table 2,ci,95,3,191,59429,1.21,1.04,1.4
+PMC4973709-8,PMC4973709,Strenuous exercise,Lower leg fracture,,Table 2,ci,95,0,1622,552793,1,0.94,1.07
+PMC4973709-8,PMC4973709,Strenuous exercise,Lower leg fracture,,Table 2,ci,95,1,905,356399,0.99,0.93,1.06
+PMC4973709-8,PMC4973709,Strenuous exercise,Lower leg fracture,,Table 2,ci,95,2,672,245629,1.03,0.95,1.12
+PMC4973709-9,PMC4973709,Any exercise,Lower leg fracture,,Table 2,ci,95,0,671,220982,1,0.91,1.1
+PMC4973709-9,PMC4973709,Any exercise,Lower leg fracture,,Table 2,ci,95,1,636,250970,0.91,0.84,0.99
+PMC4973709-9,PMC4973709,Any exercise,Lower leg fracture,,Table 2,ci,95,2,570,248189,0.81,0.74,0.88
+PMC4973709-9,PMC4973709,Any exercise,Lower leg fracture,,Table 2,ci,95,3,962,325081,1,0.94,1.07
+PMC4973709-10,PMC4973709,Body mass index,Ankle fracture,,Table 2,ci,95,0,3484,493662,1,0.97,1.04
+PMC4973709-10,PMC4973709,Body mass index,Ankle fracture,,Table 2,ci,95,-1,192,41785,0.65,0.57,0.75
+PMC4973709-10,PMC4973709,Body mass index,Ankle fracture,,Table 2,ci,95,1,4122,413866,1.42,1.38,1.46
+PMC4973709-10,PMC4973709,Body mass index,Ankle fracture,,Table 2,ci,95,2,1685,146079,1.67,1.59,1.75
+PMC4973709-10,PMC4973709,Body mass index,Ankle fracture,,Table 2,ci,95,3,609,59429,1.53,1.41,1.66
+PMC4973709-11,PMC4973709,Strenuous exercise,Ankle fracture,,Table 2,ci,95,0,4896,552793,1,0.96,1.04
+PMC4973709-11,PMC4973709,Strenuous exercise,Ankle fracture,,Table 2,ci,95,1,3056,356399,1.03,1,1.07
+PMC4973709-11,PMC4973709,Strenuous exercise,Ankle fracture,,Table 2,ci,95,2,2140,245629,1.03,0.99,1.08
+PMC4973709-12,PMC4973709,Any exercise,Ankle fracture,,Table 2,ci,95,0,1964,220982,1,0.95,1.05
+PMC4973709-12,PMC4973709,Any exercise,Ankle fracture,,Table 2,ci,95,1,2061,250970,0.95,0.91,0.99
+PMC4973709-12,PMC4973709,Any exercise,Ankle fracture,,Table 2,ci,95,2,2070,248189,0.95,0.91,1
+PMC4973709-12,PMC4973709,Any exercise,Ankle fracture,,Table 2,ci,95,3,2939,325081,1.04,1,1.09
+PMC4973709-13,PMC4973709,Body mass index,Forearm fracture (not wrist),,Table 3,ci,95,0,1324,493662,1,0.94,1.06
+PMC4973709-13,PMC4973709,Body mass index,Forearm fracture (not wrist),,Table 3,ci,95,-1,161,41785,1.42,1.22,1.67
+PMC4973709-13,PMC4973709,Body mass index,Forearm fracture (not wrist),,Table 3,ci,95,1,960,413866,0.85,0.8,0.9
+PMC4973709-13,PMC4973709,Body mass index,Forearm fracture (not wrist),,Table 3,ci,95,2,349,146079,0.87,0.78,0.96
+PMC4973709-13,PMC4973709,Body mass index,Forearm fracture (not wrist),,Table 3,ci,95,3,132,59429,0.82,0.69,0.98
+PMC4973709-14,PMC4973709,Strenuous exercise,Forearm fracture (not wrist),,Table 3,ci,95,0,1460,552793,1,0.94,1.07
+PMC4973709-14,PMC4973709,Strenuous exercise,Forearm fracture (not wrist),,Table 3,ci,95,1,833,356399,0.92,0.85,0.98
+PMC4973709-14,PMC4973709,Strenuous exercise,Forearm fracture (not wrist),,Table 3,ci,95,2,633,245629,0.98,0.9,1.06
+PMC4973709-15,PMC4973709,Any exercise,Forearm fracture (not wrist),,Table 3,ci,95,0,555,220982,1,0.91,1.1
+PMC4973709-15,PMC4973709,Any exercise,Forearm fracture (not wrist),,Table 3,ci,95,1,587,250970,0.98,0.9,1.07
+PMC4973709-15,PMC4973709,Any exercise,Forearm fracture (not wrist),,Table 3,ci,95,2,574,248189,0.9,0.83,0.98
+PMC4973709-15,PMC4973709,Any exercise,Forearm fracture (not wrist),,Table 3,ci,95,3,861,325081,0.97,0.91,1.05
+PMC4973709-16,PMC4973709,Body mass index,Wrist fracture,,Table 3,ci,95,0,7747,493662,1,0.98,1.02
+PMC4973709-16,PMC4973709,Body mass index,Wrist fracture,,Table 3,ci,95,-1,764,41785,1.19,1.11,1.28
+PMC4973709-16,PMC4973709,Body mass index,Wrist fracture,,Table 3,ci,95,1,5345,413866,0.8,0.77,0.82
+PMC4973709-16,PMC4973709,Body mass index,Wrist fracture,,Table 3,ci,95,2,1513,146079,0.64,0.61,0.67
+PMC4973709-16,PMC4973709,Body mass index,Wrist fracture,,Table 3,ci,95,3,514,59429,0.56,0.51,0.61
+PMC4973709-17,PMC4973709,Strenuous exercise,Wrist fracture,,Table 3,ci,95,0,7574,552793,1,0.97,1.03
+PMC4973709-17,PMC4973709,Strenuous exercise,Wrist fracture,,Table 3,ci,95,1,4787,356399,1,0.98,1.03
+PMC4973709-17,PMC4973709,Strenuous exercise,Wrist fracture,,Table 3,ci,95,2,3522,245629,1.03,0.99,1.06
+PMC4973709-18,PMC4973709,Any exercise,Wrist fracture,,Table 3,ci,95,0,2938,220982,1,0.96,1.04
+PMC4973709-18,PMC4973709,Any exercise,Wrist fracture,,Table 3,ci,95,1,3120,250970,0.93,0.9,0.97
+PMC4973709-18,PMC4973709,Any exercise,Wrist fracture,,Table 3,ci,95,2,3422,248189,0.94,0.91,0.97
+PMC4973709-18,PMC4973709,Any exercise,Wrist fracture,,Table 3,ci,95,3,4782,325081,0.96,0.93,0.99
+PMC4973709-19,PMC4973709,Body mass index,Humerus fracture,,Table 3,ci,95,0,1939,493662,1,0.95,1.05
+PMC4973709-19,PMC4973709,Body mass index,Humerus fracture,,Table 3,ci,95,-1,207,41785,1.2,1.04,1.37
+PMC4973709-19,PMC4973709,Body mass index,Humerus fracture,,Table 3,ci,95,1,1765,413866,1.04,0.99,1.09
+PMC4973709-19,PMC4973709,Body mass index,Humerus fracture,,Table 3,ci,95,2,699,146079,1.14,1.06,1.23
+PMC4973709-19,PMC4973709,Body mass index,Humerus fracture,,Table 3,ci,95,3,321,59429,1.31,1.17,1.47
+PMC4973709-20,PMC4973709,Strenuous exercise,Humerus fracture,,Table 3,ci,95,0,2701,552793,1,0.95,1.05
+PMC4973709-20,PMC4973709,Strenuous exercise,Humerus fracture,,Table 3,ci,95,1,1345,356399,0.91,0.86,0.96
+PMC4973709-20,PMC4973709,Strenuous exercise,Humerus fracture,,Table 3,ci,95,2,885,245629,0.83,0.77,0.89
+PMC4973709-21,PMC4973709,Any exercise,Humerus fracture,,Table 3,ci,95,0,1046,220982,1,0.93,1.07
+PMC4973709-21,PMC4973709,Any exercise,Humerus fracture,,Table 3,ci,95,1,948,250970,0.97,0.9,1.03
+PMC4973709-21,PMC4973709,Any exercise,Humerus fracture,,Table 3,ci,95,2,925,248189,0.93,0.87,1
+PMC4973709-21,PMC4973709,Any exercise,Humerus fracture,,Table 3,ci,95,3,1421,325081,1.03,0.97,1.09
+PMC5342319-1,PMC5342319,Body mass index,"Chronic kidney disease, stage 4 or 5",,Table 2,ci,95,0,2305,449766,1,0.96,1.04
+PMC5342319-1,PMC5342319,Body mass index,"Chronic kidney disease, stage 4 or 5",,Table 2,ci,95,-1,256,74875,0.98,0.86,1.12
+PMC5342319-1,PMC5342319,Body mass index,"Chronic kidney disease, stage 4 or 5",,Table 2,ci,95,1,4457,505493,1.2,1.16,1.23
+PMC5342319-1,PMC5342319,Body mass index,"Chronic kidney disease, stage 4 or 5",,Table 2,ci,95,2,2795,245729,1.54,1.48,1.6
+PMC5342319-1,PMC5342319,Body mass index,"Chronic kidney disease, stage 4 or 5",,Table 2,ci,95,3,1677,129153,2.19,2.08,2.31
+PMC5342319-2,PMC5342319,Body mass index,End-stage kidney disease,,Table 2,ci,95,0,380,449766,1,0.9,1.11
+PMC5342319-2,PMC5342319,Body mass index,End-stage kidney disease,,Table 2,ci,95,-1,60,74875,1.33,0.99,1.78
+PMC5342319-2,PMC5342319,Body mass index,End-stage kidney disease,,Table 2,ci,95,1,639,505493,1,0.93,1.09
+PMC5342319-2,PMC5342319,Body mass index,End-stage kidney disease,,Table 2,ci,95,2,357,245729,1.02,0.92,1.14
+PMC5342319-2,PMC5342319,Body mass index,End-stage kidney disease,,Table 2,ci,95,3,251,129153,1.44,1.26,1.64
+PMC5396360-1,PMC5396360,Diabetes,Pancreatic cancer,,Table 2,ir,95,0,499,3894806,1,0.9,1.11
+PMC5396360-1,PMC5396360,Diabetes,Pancreatic cancer,,Table 2,ir,95,1,30,108552,1.54,1.08,2.2
+PMC5396360-1,PMC5396360,Diabetes,Pancreatic cancer,,Table 2,ir,95,2,56,122238,2.08,1.56,2.76
+PMC5396360-2,PMC5396360,Duration of diabetes,Pancreatic cancer,,Table 2,ir,95,0,499,3894806,1,0.9,1.11
+PMC5396360-2,PMC5396360,Duration of diabetes,Pancreatic cancer,,Table 2,ir,95,1,30,108552,1.54,1.07,2.2
+PMC5396360-2,PMC5396360,Duration of diabetes,Pancreatic cancer,,Table 2,ir,95,2,21,64714,2.11,1.43,3.09
+PMC5396360-2,PMC5396360,Duration of diabetes,Pancreatic cancer,,Table 2,ir,95,3,30,57374,2.16,1.5,3.11
+PMC5396360-3,PMC5396360,Random plasma glucose,Pancreatic cancer,,Table 2,ir,95,0,207,1893962,1,0.86,1.16
+PMC5396360-3,PMC5396360,Random plasma glucose,Pancreatic cancer,,Table 2,ir,95,1,208,1473516,1.11,0.97,1.24
+PMC5396360-3,PMC5396360,Random plasma glucose,Pancreatic cancer,,Table 2,ir,95,2,97,555171,1.22,1,1.5
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,0,779,26891,1,0.93,1.08
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,-1,166,2809,1.2,1.03,1.4
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,1,2534,76137,1.01,0.96,1.05
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,2,3306,76802,1.03,1,1.07
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,3,3021,50779,1.14,1.1,1.18
+PMC5547470-1,PMC5547470,Number of pregnancies,Coronary heart disease,,Table 2,ci,95,4,4634,56155,1.19,1.15,1.24
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,0,994,26891,1,0.94,1.07
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,-1,211,2809,1.06,0.93,1.22
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,1,3501,76137,0.99,0.95,1.02
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,2,4718,76802,1.02,0.99,1.05
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,3,4064,50779,1.03,1,1.06
+PMC5547470-2,PMC5547470,Number of pregnancies,Stroke,,Table 2,ci,95,4,6437,56155,1.09,1.05,1.13
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,0,2333,26891,1,0.96,1.04
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,-1,429,2809,1.14,1.04,1.26
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,1,8915,76137,1.07,1.04,1.09
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,2,11193,76802,1.1,1.08,1.12
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,3,8804,50779,1.13,1.11,1.15
+PMC5547470-3,PMC5547470,Number of pregnancies,Circulatory disease,,Table 2,ci,95,4,12294,56155,1.19,1.16,1.22
+PMC5887081-1,PMC5887081,Smoking,Diabetes,urban men,Table 2,ci,95,0,400,15278,1,0.9,1.11
+PMC5887081-1,PMC5887081,Smoking,Diabetes,urban men,Table 2,ci,95,1,229,6715,1.11,0.98,1.27
+PMC5887081-1,PMC5887081,Smoking,Diabetes,urban men,Table 2,ci,95,2,268,9735,1.09,0.97,1.24
+PMC5887081-1,PMC5887081,Smoking,Diabetes,urban men,Table 2,ci,95,3,1426,51990,1.18,1.12,1.25
+PMC5887081-2,PMC5887081,Smoking,Diabetes,rural men,Table 2,ci,95,0,319,12936,1,0.89,1.12
+PMC5887081-2,PMC5887081,Smoking,Diabetes,rural men,Table 2,ci,95,1,201,6235,1,0.87,1.14
+PMC5887081-2,PMC5887081,Smoking,Diabetes,rural men,Table 2,ci,95,2,291,12700,1.14,1.01,1.28
+PMC5887081-2,PMC5887081,Smoking,Diabetes,rural men,Table 2,ci,95,3,2060,82985,1.1,1.05,1.15
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,0,133,129561,1,0.84,1.19
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,-1,49,65112,0.72,0.54,0.95
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,1,292,143080,2.1,1.87,2.36
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,2,327,99889,4.34,3.93,4.79
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,3,348,45740,7.54,6.71,8.47
+PMC6349919-1,PMC6349919,Body mass index,Nonalcoholic fatty liver disease,,Table 2,ci,95,4,149,20609,9.64,8.19,11.33
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,0,585,129561,1,0.92,1.09
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,-1,344,65112,1.02,0.92,1.14
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,1,541,143080,0.91,0.84,0.99
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,2,276,99889,0.81,0.72,0.9
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,3,238,45740,0.99,0.86,1.15
+PMC6349919-2,PMC6349919,Body mass index,Liver cirrhosis,,Table 2,ci,95,4,98,20609,1.19,0.97,1.46
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,0,700,129561,1,0.93,1.08
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,-1,417,65112,1.02,0.93,1.13
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,1,693,143080,0.96,0.89,1.03
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,2,380,99889,0.89,0.81,0.98
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,3,280,45740,0.92,0.8,1.05
+PMC6349919-3,PMC6349919,Body mass index,Liver cancer,,Table 2,ci,95,4,98,20609,1.01,0.82,1.23
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,0,363,129561,1,0.9,1.11
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,-1,198,65112,1.06,0.92,1.22
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,1,425,143080,1.12,1.02,1.23
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,2,253,99889,1.1,0.98,1.24
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,3,176,45740,1.16,0.98,1.38
+PMC6349919-4,PMC6349919,Body mass index,Viral hepatitis,,Table 2,ci,95,4,62,20609,1.13,0.87,1.45
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,0,1048,129561,1,0.94,1.06
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,-1,544,65112,0.96,0.88,1.05
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,1,1012,143080,0.92,0.87,0.98
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,2,634,99889,1,0.93,1.08
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,3,436,45740,1.03,0.93,1.15
+PMC6349919-5,PMC6349919,Body mass index,Other liver diseases,,Table 2,ci,95,4,142,20609,1.06,0.9,1.25
+PMC6363974-1,PMC6363974,Cooking fuel,Major respiratory diseases,,Table 2,ci,95,0,2576,53130,1,0.96,1.04
+PMC6363974-1,PMC6363974,Cooking fuel,Major respiratory diseases,,Table 2,ci,95,1,4575,66115,1.14,1.1,1.17
+PMC6363974-1,PMC6363974,Cooking fuel,Major respiratory diseases,,Table 2,ci,95,2,12672,131270,1.36,1.32,1.4
+PMC6363974-2,PMC6363974,Cooking fuel,Chronic lower respiratory disease,,Table 2,ci,95,0,1093,53130,1,0.94,1.07
+PMC6363974-2,PMC6363974,Cooking fuel,Chronic lower respiratory disease,,Table 2,ci,95,1,2271,66115,1.2,1.15,1.26
+PMC6363974-2,PMC6363974,Cooking fuel,Chronic lower respiratory disease,,Table 2,ci,95,2,7189,131270,1.47,1.41,1.52
+PMC6363974-3,PMC6363974,Cooking fuel,Chronic obstructive pulmonary disease,,Table 2,ci,95,0,357,53130,1,0.89,1.12
+PMC6363974-3,PMC6363974,Cooking fuel,Chronic obstructive pulmonary disease,,Table 2,ci,95,1,778,66115,0.96,0.89,1.03
+PMC6363974-3,PMC6363974,Cooking fuel,Chronic obstructive pulmonary disease,,Table 2,ci,95,2,3263,131270,1.1,1.03,1.18
+PMC6363974-4,PMC6363974,Cooking fuel,Acute lower respiratory infection,,Table 2,ci,95,0,1037,53130,1,0.93,1.07
+PMC6363974-4,PMC6363974,Cooking fuel,Acute lower respiratory infection,,Table 2,ci,95,1,1871,66115,1.08,1.02,1.13
+PMC6363974-4,PMC6363974,Cooking fuel,Acute lower respiratory infection,,Table 2,ci,95,2,4416,131270,1.16,1.09,1.23
+PMC6363974-5,PMC6363974,Cooking fuel,Acute upper respiratory infection,,Table 2,ci,95,0,444,53130,1,0.9,1.11
+PMC6363974-5,PMC6363974,Cooking fuel,Acute upper respiratory infection,,Table 2,ci,95,1,584,66115,1.13,1.04,1.23
+PMC6363974-5,PMC6363974,Cooking fuel,Acute upper respiratory infection,,Table 2,ci,95,2,1983,131270,1.59,1.48,1.71
+PMC6363974-6,PMC6363974,Cooking fuel,Other upper respiratory disease,,Table 2,ci,95,0,327,53130,1,0.89,1.13
+PMC6363974-6,PMC6363974,Cooking fuel,Other upper respiratory disease,,Table 2,ci,95,1,424,66115,1.1,0.99,1.22
+PMC6363974-6,PMC6363974,Cooking fuel,Other upper respiratory disease,,Table 2,ci,95,2,984,131270,1.56,1.4,1.73
+PMC6363974-7,PMC6363974,Cooking fuel,Respiratory death,,Table 2,ci,95,0,51,53130,1,0.75,1.33
+PMC6363974-7,PMC6363974,Cooking fuel,Respiratory death,,Table 2,ci,95,1,126,66115,0.96,0.78,1.19
+PMC6363974-7,PMC6363974,Cooking fuel,Respiratory death,,Table 2,ci,95,2,457,131270,1.56,1.28,1.89
+PMC6467951-1,PMC6467951,Milk at ages 6-12,Nasopharyngeal carcinoma,,Table 2,cc,95,0,334,877,1,0.82,1.22
+PMC6467951-1,PMC6467951,Milk at ages 6-12,Nasopharyngeal carcinoma,,Table 2,cc,95,1,275,711,1.24,1,1.5
+PMC6467951-1,PMC6467951,Milk at ages 6-12,Nasopharyngeal carcinoma,,Table 2,cc,95,2,206,729,0.74,0.61,0.91
+PMC6467951-2,PMC6467951,Milk at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,0,326,841,1,0.82,1.22
+PMC6467951-2,PMC6467951,Milk at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,1,343,960,0.96,0.82,1.13
+PMC6467951-2,PMC6467951,Milk at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,2,146,516,0.68,0.54,0.86
+PMC6467951-3,PMC6467951,Milk at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,0,311,778,1,0.82,1.22
+PMC6467951-3,PMC6467951,Milk at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,1,326,938,0.85,0.72,1
+PMC6467951-3,PMC6467951,Milk at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,2,178,601,0.68,0.55,0.84
+PMC6467951-4,PMC6467951,Milk 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,0,316,829,1,0.83,1.2
+PMC6467951-4,PMC6467951,Milk 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,1,305,840,0.97,0.81,1.16
+PMC6467951-4,PMC6467951,Milk 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,2,194,648,0.72,0.59,0.87
+PMC6467951-5,PMC6467951,Other dairy products at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,0,205,506,1,0.77,1.29
+PMC6467951-5,PMC6467951,Other dairy products at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,1,402,1238,0.85,0.74,0.97
+PMC6467951-5,PMC6467951,Other dairy products at ages 13-18,Nasopharyngeal carcinoma,,Table 2,cc,95,2,208,573,0.92,0.74,1.14
+PMC6467951-6,PMC6467951,Other dairy products at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,0,204,519,1,0.76,1.31
+PMC6467951-6,PMC6467951,Other dairy products at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,1,400,1228,0.84,0.73,0.96
+PMC6467951-6,PMC6467951,Other dairy products at ages 19-30,Nasopharyngeal carcinoma,,Table 2,cc,95,2,211,570,1.01,0.81,1.25
+PMC6467951-7,PMC6467951,Other dairy products 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,0,202,530,1,0.77,1.31
+PMC6467951-7,PMC6467951,Other dairy products 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,1,399,1220,0.88,0.77,1.01
+PMC6467951-7,PMC6467951,Other dairy products 10 years before recruitment,Nasopharyngeal carcinoma,,Table 2,cc,95,2,214,567,1.05,0.85,1.31
+PMC6753229-1,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),women,Table 2,cc,95,0,39,202,1,0.69,1.44
+PMC6753229-1,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),women,Table 2,cc,95,1,44,202,1.21,0.85,1.71
+PMC6753229-1,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),women,Table 2,cc,95,2,41,203,1.09,0.76,1.55
+PMC6753229-2,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),men,Table 3,cc,95,0,12,98,1,0.52,1.93
+PMC6753229-2,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),men,Table 3,cc,95,1,25,97,2.06,1.29,3.27
+PMC6753229-2,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (VCA-IgA),men,Table 3,cc,95,2,22,99,1.61,0.96,2.71
+PMC6753229-3,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (Zta-IgA),men,Table 3,cc,95,0,10,94,1,0.47,2.15
+PMC6753229-3,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (Zta-IgA),men,Table 3,cc,95,1,17,92,2.32,1.37,3.93
+PMC6753229-3,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (Zta-IgA),men,Table 3,cc,95,2,17,97,2.5,1.43,4.38
+PMC6753229-4,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (LMP1-IgA),men,Table 3,cc,95,0,16,66,1,0.54,1.86
+PMC6753229-4,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (LMP1-IgA),men,Table 3,cc,95,1,21,75,1.2,0.72,1.99
+PMC6753229-4,PMC6753229,Serum cotinine,Epstein-Barr virus antibodies (LMP1-IgA),men,Table 3,cc,95,2,22,71,1.42,0.81,2.49
+PMC6767784-1,PMC6767784,Waist circumference,Liver cancer,,Table 2,ci,95,0,118,66063,1,0.77,1.29
+PMC6767784-1,PMC6767784,Waist circumference,Liver cancer,,Table 2,ci,95,1,354,174202,1.24,1.07,1.45
+PMC6767784-1,PMC6767784,Waist circumference,Liver cancer,,Table 2,ci,95,2,356,156514,1.4,1.29,1.52
+PMC6767784-1,PMC6767784,Waist circumference,Liver cancer,,Table 2,ci,95,3,174,67073,1.58,1.3,1.91
+PMC6767784-1,PMC6767784,Waist circumference,Liver cancer,,Table 2,ci,95,4,47,14190,2.1,1.46,3.02
+PMC6936425-1,PMC6936425,Physical activity,Diabetes,,Table 2,ci,95,0,3168,91095,1,0.96,1.04
+PMC6936425-1,PMC6936425,Physical activity,Diabetes,,Table 2,ci,95,1,3122,91482,0.99,0.95,1.02
+PMC6936425-1,PMC6936425,Physical activity,Diabetes,,Table 2,ci,95,2,3083,93788,0.97,0.94,1.01
+PMC6936425-1,PMC6936425,Physical activity,Diabetes,,Table 2,ci,95,3,2755,92190,0.97,0.93,1.01
+PMC6936425-1,PMC6936425,Physical activity,Diabetes,,Table 2,ci,95,4,2812,92181,0.93,0.89,0.97
+PMC7054300-1,PMC7054300,Physical activity,Breast cancer,premenopausal,Table 2,ci,95,0,205,12324,1,0.87,1.15
+PMC7054300-1,PMC7054300,Physical activity,Breast cancer,premenopausal,Table 2,ci,95,1,200,12318,0.95,0.83,1.09
+PMC7054300-1,PMC7054300,Physical activity,Breast cancer,premenopausal,Table 2,ci,95,2,183,12261,0.89,0.77,1.03
+PMC7054300-1,PMC7054300,Physical activity,Breast cancer,premenopausal,Table 2,ci,95,3,129,10553,0.75,0.63,0.89
+PMC7054300-2,PMC7054300,Physical activity,Breast cancer,postmenopausal,Table 2,ci,95,0,614,31271,1,0.92,1.08
+PMC7054300-2,PMC7054300,Physical activity,Breast cancer,postmenopausal,Table 2,ci,95,1,611,31196,1.01,0.94,1.1
+PMC7054300-2,PMC7054300,Physical activity,Breast cancer,postmenopausal,Table 2,ci,95,2,553,31255,0.92,0.84,1
+PMC7054300-2,PMC7054300,Physical activity,Breast cancer,postmenopausal,Table 2,ci,95,3,537,32982,0.87,0.8,0.95
+PMC7054352-1,PMC7054352,Red meat,Diabetes,,Table 2,ci,95,0,1612,79615,1,0.94,1.06
+PMC7054352-1,PMC7054352,Red meat,Diabetes,,Table 2,ci,95,1,5779,164895,1.06,1.03,1.09
+PMC7054352-1,PMC7054352,Red meat,Diabetes,,Table 2,ci,95,2,3106,84223,1.05,1.02,1.09
+PMC7054352-1,PMC7054352,Red meat,Diabetes,,Table 2,ci,95,3,4434,132303,1.12,1.08,1.16
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,0,23,1561,1,0.59,1.69
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,1,100,19780,1.05,0.84,1.32
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,2,318,43193,1.02,0.91,1.16
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,3,416,36333,1.05,0.95,1.15
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,4,296,19605,1.07,0.95,1.21
+PMC7075818-1,PMC7075818,Number of children,Hip fracture,women,Table 3,ci,95,5,241,12927,1.28,1.11,1.48
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,0,26,2657,1,0.66,1.52
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,1,85,23211,0.68,0.54,0.87
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,2,200,36790,0.64,0.55,0.74
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,3,188,27160,0.6,0.52,0.69
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,4,101,12964,0.56,0.46,0.69
+PMC7075818-2,PMC7075818,Number of children,Hip fracture,men,Table 3,ci,95,5,74,7514,0.67,0.52,0.86
+PMC7532700-1,PMC7532700,Location of the BRCA2 variant,Prostate cancer,,Table 1,ir,95,0,6,1054.4,1,0.43,2.33
+PMC7532700-1,PMC7532700,Location of the BRCA2 variant,Prostate cancer,,Table 1,ir,95,-1,5,625.8,1.72,0.7,4.24
+PMC7532700-1,PMC7532700,Location of the BRCA2 variant,Prostate cancer,,Table 1,ir,95,1,4,338.8,3.23,1.15,9.11
+PMC7532700-1,PMC7532700,Location of the BRCA2 variant,Prostate cancer,,Table 1,ir,95,2,11,524.6,3.41,1.96,5.95
+PMC7540339-1,PMC7540339,LDL cholesterol variability,Cardiovascular disease,,Table 2,ci,95,0,3724,25010,1,0.97,1.04
+PMC7540339-1,PMC7540339,LDL cholesterol variability,Cardiovascular disease,,Table 2,ci,95,1,3897,25009,1.05,1.01,1.08
+PMC7540339-1,PMC7540339,LDL cholesterol variability,Cardiovascular disease,,Table 2,ci,95,2,4011,25010,1.06,1.03,1.09
+PMC7540339-1,PMC7540339,LDL cholesterol variability,Cardiovascular disease,,Table 2,ci,95,3,4165,25009,1.14,1.1,1.17
+PMC7540339-1,PMC7540339,LDL cholesterol variability,Cardiovascular disease,,Table 2,ci,95,4,4116,25009,1.11,1.07,1.15
+PMC7540339-2,PMC7540339,LDL cholesterol variability,Death,,Table 2,ci,95,0,2995,25010,1,0.96,1.04
+PMC7540339-2,PMC7540339,LDL cholesterol variability,Death,,Table 2,ci,95,1,2939,25009,1.02,0.98,1.06
+PMC7540339-2,PMC7540339,LDL cholesterol variability,Death,,Table 2,ci,95,2,3036,25010,1.05,1.01,1.08
+PMC7540339-2,PMC7540339,LDL cholesterol variability,Death,,Table 2,ci,95,3,3204,25009,1.18,1.14,1.22
+PMC7540339-2,PMC7540339,LDL cholesterol variability,Death,,Table 2,ci,95,4,3155,25009,1.22,1.17,1.27
+PMC7540339-3,PMC7540339,LDL cholesterol variability,Cardiovascular disease or death,,Table 2,ci,95,0,5606,25010,1,0.97,1.03
+PMC7540339-3,PMC7540339,LDL cholesterol variability,Cardiovascular disease or death,,Table 2,ci,95,1,5628,25009,1.03,1,1.06
+PMC7540339-3,PMC7540339,LDL cholesterol variability,Cardiovascular disease or death,,Table 2,ci,95,2,5808,25010,1.06,1.03,1.09
+PMC7540339-3,PMC7540339,LDL cholesterol variability,Cardiovascular disease or death,,Table 2,ci,95,3,5982,25009,1.15,1.12,1.18
+PMC7540339-3,PMC7540339,LDL cholesterol variability,Cardiovascular disease or death,,Table 2,ci,95,4,5817,25009,1.13,1.1,1.16
+PMC7540339-4,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease,,Table 2,ci,95,0,3330,25010,1,0.96,1.04
+PMC7540339-4,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease,,Table 2,ci,95,1,3736,25009,1.04,1,1.07
+PMC7540339-4,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease,,Table 2,ci,95,2,3897,25010,1.04,1,1.07
+PMC7540339-4,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease,,Table 2,ci,95,3,4218,25009,1.07,1.04,1.1
+PMC7540339-4,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease,,Table 2,ci,95,4,4732,25009,1.14,1.1,1.18
+PMC7540339-5,PMC7540339,Total/HDL cholesterol ratio variability,Death,,Table 2,ci,95,0,2799,25010,1,0.95,1.05
+PMC7540339-5,PMC7540339,Total/HDL cholesterol ratio variability,Death,,Table 2,ci,95,1,2843,25009,1.04,1,1.08
+PMC7540339-5,PMC7540339,Total/HDL cholesterol ratio variability,Death,,Table 2,ci,95,2,2897,25010,1.05,1.02,1.09
+PMC7540339-5,PMC7540339,Total/HDL cholesterol ratio variability,Death,,Table 2,ci,95,3,3087,25009,1.13,1.09,1.17
+PMC7540339-5,PMC7540339,Total/HDL cholesterol ratio variability,Death,,Table 2,ci,95,4,3703,25009,1.34,1.29,1.4
+PMC7540339-6,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease or death,,Table 2,ci,95,0,5103,25010,1,0.97,1.04
+PMC7540339-6,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease or death,,Table 2,ci,95,1,5504,25009,1.05,1.03,1.08
+PMC7540339-6,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease or death,,Table 2,ci,95,2,5593,25010,1.05,1.02,1.08
+PMC7540339-6,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease or death,,Table 2,ci,95,3,5966,25009,1.1,1.07,1.12
+PMC7540339-6,PMC7540339,Total/HDL cholesterol ratio variability,Cardiovascular disease or death,,Table 2,ci,95,4,6675,25009,1.2,1.17,1.24
+PMC7540339-7,PMC7540339,Triglyceride variability,Cardiovascular disease,,Table 2,ci,95,0,3465,25010,1,0.94,1.06
+PMC7540339-7,PMC7540339,Triglyceride variability,Cardiovascular disease,,Table 2,ci,95,1,3802,25009,1.03,0.98,1.07
+PMC7540339-7,PMC7540339,Triglyceride variability,Cardiovascular disease,,Table 2,ci,95,2,4051,25010,1.06,1.03,1.08
+PMC7540339-7,PMC7540339,Triglyceride variability,Cardiovascular disease,,Table 2,ci,95,3,4114,25009,1.05,1.01,1.1
+PMC7540339-7,PMC7540339,Triglyceride variability,Cardiovascular disease,,Table 2,ci,95,4,4481,25009,1.1,1.02,1.18
+PMC7540339-8,PMC7540339,Triglyceride variability,Cardiovascular disease or death,,Table 2,ci,95,0,5415,25010,1,0.95,1.05
+PMC7540339-8,PMC7540339,Triglyceride variability,Cardiovascular disease or death,,Table 2,ci,95,1,5671,25009,1.02,0.98,1.05
+PMC7540339-8,PMC7540339,Triglyceride variability,Cardiovascular disease or death,,Table 2,ci,95,2,5779,25010,1.03,1.01,1.05
+PMC7540339-8,PMC7540339,Triglyceride variability,Cardiovascular disease or death,,Table 2,ci,95,3,5817,25009,1.04,1,1.08
+PMC7540339-8,PMC7540339,Triglyceride variability,Cardiovascular disease or death,,Table 2,ci,95,4,6159,25009,1.1,1.03,1.17
+PMC7540339-9,PMC7540339,Triglyceride variability,Death,,Table 2,ci,95,0,3076,25010,1,0.94,1.07
+PMC7540339-9,PMC7540339,Triglyceride variability,Death,,Table 2,ci,95,1,3072,25009,1,0.96,1.05
+PMC7540339-9,PMC7540339,Triglyceride variability,Death,,Table 2,ci,95,2,2961,25010,0.98,0.95,1.01
+PMC7540339-9,PMC7540339,Triglyceride variability,Death,,Table 2,ci,95,3,3071,25009,1.05,1,1.1
+PMC7540339-9,PMC7540339,Triglyceride variability,Death,,Table 2,ci,95,4,3149,25009,1.13,1.03,1.23
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,0,22208,2263506,1,0.99,1.01
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,1,9756,1058246,1.06,1.04,1.08
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,2,1222,149650,1.08,1.02,1.14
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,3,3673,163919,1.54,1.49,1.6
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,4,9308,457010,1.58,1.55,1.62
+PMC7598496-1,PMC7598496,Body mass index and metabolic health,Major vascular events,,Table 2,ir,95,5,6084,317883,1.67,1.63,1.72
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,0,3052,2320018,1,0.96,1.04
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,1,1178,1087933,1.02,0.96,1.08
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,2,134,153411,1.05,0.89,1.25
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,3,616,173541,1.78,1.65,1.93
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,4,1424,484710,1.73,1.64,1.82
+PMC7598496-2,PMC7598496,Body mass index and metabolic health,Major coronary events,,Table 2,ir,95,5,922,336148,1.92,1.8,2.05
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,0,15342,2269151,1,0.98,1.02
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,1,7527,1061802,1.1,1.07,1.12
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,2,1194,148993,1.34,1.27,1.42
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,3,2353,165851,1.41,1.35,1.47
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,4,6751,461504,1.6,1.56,1.64
+PMC7598496-3,PMC7598496,Body mass index and metabolic health,Ischemic heart disease,,Table 2,ir,95,5,4825,319245,1.79,1.74,1.84
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,0,17697,2267260,1,0.98,1.02
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,1,8352,1060278,1.1,1.07,1.12
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,2,1064,149906,1.11,1.05,1.18
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,3,2905,164555,1.54,1.48,1.6
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,4,7815,458868,1.64,1.61,1.68
+PMC7598496-4,PMC7598496,Body mass index and metabolic health,Stroke,,Table 2,ir,95,5,5118,319108,1.71,1.66,1.76
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,0,1108,20509,1,0.91,1.1
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,1,2628,35615,1.18,1.11,1.25
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,2,4562,52704,1.29,1.23,1.34
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,3,4275,44201,1.35,1.29,1.42
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,4,2074,19469,1.44,1.35,1.54
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,5,674,5679,1.7,1.52,1.92
+PMC7660701-1,PMC7660701,Systolic blood pressure,Coronary heart disease,,Table 2,ci,95,6,299,2315,1.95,1.64,2.33
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,0,1043,20509,1,0.91,1.1
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,1,2588,35615,1.13,1.06,1.2
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,2,4566,52704,1.19,1.14,1.25
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,3,4515,44201,1.31,1.25,1.37
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,4,2233,19469,1.42,1.33,1.51
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,5,728,5679,1.73,1.55,1.94
+PMC7660701-2,PMC7660701,Systolic blood pressure,Stroke,,Table 2,ci,95,6,346,2315,2.35,2,2.77
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,0,368,20509,1,0.85,1.17
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,1,1108,35615,1.21,1.1,1.33
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,2,2251,52704,1.42,1.33,1.51
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,3,2484,44201,1.68,1.58,1.78
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,4,1348,19469,1.91,1.76,2.07
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,5,494,5679,2.71,2.37,3.11
+PMC7660701-3,PMC7660701,Systolic blood pressure,Heart failure,,Table 2,ci,95,6,233,2315,3.25,2.66,3.97
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,0,613,20509,1,0.88,1.13
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,1,1567,35615,0.99,0.91,1.07
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,2,2947,52704,1.05,0.99,1.11
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,3,3230,44201,1.29,1.23,1.36
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,4,1747,19469,1.52,1.41,1.64
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,5,651,5679,2.13,1.89,2.4
+PMC7660701-4,PMC7660701,Systolic blood pressure,Cardiovascular death,,Table 2,ci,95,6,311,2315,3.07,2.58,3.65
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,0,2208,20509,1,0.94,1.07
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,1,5373,35615,1.15,1.1,1.2
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,2,9521,52704,1.24,1.2,1.28
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,3,9260,44201,1.35,1.31,1.4
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,4,4528,19469,1.45,1.39,1.52
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,5,1516,5679,1.87,1.73,2.02
+PMC7660701-5,PMC7660701,Systolic blood pressure,Cardiovascular disease or death,,Table 2,ci,95,6,668,2315,2.19,1.95,2.46
+PMC7980059-1,PMC7980059,Alcohol,Death from ischemic heart disease,,Table 3,ci,95,0,123,6311,1,0.84,1.19
+PMC7980059-1,PMC7980059,Alcohol,Death from ischemic heart disease,,Table 3,ci,95,-2,1893,88463,1.18,1.12,1.26
+PMC7980059-1,PMC7980059,Alcohol,Death from ischemic heart disease,,Table 3,ci,95,-1,269,13672,1.08,0.96,1.22
+PMC7980059-1,PMC7980059,Alcohol,Death from ischemic heart disease,,Table 3,ci,95,1,138,6786,1.04,0.88,1.23
+PMC7980059-1,PMC7980059,Alcohol,Death from ischemic heart disease,,Table 3,ci,95,2,125,5391,1.16,0.97,1.39
+PMC7980059-2,PMC7980059,Alcohol,Death from stroke,,Table 3,ci,95,0,66,6311,1,0.79,1.27
+PMC7980059-2,PMC7980059,Alcohol,Death from stroke,,Table 3,ci,95,-2,779,88463,0.78,0.71,0.86
+PMC7980059-2,PMC7980059,Alcohol,Death from stroke,,Table 3,ci,95,-1,117,13672,0.81,0.68,0.98
+PMC7980059-2,PMC7980059,Alcohol,Death from stroke,,Table 3,ci,95,1,67,6786,1.01,0.79,1.29
+PMC7980059-2,PMC7980059,Alcohol,Death from stroke,,Table 3,ci,95,2,59,5391,1.13,0.86,1.46
+PMC7980059-3,PMC7980059,Alcohol,Death from other vascular diseases,,Table 3,ci,95,0,67,6311,1,0.79,1.27
+PMC7980059-3,PMC7980059,Alcohol,Death from other vascular diseases,,Table 3,ci,95,-2,1212,88463,1.28,1.19,1.39
+PMC7980059-3,PMC7980059,Alcohol,Death from other vascular diseases,,Table 3,ci,95,-1,132,13672,1.02,0.86,1.22
+PMC7980059-3,PMC7980059,Alcohol,Death from other vascular diseases,,Table 3,ci,95,1,79,6786,1.08,0.87,1.35
+PMC7980059-3,PMC7980059,Alcohol,Death from other vascular diseases,,Table 3,ci,95,2,77,5391,1.32,1.05,1.66
+PMC7980059-4,PMC7980059,Alcohol,Death from lung cancer,,Table 3,ci,95,0,71,6311,1,0.79,1.26
+PMC7980059-4,PMC7980059,Alcohol,Death from lung cancer,,Table 3,ci,95,-2,671,88463,0.93,0.84,1.02
+PMC7980059-4,PMC7980059,Alcohol,Death from lung cancer,,Table 3,ci,95,-1,124,13672,0.96,0.8,1.15
+PMC7980059-4,PMC7980059,Alcohol,Death from lung cancer,,Table 3,ci,95,1,79,6786,0.88,0.7,1.1
+PMC7980059-4,PMC7980059,Alcohol,Death from lung cancer,,Table 3,ci,95,2,79,5391,1,0.8,1.26
+PMC7980059-5,PMC7980059,Alcohol,Death from upper aerodigestive cancer,,Table 3,ci,95,0,35,6311,1,0.72,1.39
+PMC7980059-5,PMC7980059,Alcohol,Death from upper aerodigestive cancer,,Table 3,ci,95,-2,171,88463,0.6,0.51,0.72
+PMC7980059-5,PMC7980059,Alcohol,Death from upper aerodigestive cancer,,Table 3,ci,95,-1,36,13672,0.61,0.44,0.86
+PMC7980059-5,PMC7980059,Alcohol,Death from upper aerodigestive cancer,,Table 3,ci,95,1,44,6786,0.95,0.71,1.28
+PMC7980059-5,PMC7980059,Alcohol,Death from upper aerodigestive cancer,,Table 3,ci,95,2,79,5391,1.93,1.53,2.44
+PMC7980059-6,PMC7980059,Alcohol,Death from other cancers,,Table 3,ci,95,0,122,6311,1,0.84,1.19
+PMC7980059-6,PMC7980059,Alcohol,Death from other cancers,,Table 3,ci,95,-2,2142,88463,1.17,1.11,1.24
+PMC7980059-6,PMC7980059,Alcohol,Death from other cancers,,Table 3,ci,95,-1,343,13672,1.28,1.15,1.43
+PMC7980059-6,PMC7980059,Alcohol,Death from other cancers,,Table 3,ci,95,1,146,6786,1.14,0.96,1.34
+PMC7980059-6,PMC7980059,Alcohol,Death from other cancers,,Table 3,ci,95,2,118,5391,1.15,0.95,1.38
+PMC7980059-7,PMC7980059,Alcohol,Death from respiratory diseases,,Table 3,ci,95,0,55,6311,1,0.77,1.3
+PMC7980059-7,PMC7980059,Alcohol,Death from respiratory diseases,,Table 3,ci,95,-2,985,88463,1.26,1.16,1.37
+PMC7980059-7,PMC7980059,Alcohol,Death from respiratory diseases,,Table 3,ci,95,-1,110,13672,1.09,0.9,1.32
+PMC7980059-7,PMC7980059,Alcohol,Death from respiratory diseases,,Table 3,ci,95,1,61,6786,0.98,0.76,1.26
+PMC7980059-7,PMC7980059,Alcohol,Death from respiratory diseases,,Table 3,ci,95,2,71,5391,1.38,1.09,1.75
+PMC7980059-8,PMC7980059,Alcohol,Death from liver cirrhosis,,Table 3,ci,95,0,10,6311,1,0.54,1.86
+PMC7980059-8,PMC7980059,Alcohol,Death from liver cirrhosis,,Table 3,ci,95,-2,106,88463,0.92,0.71,1.18
+PMC7980059-8,PMC7980059,Alcohol,Death from liver cirrhosis,,Table 3,ci,95,-1,16,13672,0.79,0.48,1.29
+PMC7980059-8,PMC7980059,Alcohol,Death from liver cirrhosis,,Table 3,ci,95,1,23,6786,2.03,1.34,3.07
+PMC7980059-8,PMC7980059,Alcohol,Death from liver cirrhosis,,Table 3,ci,95,2,32,5391,3.48,2.41,5.02
+PMC7980059-9,PMC7980059,Alcohol,Death from other medical causes,,Table 3,ci,95,0,75,6311,1,0.8,1.25
+PMC7980059-9,PMC7980059,Alcohol,Death from other medical causes,,Table 3,ci,95,-2,1409,88463,1.31,1.22,1.41
+PMC7980059-9,PMC7980059,Alcohol,Death from other medical causes,,Table 3,ci,95,-1,180,13672,1.05,0.91,1.21
+PMC7980059-9,PMC7980059,Alcohol,Death from other medical causes,,Table 3,ci,95,1,89,6786,1.15,0.93,1.42
+PMC7980059-9,PMC7980059,Alcohol,Death from other medical causes,,Table 3,ci,95,2,89,5391,1.44,1.16,1.78
+PMC7980059-10,PMC7980059,Alcohol,Death from external causes,,Table 3,ci,95,0,39,6311,1,0.73,1.37
+PMC7980059-10,PMC7980059,Alcohol,Death from external causes,,Table 3,ci,95,-2,496,88463,1.21,1.08,1.36
+PMC7980059-10,PMC7980059,Alcohol,Death from external causes,,Table 3,ci,95,-1,79,13672,1.05,0.84,1.32
+PMC7980059-10,PMC7980059,Alcohol,Death from external causes,,Table 3,ci,95,1,56,6786,1.24,0.95,1.62
+PMC7980059-10,PMC7980059,Alcohol,Death from external causes,,Table 3,ci,95,2,66,5391,1.74,1.36,2.24
+PMC8044222-1,PMC8044222,LDL cholesterol variability,Kidney disease,,Table 2,ci,95,0,9806,21111,1,0.98,1.02
+PMC8044222-1,PMC8044222,LDL cholesterol variability,Kidney disease,,Table 2,ci,95,1,9771,21110,1.01,0.99,1.03
+PMC8044222-1,PMC8044222,LDL cholesterol variability,Kidney disease,,Table 2,ci,95,2,9944,21111,1.06,1.04,1.08
+PMC8044222-1,PMC8044222,LDL cholesterol variability,Kidney disease,,Table 2,ci,95,3,9985,21110,1.08,1.06,1.1
+PMC8044222-1,PMC8044222,LDL cholesterol variability,Kidney disease,,Table 2,ci,95,4,10147,21110,1.1,1.08,1.13
+PMC8044222-2,PMC8044222,LDL cholesterol variability,Renal function decline,,Table 2,ci,95,0,5694,21111,1,0.97,1.03
+PMC8044222-2,PMC8044222,LDL cholesterol variability,Renal function decline,,Table 2,ci,95,1,5700,21110,1.01,0.98,1.04
+PMC8044222-2,PMC8044222,LDL cholesterol variability,Renal function decline,,Table 2,ci,95,2,5852,21111,1.08,1.05,1.1
+PMC8044222-2,PMC8044222,LDL cholesterol variability,Renal function decline,,Table 2,ci,95,3,6087,21110,1.16,1.13,1.19
+PMC8044222-2,PMC8044222,LDL cholesterol variability,Renal function decline,,Table 2,ci,95,4,6025,21110,1.18,1.15,1.22
+PMC8044222-3,PMC8044222,LDL cholesterol variability,End-stage kidney disease,,Table 2,ci,95,0,297,21111,1,0.88,1.13
+PMC8044222-3,PMC8044222,LDL cholesterol variability,End-stage kidney disease,,Table 2,ci,95,1,318,21110,1.04,0.93,1.16
+PMC8044222-3,PMC8044222,LDL cholesterol variability,End-stage kidney disease,,Table 2,ci,95,2,346,21111,1.11,1,1.23
+PMC8044222-3,PMC8044222,LDL cholesterol variability,End-stage kidney disease,,Table 2,ci,95,3,382,21110,1.24,1.12,1.37
+PMC8044222-3,PMC8044222,LDL cholesterol variability,End-stage kidney disease,,Table 2,ci,95,4,422,21110,1.46,1.31,1.64
+PMC8044222-4,PMC8044222,Total/HDL cholesterol ratio variability,Kidney disease,,Table 2,ci,95,0,9135,21111,1,0.97,1.03
+PMC8044222-4,PMC8044222,Total/HDL cholesterol ratio variability,Kidney disease,,Table 2,ci,95,1,9688,21110,1.03,1.01,1.05
+PMC8044222-4,PMC8044222,Total/HDL cholesterol ratio variability,Kidney disease,,Table 2,ci,95,2,9871,21111,1.04,1.02,1.06
+PMC8044222-4,PMC8044222,Total/HDL cholesterol ratio variability,Kidney disease,,Table 2,ci,95,3,10266,21110,1.08,1.06,1.1
+PMC8044222-4,PMC8044222,Total/HDL cholesterol ratio variability,Kidney disease,,Table 2,ci,95,4,10693,21110,1.12,1.09,1.14
+PMC8044222-5,PMC8044222,Total/HDL cholesterol ratio variability,Renal function decline,,Table 2,ci,95,0,5339,21111,1,0.97,1.03
+PMC8044222-5,PMC8044222,Total/HDL cholesterol ratio variability,Renal function decline,,Table 2,ci,95,1,5637,21110,1.04,1.01,1.07
+PMC8044222-5,PMC8044222,Total/HDL cholesterol ratio variability,Renal function decline,,Table 2,ci,95,2,5866,21111,1.08,1.05,1.11
+PMC8044222-5,PMC8044222,Total/HDL cholesterol ratio variability,Renal function decline,,Table 2,ci,95,3,6020,21110,1.11,1.08,1.14
+PMC8044222-5,PMC8044222,Total/HDL cholesterol ratio variability,Renal function decline,,Table 2,ci,95,4,6496,21110,1.22,1.18,1.26
+PMC8044222-6,PMC8044222,Total/HDL cholesterol ratio variability,End-stage kidney disease,,Table 2,ci,95,0,266,21111,1,0.86,1.16
+PMC8044222-6,PMC8044222,Total/HDL cholesterol ratio variability,End-stage kidney disease,,Table 2,ci,95,1,306,21110,1.04,0.93,1.17
+PMC8044222-6,PMC8044222,Total/HDL cholesterol ratio variability,End-stage kidney disease,,Table 2,ci,95,2,305,21111,0.98,0.88,1.09
+PMC8044222-6,PMC8044222,Total/HDL cholesterol ratio variability,End-stage kidney disease,,Table 2,ci,95,3,407,21110,1.23,1.11,1.35
+PMC8044222-6,PMC8044222,Total/HDL cholesterol ratio variability,End-stage kidney disease,,Table 2,ci,95,4,481,21110,1.36,1.21,1.53
+PMC8044222-7,PMC8044222,Triglyceride variability,Kidney disease,,Table 2,ci,95,0,8476,21111,1,0.96,1.04
+PMC8044222-7,PMC8044222,Triglyceride variability,Kidney disease,,Table 2,ci,95,1,9387,21110,0.98,0.95,1
+PMC8044222-7,PMC8044222,Triglyceride variability,Kidney disease,,Table 2,ci,95,2,10075,21111,0.99,0.97,1
+PMC8044222-7,PMC8044222,Triglyceride variability,Kidney disease,,Table 2,ci,95,3,10386,21110,0.96,0.93,0.99
+PMC8044222-7,PMC8044222,Triglyceride variability,Kidney disease,,Table 2,ci,95,4,11329,21110,0.97,0.93,1.02
+PMC8044222-8,PMC8044222,Triglyceride variability,Renal function decline,,Table 2,ci,95,0,5310,21111,1,0.95,1.05
+PMC8044222-8,PMC8044222,Triglyceride variability,Renal function decline,,Table 2,ci,95,1,5534,21110,0.97,0.94,1
+PMC8044222-8,PMC8044222,Triglyceride variability,Renal function decline,,Table 2,ci,95,2,5933,21111,1.02,1,1.04
+PMC8044222-8,PMC8044222,Triglyceride variability,Renal function decline,,Table 2,ci,95,3,5998,21110,0.99,0.96,1.03
+PMC8044222-8,PMC8044222,Triglyceride variability,Renal function decline,,Table 2,ci,95,4,6583,21110,1.09,1.03,1.16
+PMC8044222-9,PMC8044222,Triglyceride variability,End-stage kidney disease,,Table 2,ci,95,0,287,21111,1,0.82,1.22
+PMC8044222-9,PMC8044222,Triglyceride variability,End-stage kidney disease,,Table 2,ci,95,1,287,21110,0.84,0.73,0.97
+PMC8044222-9,PMC8044222,Triglyceride variability,End-stage kidney disease,,Table 2,ci,95,2,330,21111,0.88,0.81,0.97
+PMC8044222-9,PMC8044222,Triglyceride variability,End-stage kidney disease,,Table 2,ci,95,3,394,21110,0.98,0.85,1.12
+PMC8044222-9,PMC8044222,Triglyceride variability,End-stage kidney disease,,Table 2,ci,95,4,467,21110,0.98,0.78,1.24
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,0,85117,1861821,1,0.99,1.01
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,1,15233,33581,1.27,1.26,1.29
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,2,22582,71399,1.4,1.39,1.41
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,3,14184,25136,1.46,1.44,1.48
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,4,3961,7206,1.73,1.7,1.76
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,5,2082,2901,1.58,1.54,1.63
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,6,3121,4753,1.91,1.88,1.95
+PMC8555122-1,PMC8555122,Cardiometabolic diseases,Death,,Table 2,ci,95,7,714,934,2.13,2.05,2.2
+PMC8649287-1,PMC8649287,Systolic blood pressure variability,Cardiovascular disease,,Table 2,ci,95,0,819,7315,1,0.92,1.08
+PMC8649287-1,PMC8649287,Systolic blood pressure variability,Cardiovascular disease,,Table 2,ci,95,1,7306,42878,1.18,1.15,1.21
+PMC8649287-1,PMC8649287,Systolic blood pressure variability,Cardiovascular disease,,Table 2,ci,95,2,13031,59851,1.27,1.25,1.29
+PMC8649287-1,PMC8649287,Systolic blood pressure variability,Cardiovascular disease,,Table 2,ci,95,3,7731,29422,1.41,1.37,1.44
+PMC8649287-1,PMC8649287,Systolic blood pressure variability,Cardiovascular disease,,Table 2,ci,95,4,5152,16516,1.58,1.52,1.64
+PMC8649287-2,PMC8649287,Systolic blood pressure variability,Coronary heart disease,,Table 2,ci,95,0,417,7315,1,0.9,1.12
+PMC8649287-2,PMC8649287,Systolic blood pressure variability,Coronary heart disease,,Table 2,ci,95,1,3543,42878,1.15,1.11,1.2
+PMC8649287-2,PMC8649287,Systolic blood pressure variability,Coronary heart disease,,Table 2,ci,95,2,6093,59851,1.19,1.17,1.22
+PMC8649287-2,PMC8649287,Systolic blood pressure variability,Coronary heart disease,,Table 2,ci,95,3,3513,29422,1.27,1.23,1.33
+PMC8649287-2,PMC8649287,Systolic blood pressure variability,Coronary heart disease,,Table 2,ci,95,4,2331,16516,1.42,1.35,1.5
+PMC8649287-3,PMC8649287,Systolic blood pressure variability,Stroke,,Table 2,ci,95,0,381,7315,1,0.89,1.12
+PMC8649287-3,PMC8649287,Systolic blood pressure variability,Stroke,,Table 2,ci,95,1,3614,42878,1.26,1.21,1.31
+PMC8649287-3,PMC8649287,Systolic blood pressure variability,Stroke,,Table 2,ci,95,2,6500,59851,1.39,1.36,1.42
+PMC8649287-3,PMC8649287,Systolic blood pressure variability,Stroke,,Table 2,ci,95,3,3990,29422,1.59,1.53,1.65
+PMC8649287-3,PMC8649287,Systolic blood pressure variability,Stroke,,Table 2,ci,95,4,2667,16516,1.81,1.72,1.9
+PMC8649287-4,PMC8649287,Systolic blood pressure variability,Heart failure,,Table 2,ci,95,0,126,7315,1,0.82,1.23
+PMC8649287-4,PMC8649287,Systolic blood pressure variability,Heart failure,,Table 2,ci,95,1,1693,42878,1.38,1.3,1.46
+PMC8649287-4,PMC8649287,Systolic blood pressure variability,Heart failure,,Table 2,ci,95,2,3726,59851,1.48,1.44,1.53
+PMC8649287-4,PMC8649287,Systolic blood pressure variability,Heart failure,,Table 2,ci,95,3,2406,29422,1.56,1.49,1.64
+PMC8649287-4,PMC8649287,Systolic blood pressure variability,Heart failure,,Table 2,ci,95,4,1821,16516,1.76,1.65,1.87
+PMC8649287-5,PMC8649287,Systolic blood pressure variability,Death,,Table 2,ci,95,0,689,7315,1,0.91,1.09
+PMC8649287-5,PMC8649287,Systolic blood pressure variability,Death,,Table 2,ci,95,1,5976,42878,1.06,1.03,1.1
+PMC8649287-5,PMC8649287,Systolic blood pressure variability,Death,,Table 2,ci,95,2,11070,59851,1.14,1.12,1.16
+PMC8649287-5,PMC8649287,Systolic blood pressure variability,Death,,Table 2,ci,95,3,6707,29422,1.25,1.21,1.29
+PMC8649287-5,PMC8649287,Systolic blood pressure variability,Death,,Table 2,ci,95,4,4769,16516,1.46,1.4,1.52
+PMC8649287-6,PMC8649287,Systolic blood pressure variability,Cardiovascular death,,Table 2,ci,95,0,209,7315,1,0.85,1.18
+PMC8649287-6,PMC8649287,Systolic blood pressure variability,Cardiovascular death,,Table 2,ci,95,1,2501,42878,1.26,1.2,1.33
+PMC8649287-6,PMC8649287,Systolic blood pressure variability,Cardiovascular death,,Table 2,ci,95,2,5186,59851,1.38,1.34,1.42
+PMC8649287-6,PMC8649287,Systolic blood pressure variability,Cardiovascular death,,Table 2,ci,95,3,3441,29422,1.59,1.52,1.66
+PMC8649287-6,PMC8649287,Systolic blood pressure variability,Cardiovascular death,,Table 2,ci,95,4,2670,16516,1.9,1.79,2.01
+PMC8649287-7,PMC8649287,Systolic blood pressure variability,Noncardiovascular death,,Table 2,ci,95,0,480,7315,1,0.9,1.11
+PMC8649287-7,PMC8649287,Systolic blood pressure variability,Noncardiovascular death,,Table 2,ci,95,1,3475,42878,1.02,0.97,1.06
+PMC8649287-7,PMC8649287,Systolic blood pressure variability,Noncardiovascular death,,Table 2,ci,95,2,5884,59851,1.08,1.06,1.11
+PMC8649287-7,PMC8649287,Systolic blood pressure variability,Noncardiovascular death,,Table 2,ci,95,3,3266,29422,1.13,1.09,1.18
+PMC8649287-7,PMC8649287,Systolic blood pressure variability,Noncardiovascular death,,Table 2,ci,95,4,2099,16516,1.26,1.19,1.34
+PMC8649287-8,PMC8649287,Systolic blood pressure variability,Cardiovascular disease or death,,Table 2,ci,95,0,1311,7315,1,0.94,1.07
+PMC8649287-8,PMC8649287,Systolic blood pressure variability,Cardiovascular disease or death,,Table 2,ci,95,1,10893,42878,1.13,1.1,1.15
+PMC8649287-8,PMC8649287,Systolic blood pressure variability,Cardiovascular disease or death,,Table 2,ci,95,2,19129,59851,1.22,1.2,1.23
+PMC8649287-8,PMC8649287,Systolic blood pressure variability,Cardiovascular disease or death,,Table 2,ci,95,3,11138,29422,1.33,1.3,1.36
+PMC8649287-8,PMC8649287,Systolic blood pressure variability,Cardiovascular disease or death,,Table 2,ci,95,4,7345,16516,1.5,1.46,1.55
+PMC8855545-1,PMC8855545,Body mass index and waist,Stroke,men,Table 2,ci,95,0,249,5984,1,0.87,1.15
+PMC8855545-1,PMC8855545,Body mass index and waist,Stroke,men,Table 2,ci,95,1,60,1291,1.09,0.84,1.42
+PMC8855545-1,PMC8855545,Body mass index and waist,Stroke,men,Table 2,ci,95,2,57,830,1.45,1.11,1.91
+PMC8855545-1,PMC8855545,Body mass index and waist,Stroke,men,Table 2,ci,95,3,152,2713,1.41,1.2,1.67
+PMC8855545-1,PMC8855545,Body mass index and waist,Stroke,men,Table 2,ci,95,4,79,1441,1.46,1.15,1.84
+PMC8855545-2,PMC8855545,Body mass index and waist,Stroke,men with risk factors,Table 2,ir,95,0,171,22440.94,1,0.85,1.18
+PMC8855545-2,PMC8855545,Body mass index and waist,Stroke,men with risk factors,Table 2,ir,95,1,51,6021.2515,1.1,0.83,1.47
+PMC8855545-2,PMC8855545,Body mass index and waist,Stroke,men with risk factors,Table 2,ir,95,2,47,3742.0382,1.56,1.15,2.11
+PMC8855545-2,PMC8855545,Body mass index and waist,Stroke,men with risk factors,Table 2,ir,95,3,135,14270.61,1.4,1.17,1.67
+PMC8855545-2,PMC8855545,Body mass index and waist,Stroke,men with risk factors,Table 2,ir,95,4,73,8333.3333,1.4,1.1,1.78
+PMC8855545-3,PMC8855545,Body mass index and waist,Stroke,women,Table 3,ci,95,0,220,6325,1,0.87,1.15
+PMC8855545-3,PMC8855545,Body mass index and waist,Stroke,women,Table 3,ci,95,1,46,1312,0.9,0.67,1.21
+PMC8855545-3,PMC8855545,Body mass index and waist,Stroke,women,Table 3,ci,95,2,77,1419,0.98,0.78,1.24
+PMC8855545-3,PMC8855545,Body mass index and waist,Stroke,women,Table 3,ci,95,3,242,3633,1.33,1.17,1.52
+PMC8855545-3,PMC8855545,Body mass index and waist,Stroke,women,Table 3,ci,95,4,151,2164,1.46,1.24,1.72
+PMC8855545-4,PMC8855545,Body mass index and waist,Stroke,women with risk factors,Table 3,ir,95,0,158,20230.47,1,0.85,1.18
+PMC8855545-4,PMC8855545,Body mass index and waist,Stroke,women with risk factors,Table 3,ir,95,1,39,5619.5965,0.84,0.61,1.16
+PMC8855545-4,PMC8855545,Body mass index and waist,Stroke,women with risk factors,Table 3,ir,95,2,60,5946.4817,0.9,0.69,1.17
+PMC8855545-4,PMC8855545,Body mass index and waist,Stroke,women with risk factors,Table 3,ir,95,3,216,17211.16,1.27,1.11,1.51
+PMC8855545-4,PMC8855545,Body mass index and waist,Stroke,women with risk factors,Table 3,ir,95,4,137,11580.73,1.27,1.07,1.51
+PMC8869560-1,PMC8869560,Blood pressure,Stroke death,,Table 3,ci,95,0,42,513,1,0.731,1.36
+PMC8869560-1,PMC8869560,Blood pressure,Stroke death,,Table 3,ci,95,1,57,566,1.226,0.927,1.621
+PMC8869560-1,PMC8869560,Blood pressure,Stroke death,,Table 3,ci,95,2,37,365,1.251,0.895,1.748
+PMC8869560-1,PMC8869560,Blood pressure,Stroke death,,Table 3,ci,95,3,65,252,3.258,2.353,4.51
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,0,431,2553,1,0.91,1.1
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,1,294,2652,0.81,0.73,0.91
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,2,989,12648,0.63,0.58,0.67
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,3,746,7648,0.66,0.61,0.71
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,4,1862,20694,0.53,0.5,0.55
+PMC8881773-1,PMC8881773,Lifetime lactation,Stroke,,Table 1,ci,95,5,11399,83316,0.56,0.54,0.58
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,0,395,2553,1,0.91,1.1
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,1,267,2652,0.8,0.71,0.9
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,2,899,12648,0.61,0.57,0.66
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,3,665,7648,0.64,0.59,0.69
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,4,1657,20694,0.52,0.5,0.55
+PMC8881773-2,PMC8881773,Lifetime lactation,Ischemic stroke,,Table 1,ci,95,5,9544,83316,0.56,0.54,0.58
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,0,43,2553,1,0.74,1.35
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,1,25,2652,0.83,0.56,1.24
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,2,103,12648,0.78,0.64,0.96
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,3,69,7648,0.64,0.51,0.81
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,4,219,20694,0.56,0.49,0.63
+PMC8881773-3,PMC8881773,Lifetime lactation,Intracerebral hemorrhage,,Table 1,ci,95,5,2108,83316,0.6,0.55,0.65
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,0,6,2553,1,0.45,2.23
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,1,8,2652,1.43,0.71,2.89
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,2,17,12648,0.66,0.4,1.1
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,3,18,7648,1.02,0.64,1.63
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,4,48,20694,0.83,0.63,1.09
+PMC8881773-4,PMC8881773,Lifetime lactation,Subarachnoid hemorrhage,,Table 1,ci,95,5,187,83316,0.61,0.47,0.79
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,0,431,2553,1,0.91,1.1
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,1,754,5674,0.75,0.7,0.81
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,2,6280,57602,0.53,0.52,0.54
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,3,3813,30431,0.6,0.58,0.62
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,4,2932,21557,0.64,0.61,0.66
+PMC8881773-5,PMC8881773,Mean lactation per child,Stroke,,Table 2,ci,95,5,1511,11694,0.63,0.6,0.66
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,0,395,2553,1,0.91,1.11
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,1,669,5674,0.75,0.69,0.81
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,2,5489,57602,0.53,0.51,0.54
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,3,3232,30431,0.6,0.58,0.62
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,4,2386,21557,0.62,0.6,0.65
+PMC8881773-6,PMC8881773,Mean lactation per child,Ischemic stroke,,Table 2,ci,95,5,1256,11694,0.64,0.6,0.68
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,0,43,2553,1,0.74,1.35
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,1,84,5674,0.7,0.56,0.87
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,2,857,57602,0.55,0.51,0.59
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,3,666,30431,0.63,0.59,0.68
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,4,624,21557,0.73,0.68,0.79
+PMC8881773-7,PMC8881773,Mean lactation per child,Intracerebral hemorrhage,,Table 2,ci,95,5,293,11694,0.63,0.56,0.71
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,0,6,2553,1,0.44,2.25
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,1,16,5674,1.11,0.67,1.83
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,2,127,57602,0.73,0.6,0.88
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,3,67,30431,0.7,0.55,0.89
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,4,44,21557,0.65,0.48,0.87
+PMC8881773-8,PMC8881773,Mean lactation per child,Subarachnoid hemorrhage,,Table 2,ci,95,5,24,11694,0.64,0.42,0.96
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,0,883,5626,1,0.94,1.07
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,1,1099,8188,0.66,0.62,0.7
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,2,6923,62879,0.54,0.53,0.56
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,3,3240,25422,0.65,0.63,0.67
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,4,2591,19394,0.64,0.62,0.67
+PMC8881773-9,PMC8881773,Lactation for the first child,Stroke,,Table 3,ci,95,5,985,8002,0.61,0.57,0.65
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,0,774,5626,1,0.93,1.07
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,1,961,8188,0.65,0.61,0.69
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,2,6002,62879,0.53,0.52,0.55
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,3,2757,25422,0.64,0.62,0.67
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,4,2118,19394,0.62,0.6,0.65
+PMC8881773-10,PMC8881773,Lactation for the first child,Ischemic stroke,,Table 3,ci,95,5,815,8002,0.6,0.56,0.64
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,0,120,5626,1,0.83,1.2
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,1,150,8188,0.74,0.63,0.87
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,2,1011,62879,0.65,0.61,0.69
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,3,549,25422,0.75,0.69,0.81
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,4,548,19394,0.81,0.74,0.88
+PMC8881773-11,PMC8881773,Lactation for the first child,Intracerebral hemorrhage,,Table 3,ci,95,5,189,8002,0.7,0.6,0.81
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,0,14,5626,1,0.59,1.69
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,1,20,8188,0.79,0.51,1.22
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,2,133,62879,0.64,0.54,0.77
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,3,60,25422,0.71,0.55,0.92
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,4,43,19394,0.65,0.48,0.89
+PMC8881773-12,PMC8881773,Lactation for the first child,Subarachnoid hemorrhage,,Table 3,ci,95,5,14,8002,0.51,0.3,0.87
+PMC8982865-1,PMC8982865,Number of live births,Dementia,,Table 3,ci,95,0,773,119113,1,0.93,1.08
+PMC8982865-1,PMC8982865,Number of live births,Dementia,,Table 3,ci,95,-2,284,51079,1.18,1.04,1.33
+PMC8982865-1,PMC8982865,Number of live births,Dementia,,Table 3,ci,95,-1,218,36457,1.09,0.95,1.25
+PMC8982865-1,PMC8982865,Number of live births,Dementia,,Table 3,ci,95,1,392,48270,1.03,0.93,1.15
+PMC8982865-1,PMC8982865,Number of live births,Dementia,,Table 3,ci,95,2,190,17493,1.14,0.98,1.33
+PMC8982865-2,PMC8982865,Number of miscarriages,Dementia,,Table 3,ci,95,0,1220,171511,1,0.94,1.06
+PMC8982865-2,PMC8982865,Number of miscarriages,Dementia,,Table 3,ci,95,1,249,40042,0.9,0.78,1.03
+PMC8982865-2,PMC8982865,Number of miscarriages,Dementia,,Table 3,ci,95,2,106,15876,1.02,0.83,1.25
+PMC8982865-3,PMC8982865,Number of stillbirths,Dementia,,Table 3,ci,95,0,1503,220585,1,0.94,1.06
+PMC8982865-3,PMC8982865,Number of stillbirths,Dementia,,Table 3,ci,95,1,65,6072,1.15,0.88,1.49
+PMC8982865-3,PMC8982865,Number of stillbirths,Dementia,,Table 3,ci,95,2,12,963,1.27,0.66,2.45
+PMC8982865-4,PMC8982865,Number of abortions,Dementia,,Table 3,ci,95,0,1409,189105,1,0.94,1.07
+PMC8982865-4,PMC8982865,Number of abortions,Dementia,,Table 3,ci,95,1,154,30536,0.97,0.82,1.14
+PMC8982865-4,PMC8982865,Number of abortions,Dementia,,Table 3,ci,95,2,13,7349,0.34,0.18,0.64
+PMC9178969-1,PMC9178969,Coarse grains,Diabetes,,Table 2,ci,95,0,6340,135449,1,0.97,1.03
+PMC9178969-1,PMC9178969,Coarse grains,Diabetes,,Table 2,ci,95,1,7807,206794,0.95,0.93,0.97
+PMC9178969-1,PMC9178969,Coarse grains,Diabetes,,Table 2,ci,95,2,1839,55407,0.93,0.88,0.98
+PMC9178969-1,PMC9178969,Coarse grains,Diabetes,,Table 2,ci,95,3,1163,63397,0.88,0.78,0.98
+PMC9178969-2,PMC9178969,Coarse grains,Ischemic stroke,,Table 2,ci,95,0,6740,135449,1,0.97,1.03
+PMC9178969-2,PMC9178969,Coarse grains,Ischemic stroke,,Table 2,ci,95,1,11644,206794,0.98,0.96,1
+PMC9178969-2,PMC9178969,Coarse grains,Ischemic stroke,,Table 2,ci,95,2,4865,55407,0.97,0.94,1
+PMC9178969-2,PMC9178969,Coarse grains,Ischemic stroke,,Table 2,ci,95,3,6627,63397,0.86,0.81,0.93
+PMC9178969-3,PMC9178969,Coarse grains,Hemorrhagic stroke,,Table 2,ci,95,0,1712,135449,1,0.95,1.06
+PMC9178969-3,PMC9178969,Coarse grains,Hemorrhagic stroke,,Table 2,ci,95,1,2836,206794,0.94,0.91,0.98
+PMC9178969-3,PMC9178969,Coarse grains,Hemorrhagic stroke,,Table 2,ci,95,2,623,55407,0.99,0.91,1.08
+PMC9178969-3,PMC9178969,Coarse grains,Hemorrhagic stroke,,Table 2,ci,95,3,926,63397,0.96,0.76,1.2
+PMC9178969-4,PMC9178969,Coarse grains,Major coronary events,,Table 2,ci,95,0,1539,135449,1,0.95,1.06
+PMC9178969-4,PMC9178969,Coarse grains,Major coronary events,,Table 2,ci,95,1,3037,206794,1.07,0.98,1.17
+PMC9178969-4,PMC9178969,Coarse grains,Major coronary events,,Table 2,ci,95,2,1035,55407,1.09,0.97,1.23
+PMC9178969-4,PMC9178969,Coarse grains,Major coronary events,,Table 2,ci,95,3,1093,63397,0.95,0.81,1.12
+PMC10445386-1,PMC10445386,Adverse childhood experiences,Dementia,normal weight,Table 2,ci,95,0,217,2193,1,0.87,1.15
+PMC10445386-1,PMC10445386,Adverse childhood experiences,Dementia,normal weight,Table 2,ci,95,1,140,1337,1.07,0.91,1.26
+PMC10445386-1,PMC10445386,Adverse childhood experiences,Dementia,normal weight,Table 2,ci,95,2,77,883,1.01,0.8,1.26
+PMC10445386-2,PMC10445386,Adverse childhood experiences,Dementia,overweight,Table 2,ci,95,0,128,2449,1,0.84,1.2
+PMC10445386-2,PMC10445386,Adverse childhood experiences,Dementia,overweight,Table 2,ci,95,1,142,1887,1.3,1.1,1.53
+PMC10445386-2,PMC10445386,Adverse childhood experiences,Dementia,overweight,Table 2,ci,95,2,104,1301,1.68,1.38,2.05
+PMC10445386-3,PMC10445386,Adverse childhood experiences,Dementia,obesity,Table 2,ci,95,0,97,2131,1,0.82,1.22
+PMC10445386-3,PMC10445386,Adverse childhood experiences,Dementia,obesity,Table 2,ci,95,1,89,1670,1.13,0.92,1.39
+PMC10445386-3,PMC10445386,Adverse childhood experiences,Dementia,obesity,Table 2,ci,95,2,93,1431,1.54,1.25,1.89
+PMC10445386-4,PMC10445386,Adverse childhood experiences,Alzheimer's disease,normal weight,Table 2,ci,95,0,93,2193,1,0.81,1.24
+PMC10445386-4,PMC10445386,Adverse childhood experiences,Alzheimer's disease,normal weight,Table 2,ci,95,1,57,1337,1.01,0.78,1.31
+PMC10445386-4,PMC10445386,Adverse childhood experiences,Alzheimer's disease,normal weight,Table 2,ci,95,2,20,883,0.65,0.42,1.01
+PMC10445386-5,PMC10445386,Adverse childhood experiences,Alzheimer's disease,overweight,Table 2,ci,95,0,50,2449,1,0.75,1.33
+PMC10445386-5,PMC10445386,Adverse childhood experiences,Alzheimer's disease,overweight,Table 2,ci,95,1,53,1887,1.16,0.88,1.51
+PMC10445386-5,PMC10445386,Adverse childhood experiences,Alzheimer's disease,overweight,Table 2,ci,95,2,34,1301,1.34,0.95,1.88
+PMC10445386-6,PMC10445386,Adverse childhood experiences,Alzheimer's disease,obesity,Table 2,ci,95,0,39,2131,1,0.73,1.38
+PMC10445386-6,PMC10445386,Adverse childhood experiences,Alzheimer's disease,obesity,Table 2,ci,95,1,31,1670,0.96,0.67,1.36
+PMC10445386-6,PMC10445386,Adverse childhood experiences,Alzheimer's disease,obesity,Table 2,ci,95,2,35,1431,1.41,1.01,1.98
+PMC10445386-7,PMC10445386,Adverse childhood experiences,Other dementias,normal weight,Table 2,ci,95,0,124,2193,1,0.83,1.22
+PMC10445386-7,PMC10445386,Adverse childhood experiences,Other dementias,normal weight,Table 2,ci,95,1,83,1337,1.1,0.89,1.36
+PMC10445386-7,PMC10445386,Adverse childhood experiences,Other dementias,normal weight,Table 2,ci,95,2,57,883,1.28,0.98,1.67
+PMC10445386-8,PMC10445386,Adverse childhood experiences,Other dementias,overweight,Table 2,ci,95,0,78,2449,1,0.79,1.26
+PMC10445386-8,PMC10445386,Adverse childhood experiences,Other dementias,overweight,Table 2,ci,95,1,89,1887,1.37,1.12,1.69
+PMC10445386-8,PMC10445386,Adverse childhood experiences,Other dementias,overweight,Table 2,ci,95,2,70,1301,1.87,1.47,2.37
+PMC10445386-9,PMC10445386,Adverse childhood experiences,Other dementias,obesity,Table 2,ci,95,0,58,2131,1,0.77,1.3
+PMC10445386-9,PMC10445386,Adverse childhood experiences,Other dementias,obesity,Table 2,ci,95,1,58,1670,1.25,0.97,1.62
+PMC10445386-9,PMC10445386,Adverse childhood experiences,Other dementias,obesity,Table 2,ci,95,2,58,1431,1.6,1.23,2.08
+PMC12831405-1,PMC12831405,Sleep quality index,Diabetes,,Table 2,ir,95,0,6346,2282063,1,0.97,1.03
+PMC12831405-1,PMC12831405,Sleep quality index,Diabetes,,Table 2,ir,95,1,6935,1945263,1.07,1.05,1.1
+PMC12831405-1,PMC12831405,Sleep quality index,Diabetes,,Table 2,ir,95,2,3406,784402,1.17,1.13,1.21
+PMC12831405-1,PMC12831405,Sleep quality index,Diabetes,,Table 2,ir,95,3,1156,266424,1.12,1.06,1.19
+PMC12831405-1,PMC12831405,Sleep quality index,Diabetes,,Table 2,ir,95,4,554,110819,1.28,1.17,1.39
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,0,4661,1351590,1,0.96,1.04
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,-2,1699,415283,1.03,0.97,1.1
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,-1,2732,760751,0.99,0.94,1.04
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,1,6363,1981538,1.01,0.98,1.05
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,2,2057,605957,1.03,0.98,1.09
+PMC12831405-2,PMC12831405,Sleep duration,Diabetes,,Table 2,ir,95,3,885,273851,1.08,1,1.16
+PMC12831405-3,PMC12831405,Snoring,Diabetes,,Table 2,ir,95,0,7615,2962654,1,0.98,1.02
+PMC12831405-3,PMC12831405,Snoring,Diabetes,,Table 2,ir,95,1,4604,1300252,1.03,1,1.06
+PMC12831405-3,PMC12831405,Snoring,Diabetes,,Table 2,ir,95,2,6178,1126065,1.18,1.15,1.22
+PMC12831405-4,PMC12831405,Daytime napping,Diabetes,,Table 2,ir,95,0,7818,2136868,1,0.98,1.02
+PMC12831405-4,PMC12831405,Daytime napping,Diabetes,,Table 2,ir,95,1,6836,2209296,1.01,0.98,1.03
+PMC12831405-4,PMC12831405,Daytime napping,Diabetes,,Table 2,ir,95,2,3743,1042807,1.11,1.07,1.15
+PMC13084579-1,PMC13084579,Dairy products,Diabetes,,Table 2,ci,95,0,12855,322781,1,0.97,1.03
+PMC13084579-1,PMC13084579,Dairy products,Diabetes,,Table 2,ci,95,1,1744,50754,1.04,0.99,1.09
+PMC13084579-1,PMC13084579,Dairy products,Diabetes,,Table 2,ci,95,2,1347,38265,1.04,0.98,1.1
+PMC13084579-1,PMC13084579,Dairy products,Diabetes,,Table 2,ci,95,3,1718,49246,1,0.95,1.06
+PMC13084579-2,PMC13084579,Dairy products,Ischemic heart disease,,Table 2,ci,95,0,20781,322781,1,0.98,1.02
+PMC13084579-2,PMC13084579,Dairy products,Ischemic heart disease,,Table 2,ci,95,1,4031,50754,1.05,1.02,1.09
+PMC13084579-2,PMC13084579,Dairy products,Ischemic heart disease,,Table 2,ci,95,2,3485,38265,1.09,1.05,1.13
+PMC13084579-2,PMC13084579,Dairy products,Ischemic heart disease,,Table 2,ci,95,3,5649,49246,1.11,1.08,1.15
+PMC13084579-3,PMC13084579,Dairy products,Acute myocardial infarction,,Table 2,ci,95,0,2699,322781,1,0.95,1.05
+PMC13084579-3,PMC13084579,Dairy products,Acute myocardial infarction,,Table 2,ci,95,1,472,50754,1.03,0.94,1.13
+PMC13084579-3,PMC13084579,Dairy products,Acute myocardial infarction,,Table 2,ci,95,2,271,38265,0.92,0.81,1.04
+PMC13084579-3,PMC13084579,Dairy products,Acute myocardial infarction,,Table 2,ci,95,3,446,49246,0.88,0.8,0.98
+PMC13084579-4,PMC13084579,Dairy products,Ischemic stroke,,Table 2,ci,95,0,22332,322781,1,0.98,1.02
+PMC13084579-4,PMC13084579,Dairy products,Ischemic stroke,,Table 2,ci,95,1,4208,50754,1.05,1.01,1.08
+PMC13084579-4,PMC13084579,Dairy products,Ischemic stroke,,Table 2,ci,95,2,2883,38265,1,0.96,1.04
+PMC13084579-4,PMC13084579,Dairy products,Ischemic stroke,,Table 2,ci,95,3,4247,49246,0.96,0.93,0.99
+PMC13084579-5,PMC13084579,Dairy products,Intracerebral hemorrhage,,Table 2,ci,95,0,5693,322781,1,0.96,1.04
+PMC13084579-5,PMC13084579,Dairy products,Intracerebral hemorrhage,,Table 2,ci,95,1,724,50754,0.92,0.86,0.99
+PMC13084579-5,PMC13084579,Dairy products,Intracerebral hemorrhage,,Table 2,ci,95,2,357,38265,0.86,0.77,0.95
+PMC13084579-5,PMC13084579,Dairy products,Intracerebral hemorrhage,,Table 2,ci,95,3,417,49246,0.69,0.62,0.76
+PMC13084579-6,PMC13084579,Dairy products,Cardiovascular death,,Table 2,ci,95,0,10030,322781,1,0.97,1.03
+PMC13084579-6,PMC13084579,Dairy products,Cardiovascular death,,Table 2,ci,95,1,1465,50754,0.99,0.94,1.04
+PMC13084579-6,PMC13084579,Dairy products,Cardiovascular death,,Table 2,ci,95,2,693,38265,0.89,0.82,0.96
+PMC13084579-6,PMC13084579,Dairy products,Cardiovascular death,,Table 2,ci,95,3,1026,49246,0.82,0.77,0.87
