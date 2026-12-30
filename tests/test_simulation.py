@@ -5,15 +5,20 @@ import pytest
 from numpy.testing import assert_allclose
 from scipy.special import expit
 from simulation import (
-    CASES,
+    LEVELS,
     MATRIX,
-    REFERENCES,
-    Design,
+    compare,
     confounding,
     fit_logistic,
+    fit_shared_correlation,
     meta_analyze,
+    plan_studies,
+    read_sizes,
+    shared_slopes,
     simulate_groups,
 )
+
+from correlation_correction import gls_slope
 
 
 def test_pooling_matches_dosresmeta():
@@ -41,17 +46,22 @@ def test_pooling_without_heterogeneity():
     assert heterogeneity == 0
 
 
-@pytest.mark.parametrize("reference", REFERENCES)
-@pytest.mark.parametrize("cases", CASES)
+@pytest.mark.parametrize("reference", (0.03, 0.25, 0.9))
+@pytest.mark.parametrize("cases", (0.001, 0.2, 0.8))
 def test_design(reference, cases):
     # In a large study, the shares and the confounding are as intended. The
     # typical confounding in the published data is 0.19.
-    design = Design(reference, cases, 10**8)
-    groups = simulate_groups(design, 1, np.random.default_rng(1))
+    studies = plan_studies(10**10, reference, cases)
+    groups = simulate_groups(studies, 0, np.random.default_rng(1))
     study = [part[0] for part in groups]
-    assert_allclose(study[1][0] / design.size, reference, rtol=0.01)
-    assert_allclose(study[0].sum() / design.size, cases, rtol=0.01)
+    assert_allclose(study[1][0] / 10**10, reference, rtol=0.01)
+    assert_allclose(study[0].sum() / 10**10, cases, rtol=0.01)
     assert_allclose(confounding(*study[:3]), 0.19, atol=0.03)
+
+
+def test_study_sizes():
+    small, large = read_sizes().values()
+    assert len(small.size) + len(large.size) == 181
 
 
 def test_logistic_regression():
@@ -74,10 +84,53 @@ def test_logistic_regression():
 
 def test_studies_without_finite_estimates_are_replaced():
     # With few cases, some groups have none.
-    design = Design(0.03, 0.05, 1_000)
-    cases, subjects, log_ratio, covariance = simulate_groups(
-        design, 200, np.random.default_rng(1)
+    studies = plan_studies(np.full(200, 1000), np.full(200, 0.03), [0.05] * 200)
+    cases, subjects, log_ratio, _ = simulate_groups(
+        studies, 0, np.random.default_rng(1)
     )
-    assert len(cases) == len(log_ratio) == len(covariance) == 200
     assert ((cases > 0) & (cases < subjects)).all()
     assert np.abs(log_ratio).max() < 10
+
+
+def simulate_shared(correlation, count, number, rng):
+    """Log ratios with one correlation, and additional variance."""
+    variance = rng.uniform(0.01, 0.1, (count, number, 3))
+    scale = np.sqrt(variance + 0.1**2)
+    matrix = np.eye(3) * (1 - correlation) + correlation
+    noise = (
+        rng.standard_normal((count, number, 3)) @ np.linalg.cholesky(matrix).T
+    )
+    return 0.1 * LEVELS[1:] + scale * noise, variance
+
+
+def test_shared_slopes():
+    rng = np.random.default_rng(1)
+    log_ratio, variance = simulate_shared(0.6, 1, 5, rng)
+    slopes, errors, _ = shared_slopes(log_ratio[0], variance[0], 0.6)
+    matrix = np.eye(3) * 0.4 + 0.6
+    for i in range(5):
+        scale = np.sqrt(variance[0, i])
+        covariance = matrix * np.outer(scale, scale)
+        expected = gls_slope(LEVELS[1:], log_ratio[0, i], covariance)
+        assert_allclose((slopes[i], errors[i]), expected)
+
+
+@pytest.mark.parametrize("correlation", (0.3, 0.8))
+def test_shared_correlation_is_recovered(correlation):
+    rng = np.random.default_rng(1)
+    estimates = fit_shared_correlation(
+        *simulate_shared(correlation, 20, 500, rng)
+    )
+    assert_allclose(np.mean(estimates), correlation, atol=0.01)
+
+
+def test_comparison_of_equal_methods():
+    # With the correct matrices for every method, all give the same result.
+    rng = np.random.default_rng(1)
+    log_ratio, variance = simulate_shared(0.5, 200, 1, rng)
+    log_ratio, variance = log_ratio[:, 0], variance[:, 0]
+    slope, error, _ = shared_slopes(log_ratio, variance, 0.5)
+    slopes = np.repeat(np.column_stack([slope, error])[:, None], 6, axis=1)
+    rows, correlation = compare(slopes, log_ratio, variance, 10)
+    assert_allclose(rows[:6], rows[:1].repeat(6, axis=0))
+    assert correlation.shape == (20,)

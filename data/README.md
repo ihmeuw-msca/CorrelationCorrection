@@ -89,7 +89,11 @@ The columns are the same as above, without `exposure`, `outcome` and `subset`. T
 - Estimates that equal the crude ratios are left out.
 - We read the column labels of all data sets, and compared the numbers with the papers for 80 data sets drawn at random and for all data sets where an algorithm fails or the Hamling equations have no solution or two. Misread tables found in this way are left out. The other data sets were read by the program only.
 
-### References
+## Study sizes
+
+`study_sizes.csv` has the size of each of the 181 published studies in the R package `dosresmeta`: subjects or person-time (`n`), those in the reference group (`reference`), and cases. The simulated studies in `scripts/simulation.py` take these numbers over. The script `r/study_sizes.R` writes the file.
+
+## References
 
 - Easton DF, Peto J, Babiker AG. Floating absolute risk: an alternative to relative risk in survival and case-control analysis avoiding an arbitrary reference group. *Statistics in Medicine*. 1991;10(7):1025-1035.
 - Plummer M. Improved estimates of floating absolute risk. *Statistics in Medicine*. 2004;23(1):93-104.

@@ -1,23 +1,27 @@
 """Figure 5: simulated meta-analyses (Section 3.4).
 
-Each study has four exposure levels and one binary confounder, which is as
-strong as the typical covariate adjustment in the published data. The adjusted
-logistic regression gives the log odds ratios and their covariance matrix, the
-oracle. Every other method rebuilds this matrix from summary data only. The
-slopes of the studies are then pooled in random-effects meta-analyses.
+Every simulated study takes its number of subjects, the share in the reference
+group, and the share of cases from a real study in the R package dosresmeta. It
+has four exposure levels and one binary confounder, which is as strong as the
+typical covariate adjustment in the published data. The adjusted logistic
+regression gives the log odds ratios and their covariance matrix, the oracle.
+Every other method approximates this matrix from summary data only. The slopes
+of the studies are then pooled in random-effects meta-analyses.
 """
 
 import argparse
+import csv
 from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 from typing import NamedTuple
 
 import matplotlib.pyplot as plt
 import numpy as np
+from numpy.typing import NDArray
 from plotting import save
 from scipy.optimize import brentq
 from scipy.special import expit
-from studies import read_studies
+from studies import DATA, read_studies
 
 from correlation_correction import PseudoCounts, fit_gl, fit_hamling, gls_slope
 
@@ -35,41 +39,70 @@ MATRIX = np.array(
     dtype=float,
 )
 
-METHODS = ("Oracle", "GL", "Hamling", "Crude", "Independent")
-REFERENCES = (0.25, 0.10, 0.03)
-CASES = (0.05, 0.10, 0.20, 0.35, 0.50, 0.65, 0.80)
+# The first six need only one study. The shared correlation is estimated from
+# all studies in a meta-analysis.
+METHODS = (
+    "Oracle",
+    "GL",
+    "Hamling",
+    "Crude",
+    "Wei and Higgins",
+    "Independent",
+    "Shared correlation",
+)
 HETEROGENEITY = (0.0, 0.05, 0.1)
 NUMBERS = (5, 10, 20, 40)
-SHOWN = 10  # number of studies in Figure 5
-CHUNK = 500
+# Half of the real studies have fewer cases.
+CASES = 450
+SIZES = (f"Fewer than {CASES} cases", f"More than {CASES} cases")
+CHUNK = 1000
 
 
-class Design(NamedTuple):
-    """How to simulate a study.
+class Studies(NamedTuple):
+    """What the simulated studies take from real ones, one entry per study."""
 
-    The first two numbers are shares of the subjects. The heterogeneity is the
-    standard deviation of the slope between studies.
+    size: NDArray
+    cells: NDArray  # expected share of the subjects in each cell
+    intercept: NDArray  # which gives the expected share of cases
+
+    def take(self, rows) -> "Studies":
+        return Studies(*(column[rows] for column in self))
+
+
+def plan_studies(size, reference, cases) -> Studies:
+    """Plan studies with the given sizes, and shares in the reference group and
+    of cases. The other subjects are divided equally among the exposed groups.
     """
+    size, reference, cases = map(np.atleast_1d, (size, reference, cases))
+    others = (1 - reference) / 3
+    groups = np.column_stack([reference, others, others, others])
+    cells = np.stack([groups * (1 - PREVALENCE), groups * PREVALENCE], axis=2)
+    cells = cells.reshape(-1, 8)
+    intercept = [find_intercept(*study) for study in zip(cells, cases)]
+    return Studies(size, cells, np.array(intercept))
 
-    reference: float
-    cases: float
-    size: int = 10_000
-    heterogeneity: float = 0.0
 
-    def cells(self):
-        """The expected share of the subjects in each cell."""
-        others = (1 - self.reference) / 3
-        groups = np.array([self.reference, others, others, others])
-        return np.column_stack(
-            [groups * (1 - PREVALENCE), groups * PREVALENCE]
-        ).ravel()
+def find_intercept(cells, cases: float) -> float:
+    """The intercept that gives the expected share of cases."""
+    others = MATRIX @ [*SLOPE * LEVELS[1:], 0, CONFOUNDER]
+    return brentq(lambda b: cells @ expit(b + others) - cases, -20, 20)
 
-    def intercept(self) -> float:
-        """The intercept that gives the expected share of cases."""
-        others = MATRIX @ [*SLOPE * LEVELS[1:], 0, CONFOUNDER]
-        return brentq(
-            lambda b: self.cells() @ expit(b + others) - self.cases, -15, 15
-        )
+
+def read_sizes() -> dict[str, Studies]:
+    """The studies in dosresmeta, by their number of cases."""
+    path = DATA / "study_sizes.csv"
+    with open(path, encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    size, reference, cases = np.array(
+        [
+            [int(row[name]) for name in ("n", "reference", "cases")]
+            for row in rows
+        ]
+    ).T
+    studies = plan_studies(size, reference / size, cases / size)
+    return dict(
+        zip(SIZES, (studies.take(cases < CASES), studies.take(cases >= CASES)))
+    )
 
 
 def fit_logistic(cases, subjects, beta):
@@ -93,17 +126,21 @@ def fit_logistic(cases, subjects, beta):
     return beta, np.linalg.inv(information), converged
 
 
-def simulate_groups(design: Design, count: int, rng: np.random.Generator):
+def simulate_groups(
+    studies: Studies, heterogeneity: float, rng: np.random.Generator
+):
     """Simulate studies, and fit the adjusted regressions.
 
     Returns the cases and subjects of each group, and the log odds ratios of the
     exposed groups with their covariance matrices, one study per row.
     """
-    slopes = rng.normal(SLOPE, design.heterogeneity, count)
+    count = len(studies.size)
+    slopes = rng.normal(SLOPE, heterogeneity, count)
     beta = np.empty((count, MATRIX.shape[1]))
     beta[:, :3] = np.outer(slopes, LEVELS[1:])
-    beta[:, 3:] = design.intercept(), CONFOUNDER
-    subjects = rng.multinomial(design.size, design.cells(), count)
+    beta[:, 3] = studies.intercept
+    beta[:, 4] = CONFOUNDER
+    subjects = rng.multinomial(studies.size, studies.cells)
     cases = rng.binomial(subjects, expit(beta @ MATRIX.T))
     beta, covariance, valid = fit_logistic(cases, subjects, beta)
     cases, subjects = (
@@ -111,53 +148,69 @@ def simulate_groups(design: Design, count: int, rng: np.random.Generator):
     )
     valid &= ((cases > 0) & (cases < subjects)).all(axis=1)
     result = cases, subjects, beta[:, :3], covariance[:, :3, :3]
-    if valid.all():
-        return result
-    # Replace the few studies in which a log odds ratio has no finite estimate.
-    others = simulate_groups(design, int(np.sum(~valid)), rng)
-    return tuple(
-        np.concatenate([part[valid], other])
-        for part, other in zip(result, others)
-    )
+    if not valid.all():
+        # Simulate the few studies again that have no finite estimate.
+        again = simulate_groups(studies.take(~valid), heterogeneity, rng)
+        for part, new in zip(result, again):
+            part[~valid] = new
+    return result
 
 
 def estimate_slopes(cases, subjects, log_ratio, oracle):
-    """The slope of one study and its variance, for each method."""
+    """The slope of one study and its variance, for the first six methods."""
     variance = np.diag(oracle)
     crude = PseudoCounts(cases, subjects - cases, "OR")
     gl = fit_gl(log_ratio, subjects, cases.sum())
     hamling = fit_hamling(log_ratio, variance, crude.p, crude.z)
+    # Wei and Higgins: every covariance is the variance of the reference group.
+    arms = np.full((3, 3), crude.group_variance[0])
+    np.fill_diagonal(arms, variance)
     matrices = [
         oracle,
         *(table.covariance(variance) for table in (gl, hamling, crude)),
+        arms,
         np.diag(variance),
     ]
     return [gls_slope(LEVELS[1:], log_ratio, matrix) for matrix in matrices]
 
 
-def simulate_chunk(design: Design, chunk: int, count: int):
-    """Simulate studies. The seed depends only on the design and the chunk."""
-    reference, cases, size, heterogeneity = design
-    shares = (round(1000 * x) for x in (reference, cases, heterogeneity))
-    rng = np.random.default_rng([*shares, size, chunk])
-    groups = simulate_groups(design, count, rng)
-    return np.array([estimate_slopes(*study) for study in zip(*groups)])
+def simulate_chunk(size: str, heterogeneity: float, chunk: int, count: int):
+    """Simulate studies. The seed depends only on the setting and the chunk.
+
+    Returns the slopes and their variances for the first six methods, and the
+    log odds ratios with their variances.
+    """
+    seed = SIZES.index(size), round(1000 * heterogeneity), chunk
+    rng = np.random.default_rng(seed)
+    real = read_sizes()[size]
+    studies = real.take(rng.integers(len(real.size), size=count))
+    groups = simulate_groups(studies, heterogeneity, rng)
+    slopes = np.array([estimate_slopes(*study) for study in zip(*groups)])
+    _, _, log_ratio, covariance = groups
+    return slopes, log_ratio, np.diagonal(covariance, axis1=1, axis2=2)
 
 
-def simulate(designs, count: int, pool: ProcessPoolExecutor) -> dict:
-    """Slopes and variances for each design, by study and method."""
-    jobs = [
-        (design, chunk, min(CHUNK, count - start))
-        for design in designs
-        for chunk, start in enumerate(range(0, count, CHUNK))
-    ]
-    results = list(pool.map(simulate_chunk, *zip(*jobs)))
-    return {
-        design: np.concatenate(
-            [r for job, r in zip(jobs, results) if job[0] == design]
-        )
-        for design in designs
-    }
+def search(loss, upper, tolerance: float):
+    """Minimize a loss for many meta-analyses at once, from zero to upper.
+
+    Upper has one row for each meta-analysis, and one column for each argument
+    of the loss. A grid of values is refined around the best one, so that the
+    search does not stop at a local minimum.
+    """
+    arguments = upper.shape[1]
+    # The first grid is denser close to zero.
+    steps, spacing = np.linspace(0, 1, 25) ** 2, 1 / 12
+    low, width = np.zeros_like(upper), upper
+    while True:
+        grid = np.array(list(product(steps, repeat=arguments)))
+        values = [loss(*(low + width * point).T) for point in grid]
+        best = low + width * grid[np.argmin(values, axis=0)]
+        if (width <= tolerance * upper).all():
+            return best.T
+        low, high = best - spacing * width, best + spacing * width
+        low, high = np.maximum(low, 0), np.minimum(high, upper)
+        width = high - low
+        steps, spacing = np.linspace(0, 1, 9), 1 / 8
 
 
 def meta_analyze(slopes, variances):
@@ -167,49 +220,96 @@ def meta_analyze(slopes, variances):
     pooled slopes, their standard errors, and the heterogeneity as a standard
     deviation.
     """
-    tau2 = np.maximum(slopes.var(axis=1, ddof=1) - variances.mean(axis=1), 0)
-    for _ in range(1000):
-        weights = 1 / (variances + tau2[:, None])
+
+    def pool(deviation):
+        weights = 1 / (variances + deviation[:, None] ** 2)
         total = weights.sum(axis=1)
-        pooled = (weights * slopes).sum(axis=1) / total
-        squares = weights**2
-        leverage = squares.sum(axis=1) / total
-        score = (squares * (slopes - pooled[:, None]) ** 2).sum(axis=1)
-        score += leverage - total
-        information = squares.sum(axis=1) + leverage**2
-        information -= 2 * (squares * weights).sum(axis=1) / total
-        update = np.maximum(tau2 + score / information, 0)
-        converged = np.abs(update - tau2) <= 1e-10 * variances.mean(axis=1)
-        tau2 = update
-        if converged.all():
-            return pooled, 1 / np.sqrt(total), np.sqrt(tau2)
-    raise RuntimeError("The heterogeneity did not converge.")
+        return weights, total, (weights * slopes).sum(axis=1) / total
+
+    def loss(deviation):
+        weights, total, pooled = pool(deviation)
+        squares = weights * (slopes - pooled[:, None]) ** 2
+        return (squares - np.log(weights)).sum(axis=1) + np.log(total)
+
+    (deviation,) = search(loss, np.ptp(slopes, axis=1, keepdims=True), 1e-6)
+    _, total, pooled = pool(deviation)
+    return pooled, 1 / np.sqrt(total), deviation
 
 
-def coverage(estimates, errors) -> float:
-    """Percentage of 95% intervals that contain the true slope."""
-    return 100 * np.mean(np.abs(estimates - SLOPE) < 1.96 * errors)
+def shared_slopes(log_ratio, variance, correlation):
+    """Slopes if all pairs of log ratios in a study have the same correlation.
+
+    Arrays have one row for each study in their last two dimensions. Returns the
+    slopes, their variances, and the terms of the likelihood that do not depend
+    on the slope.
+    """
+    x, y = LEVELS[1:] / np.sqrt(variance), log_ratio / np.sqrt(variance)
+    size = x.shape[-1]
+    ratio = correlation / (1 + (size - 1) * correlation)
+
+    def product(a, b):
+        cross = ratio * a.sum(axis=-1) * b.sum(axis=-1)
+        return ((a * b).sum(axis=-1) - cross) / (1 - correlation)
+
+    information = product(x, x)
+    slope = product(x, y) / information
+    rest = product(y, y) + np.log(variance).sum(axis=-1)
+    rest += (size - 1) * np.log1p(-correlation)
+    rest += np.log1p((size - 1) * correlation)
+    return slope, 1 / information, rest
 
 
-def compare(slopes, number: int):
+def fit_shared_correlation(log_ratio, variance):
+    """The correlation in a marginal model, for each meta-analysis.
+
+    The model has one slope, one correlation, and one variance in addition to
+    the reported ones, for all studies in a meta-analysis (Riley et al. 2008,
+    Biostatistics 9:172-186). Uses restricted maximum likelihood.
+    """
+
+    def loss(angle, deviation):
+        slope, inverse, rest = shared_slopes(
+            log_ratio,
+            variance + deviation[:, None, None] ** 2,
+            np.tanh(angle)[:, None],
+        )
+        information = (1 / inverse).sum(axis=1)
+        total = (slope / inverse).sum(axis=1)
+        return rest.sum(axis=1) - total**2 / information + np.log(information)
+
+    upper = np.column_stack(
+        [
+            np.full(len(log_ratio), np.arctanh(0.995)),
+            np.ptp(log_ratio, axis=(1, 2)),
+        ]
+    )
+    angle, _ = search(loss, upper, 1e-3)
+    return np.tanh(angle)
+
+
+def compare(slopes, log_ratio, variance, number: int):
     """Meta-analyses of the given number of studies, one row for each method.
 
     The columns are the variance of the pooled slope relative to the oracle, the
-    coverage, and the median estimate of the heterogeneity.
+    coverage of its 95% interval, and the median estimate of the heterogeneity.
+    Also returns the shared correlations.
     """
     used = len(slopes) // number * number
-    groups = slopes[:used].reshape(-1, number, len(METHODS), 2)
+    slopes, log_ratio, variance = (
+        part[:used].reshape(-1, number, *part.shape[1:])
+        for part in (slopes, log_ratio, variance)
+    )
+    correlation = fit_shared_correlation(log_ratio, variance)
+    shared = shared_slopes(log_ratio, variance, correlation[:, None])[:2]
+    studies = [(s[..., 0], s[..., 1]) for s in np.moveaxis(slopes, 2, 0)]
     rows = []
-    for i in range(len(METHODS)):
-        pooled, error, heterogeneity = meta_analyze(
-            groups[:, :, i, 0], groups[:, :, i, 1]
-        )
-        rows.append(
-            (pooled.var(), coverage(pooled, error), np.median(heterogeneity))
-        )
+    for estimates, variances in (*studies, shared):
+        pooled, error, heterogeneity = meta_analyze(estimates, variances)
+        coverage = 100 * np.mean(np.abs(pooled - SLOPE) < 1.96 * error)
+        rows.append((pooled.var(), coverage, np.median(heterogeneity)))
     rows = np.array(rows)
     rows[:, 0] /= rows[0, 0]
-    return rows
+    return rows, correlation
 
 
 def confounding(cases, subjects, log_ratio) -> float:
@@ -225,129 +325,91 @@ def print_confounding() -> None:
         for name in ("published_covariances", "targeted_search")
         for study in read_studies(name).values()
     ]
-    print("Largest change of a log ratio by adjustment, median over studies")
-    print(f"{len(published)} published data sets: {np.median(published):.2f}")
+    print("Largest change of a log ratio by adjustment")
+    print(f"{len(published)} published data sets, median: ", end="")
+    print(f"{np.median(published):.2f}")
+    # Without sampling variation: the same shares, but many subjects.
+    changes = []
     rng = np.random.default_rng(1)
-    simulated = []
-    for reference, cases in product(REFERENCES, CASES):
-        design = Design(reference, cases, 1_000_000)
-        groups = simulate_groups(design, 100, rng)
-        changes = [confounding(*study[:3]) for study in zip(*groups)]
-        simulated.append(np.median(changes))
-    print("Simulated studies, without sampling variation: ", end="")
-    print(f"{min(simulated):.2f} to {max(simulated):.2f}")
+    for studies in read_sizes().values():
+        large = studies._replace(size=np.full(len(studies.size), 10**10))
+        groups = simulate_groups(large, 0, rng)
+        changes += [confounding(*study[:3]) for study in zip(*groups)]
+    print(f"{len(changes)} simulated studies: ", end="")
+    print(f"{min(changes):.2f} to {max(changes):.2f}")
 
 
-def print_single_studies(studies: dict) -> None:
-    """Standard errors and coverage in single studies."""
-    print("\nSingle studies: median error of the standard error of the slope,")
-    print("and coverage of its 95% interval, lowest and highest setting")
-    groups = [s for d, s in studies.items() if d.heterogeneity == 0]
-    for i, method in enumerate(METHODS):
-        ratios = [np.sqrt(s[:, i, 1] / s[:, 0, 1]) for s in groups]
-        errors = [100 * (np.median(ratio) - 1) for ratio in ratios]
-        cover = [coverage(s[:, i, 0], np.sqrt(s[:, i, 1])) for s in groups]
-        print(f"{method:12s}{min(errors):6.1f}% to {max(errors):5.1f}%", end="")
-        print(f"{min(cover):8.1f}% to {max(cover):.1f}%")
+def print_single_studies(slopes) -> None:
+    """Errors of the standard errors in single studies."""
+    print("\nStandard error of the slope of one study, relative to the oracle")
+    print(f"{'':20}      5%  median     95%  error under 5%")
+    ratios = np.sqrt(slopes[:, :, 1] / slopes[:, :1, 1])
+    for method, ratio in zip(METHODS, ratios.T):
+        quantiles = np.quantile(ratio, (0.05, 0.5, 0.95))
+        print(f"{method:20}" + "".join(f"{x:8.3f}" for x in quantiles), end="")
+        print(f"{np.mean(np.abs(ratio - 1) < 0.05):16.1%}")
 
 
 def print_meta_analyses(results: dict) -> None:
-    """Meta-analyses in all settings, and by number of studies."""
-    print("\nVariance of the pooled slope relative to the oracle, and coverage")
-    print(f"minus that of the oracle, in {len(results)} settings")
-    table = np.array(list(results.values()))
-    for i, method in enumerate(METHODS[1:], 1):
-        ratio, cover = table[:, i, 0], table[:, i, 1] - table[:, 0, 1]
-        print(f"{method:12s}{ratio.min():6.3f} to {ratio.max():.3f}", end="")
-        print(f"{cover.min():8.1f} to {cover.max():.1f}")
-
-    print(f"\nIndependent, {SHOWN} studies: variance relative to the oracle")
-    print("   SD  reference  cases" + "".join(f"{c:7.0%}" for c in CASES))
-    last = len(METHODS) - 1
-    for heterogeneity, reference in product(HETEROGENEITY, REFERENCES):
-        print(f"{heterogeneity:5.2f}{reference:11.0%}       ", end="")
-        for cases in CASES:
-            design = Design(reference, cases, heterogeneity=heterogeneity)
-            print(f"{results[design, SHOWN][last, 0]:7.2f}", end="")
-        print()
-
-    print("\nIndependent, by number of studies: geometric mean of the variance")
-    print(
-        f"relative to the oracle over {len(REFERENCES) * len(CASES)} settings"
-    )
-    print("   SD" + "".join(f"{number:7d}" for number in NUMBERS))
-    for heterogeneity in HETEROGENEITY:
-        print(f"{heterogeneity:5.2f}", end="")
-        for number in NUMBERS:
-            logs = [
-                np.log(rows[last, 0])
-                for (design, n), rows in results.items()
-                if (design.heterogeneity, n) == (heterogeneity, number)
-            ]
-            print(f"{np.exp(np.mean(logs)):7.2f}", end="")
-        print()
-
-
-def print_sizes(studies: dict) -> None:
-    """The effect of the size of the studies in one setting."""
-    print(f"\n10% in the reference group, 20% cases, {SHOWN} studies. Variance")
-    print("relative to the oracle, and median estimate of the SD")
-    print("  size   SD  " + "".join(f"{method:>14s}" for method in METHODS))
-    for design, slopes in studies.items():
-        rows = compare(slopes, SHOWN)
-        print(f"{design.size:6d}{design.heterogeneity:5.2f}  ", end="")
-        print("".join(f"{x:7.2f}{y:7.3f}" for x, y in rows[:, [0, 2]]))
+    """Meta-analyses in every setting."""
+    print("\nVariance of the pooled slope relative to the oracle, coverage of")
+    print("its 95% interval, and median estimate of the heterogeneity")
+    print(f"{'':32}" + "".join(f"{method:>20}" for method in METHODS))
+    for (size, heterogeneity, number), (rows, correlation) in results.items():
+        print(f"{size:20}{heterogeneity:6.2f}{number:4d}  ", end="")
+        print(
+            "".join("{:8.3f}{:6.1f}{:6.3f}".format(*row) for row in rows),
+            end="",
+        )
+        low, middle, high = np.quantile(correlation, (0.05, 0.5, 0.95))
+        print(f"  r: {middle:.2f} ({low:.2f}-{high:.2f})")
 
 
 def plot(results: dict) -> None:
-    """Variance of the pooled slope against the share of cases (Figure 5)."""
+    """Variance of the pooled slope against the number of studies (Figure 5)."""
     styles = {
         "Independent": ("#00b894", "s", 5),
+        "Shared correlation": ("#8e5bb5", "D", 5),
+        "Wei and Higgins": ("#7f7f7f", "v", 9),
         "GL": ("#f47230", "^", 7),
-        "Hamling": ("#257de0", "o", 5),
+        "Hamling": ("#257de0", "o", 4),
     }
     figure, axes = plt.subplots(
+        len(SIZES),
         len(HETEROGENEITY),
-        len(REFERENCES),
-        figsize=(9, 6),
+        figsize=(9, 5),
         sharex=True,
         sharey=True,
         layout="constrained",
     )
-    for row, heterogeneity in zip(axes, HETEROGENEITY):
-        for axis, reference in zip(row, REFERENCES):
+    for row, size in zip(axes, SIZES):
+        for axis, heterogeneity in zip(row, HETEROGENEITY):
             axis.axhline(1, color="#666666", ls="--", lw=1)
-            for method, (color, marker, size) in styles.items():
-                ratios = [
-                    results[
-                        Design(reference, cases, heterogeneity=heterogeneity),
-                        SHOWN,
-                    ][METHODS.index(method), 0]
-                    for cases in CASES
-                ]
+            for method, (color, marker, points) in styles.items():
                 axis.plot(
-                    100 * np.array(CASES),
-                    ratios,
+                    NUMBERS,
+                    [
+                        results[size, heterogeneity, number][0][
+                            METHODS.index(method), 0
+                        ]
+                        for number in NUMBERS
+                    ],
                     color=color,
                     marker=marker,
-                    ms=size,
+                    ms=points,
                     lw=2,
                     label=method,
                 )
             axis.spines[["top", "right"]].set_visible(False)
         row[-1].yaxis.set_label_position("right")
-        row[-1].set_ylabel(
-            f"True SD of slopes: {heterogeneity:g}", rotation=270, labelpad=16
-        )
-    for axis, reference in zip(axes[0], REFERENCES):
-        axis.set_title(f"{reference:.0%} in the reference group", fontsize=11)
+        row[-1].set_ylabel(size, rotation=270, labelpad=16)
+    for axis, heterogeneity in zip(axes[0], HETEROGENEITY):
+        title = f"True SD of slopes: {heterogeneity:g}"
+        axis.set_title(title, fontsize=11)
     for axis in axes[-1]:
-        axis.set_xlabel("Cases (% of subjects)")
-        axis.set_xticks([5, 20, 50, 80])
-    axes[0, 0].set_yscale("log")
-    axes[0, 0].set_ylim(0.85, 10)
-    axes[0, 0].set_yticks([1, 2, 4, 8], [1, 2, 4, 8])
-    axes[0, 0].minorticks_off()
+        axis.set_xlabel("Number of studies")
+        axis.set_xscale("log", base=2)
+        axis.set_xticks(NUMBERS, NUMBERS)
     figure.supylabel(
         "Variance of the pooled slope, relative to the oracle", fontsize=11
     )
@@ -363,31 +425,32 @@ def plot(results: dict) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--studies", type=int, default=18_000, help="studies in each setting"
+        "--studies", type=int, default=180_000, help="studies in each setting"
     )
     parser.add_argument("--workers", type=int, help="default: all processors")
     arguments = parser.parse_args()
 
     print_confounding()
-    designs = [
-        Design(reference, cases, heterogeneity=heterogeneity)
-        for reference, cases, heterogeneity in product(
-            REFERENCES, CASES, HETEROGENEITY
-        )
-    ]
-    sizes = [
-        Design(0.10, 0.20, size, heterogeneity)
-        for size, heterogeneity in product((2_000, 10_000), HETEROGENEITY)
-    ]
+    settings = list(product(SIZES, HETEROGENEITY))
+    chunks = range(-(-arguments.studies // CHUNK))
+    count = min(CHUNK, arguments.studies)
     with ProcessPoolExecutor(arguments.workers) as executor:
-        studies = simulate(designs, arguments.studies, executor)
-        by_size = simulate(sizes, 4 * arguments.studies, executor)
-    print_single_studies(studies)
-    results = {
-        (design, number): compare(slopes, number)
-        for design, slopes in studies.items()
-        for number in NUMBERS
-    }
+        jobs = [(*s, chunk, count) for s in settings for chunk in chunks]
+        parts = list(executor.map(simulate_chunk, *zip(*jobs)))
+        studies = {
+            setting: [
+                np.concatenate(columns)
+                for columns in zip(
+                    *(p for job, p in zip(jobs, parts) if job[:2] == setting)
+                )
+            ]
+            for setting in settings
+        }
+        jobs = [(*s, number) for s in settings for number in NUMBERS]
+        comparisons = executor.map(
+            compare, *zip(*((*studies[job[:2]], job[2]) for job in jobs))
+        )
+        results = dict(zip(jobs, comparisons))
+    print_single_studies(np.concatenate([s[0] for s in studies.values()]))
     print_meta_analyses(results)
-    print_sizes(by_size)
     plot(results)

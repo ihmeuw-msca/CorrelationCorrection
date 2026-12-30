@@ -27,7 +27,7 @@ jobs:
         python scripts/correlation_figures.py
         python scripts/published_covariances.py
         python scripts/relative_risk_solutions.py
-        python scripts/simulation.py --studies 200
+        python scripts/simulation.py --studies 400
 
   r:
     runs-on: ubuntu-latest
@@ -47,5 +47,7 @@ jobs:
       run: |
         export RETICULATE_PYTHON="$(which python)"
         Rscript r/example.R
+        Rscript r/study_sizes.R
+        git diff --exit-code data/study_sizes.csv
         Rscript r/published_studies.R
         Rscript r/noisy_inputs.R 1

@@ -86,7 +86,7 @@ python scripts/simulation.py               # Figure 5
 Rscript r/noisy_inputs.R                   # Table 6
 ```
 
-The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on twelve cores; add `--studies 2000` for a quick, less precise version. The other scripts take about two minutes together.
+The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about five minutes on twelve cores; add `--studies 10000` for a quick, less precise version. The other scripts take about two minutes together.
 
 ## Development
 
