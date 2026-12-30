@@ -2,12 +2,14 @@
 
 Some papers give the reference group a confidence interval of its own. The
 variance of that group is the covariance of the log ratios, which GL and
-Hamling reconstruct from the other numbers in the paper. Two other approaches
-are compared as well: one common correlation for all data sets, as in marginal
-models (Riley et al. 2007, Biostatistics 9:172-186), and the covariances of Wei
-and Higgins (2013, Statistics in Medicine 32:1191-1205).
+Hamling reconstruct from the other numbers in the paper. The alternatives of
+Section 2.4 are compared as well, among them one correlation shared by several
+data sets, as in marginal models (Riley et al. 2007, Biostatistics 9:172-186),
+and the covariances of Wei and Higgins (2013, Statistics in Medicine
+32:1191-1205).
 """
 
+from collections import defaultdict
 from itertools import product
 
 import matplotlib.pyplot as plt
@@ -15,7 +17,6 @@ import numpy as np
 from numpy.typing import NDArray
 from plotting import save
 from scipy.optimize import minimize
-from scipy.special import expit
 from simulation import CONFOUNDING, LEVELS, SHARES, Design, simulate_groups
 from studies import Study, read_studies
 
@@ -31,7 +32,7 @@ from correlation_correction import (
 SHORTEST_INTERVAL = 0.1
 STYLES = {
     "Independent": ("#00b894", "s"),
-    "Common": ("#8e5bb5", "D"),
+    "Shared correlation": ("#8e5bb5", "D"),
     "Wei and Higgins": ("#7f7f7f", "v"),
     "GL": ("#f47230", "^"),
     "Hamling": ("#257de0", "o"),
@@ -66,24 +67,24 @@ def correlations(study: Study) -> dict[str, NDArray]:
     }
 
 
-def common(size: int, correlation: float) -> NDArray:
+def shared(size: int, correlation: float) -> NDArray:
     """A matrix with the same correlation for all pairs."""
     return np.eye(size) * (1 - correlation) + correlation
 
 
-def fit_common_correlation(studies: list[Study]) -> float:
-    """One correlation for all data sets, by restricted maximum likelihood.
+def fit_shared_correlation(studies: list[Study]) -> float:
+    """One correlation for several data sets, by restricted maximum likelihood.
 
     Every data set has its own slope over the positions of the groups. As in
-    marginal models, a common variance is added to the reported ones.
+    marginal models, one additional variance is added to the reported ones.
     """
 
     def loss(parameters: NDArray) -> float:
-        correlation, extra = expit(parameters[0]), np.exp(parameters[1])
+        correlation, deviation = parameters
         total = 0.0
         for study in studies:
-            scale = np.sqrt(study.variance + extra)
-            covariance = common(scale.size, correlation)
+            scale = np.sqrt(study.variance + deviation**2)
+            covariance = shared(scale.size, correlation)
             covariance *= np.outer(scale, scale)
             position = study.exposure[1:] - study.exposure[0]
             slope, variance = gls_slope(position, study.log_ratio, covariance)
@@ -92,10 +93,12 @@ def fit_common_correlation(studies: list[Study]) -> float:
             total += residual @ np.linalg.solve(covariance, residual)
         return total
 
-    fit = minimize(loss, [0, -5], method="Nelder-Mead")
-    if not fit.success:
-        raise RuntimeError("The common correlation was not found.")
-    return float(expit(fit.x[0]))
+    # The likelihood can have several maxima.
+    fits = [
+        minimize(loss, start, method="L-BFGS-B", bounds=[(0, 0.99), (0, 3)])
+        for start in product((0.05, 0.5, 0.95), (0.01, 0.1, 0.3))
+    ]
+    return float(min(fits, key=lambda fit: fit.fun).x[0])
 
 
 def slope_error(study: Study, correlation: NDArray) -> float:
@@ -112,46 +115,62 @@ def slope_error(study: Study, correlation: NDArray) -> float:
 def error_ratios(study: Study, matrices: dict[str, NDArray]) -> list[float]:
     """The standard error for every method, relative to the published one."""
     published = slope_error(study, matrices["Published"])
-    return [slope_error(study, matrices[name]) / published for name in STYLES]
+    return [
+        slope_error(study, matrices[name]) / published
+        if name in matrices
+        else np.nan
+        for name in STYLES
+    ]
 
 
 def print_errors(title: str, ratios: NDArray, papers: NDArray) -> None:
     print(f"\n{title}: {papers.size} data sets, {len(set(papers))} papers")
-    print("                 typical  over 10%  below 0.9  above 1.1    range")
+    print(f"{'':19}number  typical  over 10%  below 0.9  above 1.1    range")
     for method, ratio in zip(STYLES, ratios.T):
+        ratio = ratio[np.isfinite(ratio)]
+        if not ratio.size:
+            continue
         error = np.abs(ratio - 1)
         print(
-            f"{method:16}{np.median(error):8.1%}{np.mean(error > 0.1):9.0%}"
+            f"{method:19}{ratio.size:6d}"
+            f"{np.median(error):9.1%}{np.mean(error > 0.1):9.0%}"
             f"{np.sum(ratio < 0.9):10d}{np.sum(ratio > 1.1):11d}"
             f"{ratio.min():9.2f}-{ratio.max():.2f}"
         )
 
 
-def plot(
-    ratios: NDArray, averages: dict[str, list[float]], correlation: float
-) -> None:
+def plot(ratios: NDArray, averages: dict[str, NDArray]) -> None:
     figure, (left, right) = plt.subplots(
-        1, 2, figsize=(9, 3.4), layout="constrained", width_ratios=(1, 1.65)
+        1, 2, figsize=(9, 3.6), layout="constrained", width_ratios=(1, 1.65)
     )
     dashed = {"color": "#666666", "ls": "--", "lw": 1, "zorder": 1}
     left.plot([0, 1], [0, 1], **dashed)
-    left.axhline(correlation, color=STYLES["Common"][0], lw=2, label="Common")
-    for method in ("GL", "Hamling"):
+    for method in ("Shared correlation", "GL", "Hamling"):
         color, marker = STYLES[method]
         left.scatter(
             averages["Published"], averages[method], s=26, color=color,
-            marker=marker, lw=0, alpha=0.7, label=method,
+            marker=marker, lw=0, alpha=0.7, label=method, clip_on=False,
         )  # fmt: skip
     left.set(xlim=(0, 1), ylim=(0, 1), aspect="equal")
     left.set_xlabel("Published correlation (average over pairs)")
     left.set_ylabel("Estimated correlation")
-    left.legend(frameon=False, loc="upper left", handletextpad=0.2)
+    left.legend(
+        frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3,
+        handletextpad=0.1, columnspacing=0.8,
+    )  # fmt: skip
 
     right.axhline(1, **dashed)
     rng = np.random.default_rng(1)
-    shown = {name.replace("and ", "and\n"): name for name in list(STYLES)[:5]}
+    lines = {"Shared ": "Shared\n", "and ": "and\n"}
+    shown = {}
+    for name in list(STYLES)[:5]:
+        label = name
+        for words, broken in lines.items():
+            label = label.replace(words, broken)
+        shown[label] = name
     for place, (method, ratio) in enumerate(zip(shown.values(), ratios.T)):
         color, marker = STYLES[method]
+        ratio = ratio[np.isfinite(ratio)]
         spread = place + rng.uniform(-0.27, 0.27, ratio.size)
         right.scatter(
             spread, ratio, s=22, color=color, marker=marker, lw=0, alpha=0.7,
@@ -161,7 +180,7 @@ def plot(
         right.plot(
             [place - 0.36, place + 0.36], [middle] * 2, color="#191919", lw=2
         )
-    ticks = [0.8, 1, 1.25, 1.5, 2]
+    ticks = [0.3, 0.5, 0.8, 1, 1.25, 1.5, 2]
     right.set_yscale("log")
     right.set_yticks(ticks, [f"{tick:g}" for tick in ticks])
     right.minorticks_off()
@@ -229,11 +248,22 @@ def reconstruct() -> tuple[dict[str, Study], dict[str, dict]]:
         except NoSolutionError as error:
             print(f"{key} is left out: {error}")
     print(f"{len(studies)} of {len(collection)} data sets are compared")
-    correlation = fit_common_correlation(list(studies.values()))
-    print(f"Common correlation: {correlation:.2f}")
-    for matrix in matrices.values():
-        matrix["Common"] = common(len(matrix["GL"]), correlation)
+    # The data sets of a paper take the place of a meta-analysis.
+    papers = defaultdict(list)
+    for key in studies:
+        papers[key.split("-")[0]].append(key)
+    for keys in papers.values():
+        if len(keys) < 2:
+            continue
+        correlation = fit_shared_correlation([studies[key] for key in keys])
+        for key in keys:
+            size = studies[key].variance.size
+            matrices[key]["Shared correlation"] = shared(size, correlation)
     return studies, matrices
+
+
+def average_correlation(matrix: NDArray) -> float:
+    return float(matrix[np.triu_indices_from(matrix, 1)].mean())
 
 
 if __name__ == "__main__":
@@ -242,14 +272,13 @@ if __name__ == "__main__":
     # One row for each data set, and one column for each method.
     ratios = np.array([error_ratios(studies[k], matrices[k]) for k in studies])
     averages = {
-        method: [
-            matrix[method][np.triu_indices_from(matrix[method], 1)].mean()
+        method: np.array([
+            average_correlation(matrix[method]) if method in matrix else np.nan
             for matrix in matrices.values()
-        ]
-        for method in ("Published", "GL", "Hamling")
-    }
-    correlation = next(iter(matrices.values()))["Common"][0, 1]
-    plot(ratios, averages, correlation)
+        ])
+        for method in ("Published", "Shared correlation", "GL", "Hamling")
+    }  # fmt: skip
+    plot(ratios, averages)
 
     values = list(studies.values())
     papers = np.array([key.split("-")[0] for key in studies])
@@ -268,38 +297,48 @@ if __name__ == "__main__":
     for title, use in groups.items():
         print_errors(title, ratios[use], papers[use])
     errors = dict(zip(STYLES, np.abs(ratios - 1).T))
-    closer = np.sum(errors["Hamling"] < errors["GL"])
-    print(f"\nHamling is closer than GL in {closer} of {len(studies)}")
+    print()
+    for method in ("GL", "Hamling"):
+        for other in STYLES:
+            if other != method:
+                closer = np.sum(errors[method] < errors[other])
+                number = np.isfinite(errors[other]).sum()
+                print(
+                    f"{method} is closer than {other} in {closer} of {number}"
+                )
 
-    published = np.array(averages["Published"])
+    published = averages["Published"]
     print(f"Published correlations: {published.min():.2f}", end="")
     print(f" to {published.max():.2f}")
-    print("Typical and large errors with other common correlations")
-    choices = {}
-    for value in np.arange(0, 0.96, 0.01):
-        error = np.array([
-            slope_error(s, common(s.variance.size, value))
-            / slope_error(s, matrices[key]["Published"])
-            for key, s in studies.items()
-        ])  # fmt: skip
-        error = np.abs(error - 1)
-        choices[value] = np.median(error), np.mean(error > 0.1)
-    best = min(choices, key=choices.get)
-    for value in (best, 0.2, 0.4, 0.6):
-        value = min(choices, key=lambda choice: abs(choice - value))
-        typical, large = choices[value]
-        note = " (the best)" if value == best else ""
-        print(f"  {value:.2f}: {typical:.1%}, over 10% {large:.0%}{note}")
+    several = np.isfinite(averages["Shared correlation"])
+    correlation = averages["Shared correlation"][several]
+    print(
+        f"Shared correlations of {len(set(papers[several]))} papers: ", end=""
+    )
+    print(f"{correlation.min():.2f} to {correlation.max():.2f}")
+    known = []
+    for key, study, paper in zip(studies, values, papers):
+        if (papers == paper).sum() > 1:
+            matrix = shared(
+                study.variance.size, published[papers == paper].mean()
+            )
+            error = slope_error(study, matrix)
+            known.append(error / slope_error(study, matrices[key]["Published"]))
+    error = np.abs(np.array(known) - 1)
+    print(
+        "With the average published correlation of the paper instead: ", end=""
+    )
+    print(
+        f"typical {np.median(error):.1%}, over 10% {np.mean(error > 0.1):.0%}"
+    )
 
     # Hazard ratios compare rates, but often come with numbers of subjects.
     use = np.array([s.measure == "RR" and not s.rate for s in values])
-    rates = [s.as_rates() for s in values if s.measure == "RR" and not s.rate]
-    as_rates = []
-    for study in rates:
-        matrix = correlations(study)
-        matrix["Common"] = common(study.variance.size, correlation)
-        as_rates.append(error_ratios(study, matrix))
-    as_rates = np.array(as_rates)
+    as_rates = np.array([
+        error_ratios(study.as_rates(), correlations(study.as_rates()))
+        for study, selected in zip(values, use)
+        if selected
+    ])  # fmt: skip
     print_errors("RRs with numbers of subjects", ratios[use], papers[use])
     print_errors("The same as rate ratios", as_rates, papers[use])
     change = dict(zip(STYLES, np.abs(as_rates / ratios[use] - 1).max(axis=0)))
