@@ -1,4 +1,4 @@
-"""Tables 6 and 9 and Figure 5: simulated studies (Sections 3.4-3.5).
+"""Tables 6 and 9 and Figure 6: simulated studies (Sections 3.4-3.5).
 
 Each study simulates individuals, fits the covariate-adjusted logistic
 regression, and rebuilds the covariance matrix of its log odds ratios from
@@ -217,7 +217,7 @@ def single_studies(count: int, pool: ProcessPoolExecutor) -> None:
 
 
 def meta_analyses(count: int, pool: ProcessPoolExecutor) -> None:
-    """Print Table 9 and draw Figure 5."""
+    """Print Table 9 and draw Figure 6."""
     settings = [(size, h) for size in SIZES for h in HETEROGENEITY]
     results = {}
     for confounding, share in (("mild", 0.25), ("strong", 0.02)):
@@ -254,7 +254,7 @@ def meta_analyses(count: int, pool: ProcessPoolExecutor) -> None:
 
 
 def plot_meta_analyses(results: dict) -> None:
-    """Coverage and heterogeneity against the number of studies (Figure 5)."""
+    """Coverage and heterogeneity against the number of studies (Figure 6)."""
     styles = {
         "Oracle": ("#b4b4b4", "o", 6),
         "Hamling": ("#257de0", "o", 2),

@@ -26,6 +26,7 @@ jobs:
       run: |
         python scripts/correlation_figures.py
         python scripts/published_covariances.py
+        python scripts/reference_group_size.py
         python scripts/relative_risk_solutions.py
         python scripts/simulation.py --studies 200
 

@@ -169,7 +169,8 @@ def check_group_variances(studies: int = 100) -> None:
         )
 
 
-if __name__ == "__main__":
+def reconstruct() -> tuple[dict[str, Study], dict[str, dict]]:
+    """The data sets that can be compared, and their correlation matrices."""
     collection = read_studies()
     studies, matrices = {}, {}
     for key, study in collection.items():
@@ -181,6 +182,11 @@ if __name__ == "__main__":
         except NoSolutionError as error:
             print(f"{key} is left out: {error}")
     print(f"{len(studies)} of {len(collection)} data sets are compared")
+    return studies, matrices
+
+
+if __name__ == "__main__":
+    studies, matrices = reconstruct()
 
     # One row for each data set, and one column for each method.
     ratios = np.array([error_ratios(studies[k], matrices[k]) for k in studies])
