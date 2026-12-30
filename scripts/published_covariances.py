@@ -180,7 +180,7 @@ def plot(ratios: NDArray, averages: dict[str, NDArray]) -> None:
         right.plot(
             [place - 0.36, place + 0.36], [middle] * 2, color="#191919", lw=2
         )
-    ticks = [0.8, 1, 1.25, 1.5, 2]
+    ticks = [0.3, 0.5, 0.8, 1, 1.25, 1.5, 2]
     right.set_yscale("log")
     right.set_yticks(ticks, [f"{tick:g}" for tick in ticks])
     right.minorticks_off()
@@ -260,15 +260,12 @@ def reconstruct() -> tuple[dict[str, Study], dict[str, dict]]:
         except NoSolutionError as error:
             print(f"{key} is left out: {error}")
     print(f"{len(studies)} of {len(collection)} data sets are compared")
-    # The best case for a shared correlation: the average published correlation
-    # of the paper, which is not known in practice.
+    # One correlation for the data sets of each paper, estimated from them.
     for keys in by_paper(studies):
-        average = np.mean([
-            average_correlation(matrices[key]["Published"]) for key in keys
-        ])  # fmt: skip
+        correlation = fit_shared_correlation([studies[key] for key in keys])
         for key in keys:
             size = studies[key].variance.size
-            matrices[key]["Shared correlation"] = shared(size, average)
+            matrices[key]["Shared correlation"] = shared(size, correlation)
     return studies, matrices
 
 
@@ -316,20 +313,15 @@ if __name__ == "__main__":
     published = averages["Published"]
     print(f"Published correlations: {published.min():.2f}", end="")
     print(f" to {published.max():.2f}")
-    print(
-        "Shared correlation estimated from the data sets of each paper: ",
-        end="",
+    several = by_paper(studies)
+    numbers = [len(keys) for keys in several]
+    estimates = np.array(
+        [matrices[keys[0]]["Shared correlation"][0, 1] for keys in several]
     )
-    estimated = []
-    for keys in by_paper(studies):
-        correlation = fit_shared_correlation([studies[key] for key in keys])
-        for key in keys:
-            matrix = shared(studies[key].variance.size, correlation)
-            error = slope_error(studies[key], matrix)
-            correct = slope_error(studies[key], matrices[key]["Published"])
-            estimated.append(abs(error / correct - 1))
-    print(f"typical {np.median(estimated):.1%}, ", end="")
-    print(f"over 10% {np.mean(np.array(estimated) > 0.1):.0%}")
+    print(f"Shared correlations of {len(numbers)} papers, each with ", end="")
+    print(f"{min(numbers)} to {max(numbers)} data sets: ", end="")
+    print(f"{estimates.min():.2f} to {estimates.max():.2f}, ", end="")
+    print(f"zero in {np.sum(estimates < 0.005)}")
 
     # Hazard ratios compare rates, but often come with numbers of subjects.
     use = np.array([s.measure == "RR" and not s.rate for s in values])
