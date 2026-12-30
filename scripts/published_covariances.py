@@ -17,7 +17,7 @@ import numpy as np
 from numpy.typing import NDArray
 from plotting import save
 from scipy.optimize import minimize
-from simulation import CONFOUNDING, LEVELS, SHARES, Design, simulate_groups
+from simulation import CASES, LEVELS, REFERENCES, Design, simulate_groups
 from studies import Study, read_studies
 
 from correlation_correction import (
@@ -219,20 +219,19 @@ def check_group_variances(studies: int = 100) -> None:
     print("\nStandard error of the slope with one variance for each group,")
     print("relative to the exact covariance matrix, in simulated studies")
     rng = np.random.default_rng(1)
-    for confounding, share in product(CONFOUNDING, SHARES):
-        design, ratios = Design(confounding, share), []
-        for _ in range(studies):
-            _, _, log_ratio, exact = simulate_groups(design, rng)
+    medians = []
+    for share, cases in product(REFERENCES, CASES):
+        ratios = []
+        groups = simulate_groups(Design(share, cases), studies, rng)
+        for _, _, log_ratio, exact in zip(*groups):
             reference, *others = group_variances(exact)
             approximate = reference + np.diag(others)
             _, numerator = gls_slope(LEVELS[1:], log_ratio, approximate)
             _, denominator = gls_slope(LEVELS[1:], log_ratio, exact)
             ratios.append((numerator / denominator) ** 0.5)
-        low, middle, high = np.quantile(ratios, [0.05, 0.5, 0.95])
-        print(
-            f"{confounding:7}{share:4.0%} in the reference group: "
-            f"{middle:.2f} (5%-95%: {low:.2f}-{high:.2f})"
-        )
+        medians.append(np.median(ratios))
+    print(f"Median, lowest and highest of {len(medians)} settings: ", end="")
+    print(f"{min(medians):.4f} to {max(medians):.4f}")
 
 
 def average_correlation(matrix: NDArray) -> float:

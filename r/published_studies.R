@@ -170,7 +170,7 @@ print(t(sapply(groups, function(group) {
   )
 })))
 
-cat("\nTable 9. Data sets with a solution for which dosresmeta fails\n")
+cat("\nTable 7. Data sets with a solution for which dosresmeta fails\n")
 failures <- function(failed, counts, covariance) {
   do.call(rbind, lapply(which(failed), function(i) {
     d <- studies[[i]]
@@ -301,7 +301,7 @@ cat("", round(100 * sapply(c(0.02, 0.05, 0.1), function(x) {
   mean(abs(error_ratio - 1) <= x, na.rm = TRUE)
 })), "percent of", sum(!is.na(error_ratio)), "\n")
 
-# The setting in which the simulations of Section 3.4 separate the methods.
+# Small reference groups and strong adjustment.
 adjustment <- get_each(function(d, fit) {
   crude <- log(d$cases) - log(if (d$type[1] == "cc") d$n - d$cases else d$n)
   max(abs(d$logrr - (crude - crude[1])))

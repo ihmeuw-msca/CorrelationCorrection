@@ -78,17 +78,15 @@ The paper uses 1118 published data sets: 181 from the package `dosresmeta`, and 
 
 ```
 pip install -e ".[paper]"
-Rscript r/published_studies.R              # Tables 2-4 and 9
+Rscript r/published_studies.R              # Tables 2-4 and 7
 python scripts/correlation_figures.py      # Figures 1-2
 python scripts/published_covariances.py    # Figure 3
 python scripts/relative_risk_solutions.py  # Figure 4, Table 5
-python scripts/reference_group_size.py     # Figure 5
-python scripts/simulation.py               # Tables 6 and 8, Figure 6
-Rscript r/simulated_studies.R              # Table 6, last rows
-Rscript r/noisy_inputs.R                   # Table 7
+python scripts/simulation.py               # Figure 5
+Rscript r/noisy_inputs.R                   # Table 6
 ```
 
-The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on eight cores; add `--studies 4000` for a quick, less precise version. The other scripts take about two minutes together.
+The R scripts need the packages `reticulate` and `dosresmeta`. Run the scripts in this order, because some use the output of others. Tables are printed, and figures are saved in `scripts/output`. The simulation uses all processors and takes about three minutes on twelve cores; add `--studies 2000` for a quick, less precise version. The other scripts take about two minutes together.
 
 ## Development
 
