@@ -1,6 +1,6 @@
 # Published data sets
 
-The folder has two collections. In the first, the covariances of the estimates are known. The second comes from a targeted search for data that are hard for the original algorithms.
+The folder has 937 published data sets from 269 open-access papers. The paper uses them together with the 181 data sets in the package `dosresmeta`. They come from two searches: one for data with known covariances, and one for small reference groups and common outcomes, where numerical failures are most likely.
 
 ## Data sets with known covariances
 

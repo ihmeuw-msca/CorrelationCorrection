@@ -72,13 +72,13 @@ covariance_matrix(fit, c(0.0542, 0.0563, 0.0563))
 
 ## Published data sets
 
-The folder [`data`](data) has 196 published data sets from 40 papers for which the covariances are known, because the paper also gives the reference group a confidence interval. It also lists their sources. The scripts use them together with the 181 data sets in the package `dosresmeta`. A second file has 741 data sets from 229 papers with small reference groups or common outcomes, where the original algorithms fail more often.
+The paper uses 1118 published data sets: 181 from the package `dosresmeta`, and 937 from 269 open-access papers, which are in the folder [`data`](data) with their sources. For 196 of the 937, the covariances are known, because the paper also gives the reference group a confidence interval. The other 741 come from a search for small reference groups and common outcomes, where numerical failures are most likely.
 
 ## Results in the paper
 
 ```
 pip install -e ".[paper]"
-Rscript r/published_studies.R              # Tables 2-4, targeted search
+Rscript r/published_studies.R              # Tables 2-4 and 10
 python scripts/correlation_figures.py      # Figures 1-2
 python scripts/published_covariances.py    # Figure 3
 python scripts/relative_risk_solutions.py  # Figure 4, Table 5

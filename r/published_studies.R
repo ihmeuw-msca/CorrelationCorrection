@@ -89,7 +89,8 @@ for (d in list(breast_cancer, colorectal_cancer)) {
 
 collections <- list(
   "dosresmeta" = published_studies(),
-  "Published covariance" = read_studies()
+  "Published covariance" = read_studies(),
+  "Targeted search" = read_studies("data/targeted_search.csv")
 )
 studies <- unlist(unname(collections), recursive = FALSE)
 collection <- factor(
@@ -103,17 +104,19 @@ cat("\nData sets by type\n")
 print(addmargins(table(collection, type)))
 
 # The new solvers.
-solved <- get_each(function(d, fit) {
-  !is.null(fit$solved_gl) && !is.null(fit$solved_hamling)
-})
-cat("\nSolved by the new solvers:", sum(solved), "of", length(studies), "\n")
-cat("No valid table exists:", names(studies)[!solved], "\n")
-cat("Largest number of Hamling solutions:")
-cat("", max(get_each(function(d, fit) fit$solutions)), "\n")
-d <- studies[[which(!solved)]]
-fit <- fits[[which(!solved)]]
+gl_solved <- get_each(function(d, fit) !is.null(fit$solved_gl))
+hamling_solved <- get_each(function(d, fit) !is.null(fit$solved_hamling))
+solved <- gl_solved & hamling_solved
+solutions <- get_each(function(d, fit) fit$solutions)
+cat("\nSolved by the new solvers: GL", sum(gl_solved), "Hamling")
+cat("", sum(hamling_solved), "of", length(studies), "\n")
+cat("No GL solution:", names(studies)[!gl_solved], "\n")
+cat("No Hamling solution:", names(studies)[!hamling_solved], "\n")
+cat("Several Hamling solutions:", names(studies)[solutions > 1], "\n")
+d <- studies[["PMC2948649-2"]]
+fit <- fits[["PMC2948649-2"]]
 risk <- fit$gl[, 1] / d$n
-cat("What dosresmeta returns for it, without a warning\n")
+cat("What dosresmeta returns for PMC2948649-2, without a warning\n")
 print(data.frame(
   ratio = exp(d$logrr), subjects = d$n, gl_cases = fit$gl[, 1],
   gl_ratio = risk / risk[1], hamling_cases = fit$hamling[, 1],
@@ -134,12 +137,42 @@ gl_fails <- get_each(function(d, fit) fails(fit$gl, fit$gl_covariance))
 hamling_fails <- get_each(function(d, fit) {
   fails(fit$hamling, fit$hamling_covariance)
 })
-cat("Starting value of dosresmeta has a negative denominator:")
-cat("", sum(get_each(function(d, fit) fit$bad_start)), "data sets\n")
+bad_start <- get_each(function(d, fit) fit$bad_start)
+# Where Hamling fails.
+share <- get_each(function(d, fit) d$n[1] / sum(d$n))
+risk <- get_each(function(d, fit) {
+  if (d$type[1] == "ci") max(d$cases / d$n) else NA
+})
+start <- bad_start & hamling_solved
+cat("Starting value of dosresmeta has a negative denominator:", sum(start))
+cat(" data sets with a solution,", sum(start & risk >= 0.3, na.rm = TRUE))
+cat(" of them with a risk of at least 30% in some group. The search fails for")
+cat("", sum(start & hamling_fails), "\n")
+# For risks, dosresmeta leaves out the reciprocals of the group sizes.
+complete <- get_each(function(d, fit) {
+  min(d$v[-1]) - 1 / d$cases[1] + 1 / d$n[1] > 0
+})
+use <- start & hamling_fails & type == "ci"
+cat("With the complete equations for risks, it would be valid for")
+cat("", sum(use & complete), "of the", sum(use), "failures with risks\n")
+groups <- list(
+  All = TRUE, "Reference group under 10%" = share < 0.1,
+  "Reference group under 5%" = share < 0.05,
+  "Risk of at least 30%" = risk >= 0.3, "Risk of at least 50%" = risk >= 0.5,
+  "Neither" = share >= 0.1 & (is.na(risk) | risk < 0.3)
+)
+cat("\nTable 3. Hamling failures of dosresmeta among data sets with a solution\n")
+print(t(sapply(groups, function(group) {
+  use <- which(group & hamling_solved)
+  c(
+    data_sets = length(use), failures = sum(hamling_fails[use]),
+    valid_start = sum(hamling_fails[use] & !bad_start[use])
+  )
+})))
 
-cat("\nTable 3. Data sets with a valid table for which dosresmeta fails\n")
+cat("\nTable 10. Data sets with a solution for which dosresmeta fails\n")
 failures <- function(failed, counts, covariance) {
-  do.call(rbind, lapply(which(failed & solved), function(i) {
+  do.call(rbind, lapply(which(failed), function(i) {
     d <- studies[[i]]
     fit <- fits[[i]]
     # Published covariances with a very short interval are too rounded to use.
@@ -147,31 +180,37 @@ failures <- function(failed, counts, covariance) {
     usable <- !is.null(d$shared) && !is.na(d$shared[1]) &&
       2 * qnorm(0.975) * sqrt(d$shared[1]) >= 0.1
     published <- if (usable) d$shared[1] + diag(d$v[-1] - d$shared[1], k)
-    top <- function(x) if (is.null(x)) NA else largest(x)
+    # The correlation that is largest in absolute value. It is undefined if an
+    # implied variance is negative.
+    top <- function(x) {
+      if (is.null(x)) return(NA)
+      x <- x[upper.tri(x)]
+      x[order(-abs(x))][1]
+    }
     correlation <- function(x) if (!is.null(x)) to_correlation(x)
+    original <- correlation(fit[[covariance]])
     data.frame(
-      study = paste(d$study[1], d$author[1]),
+      study = paste(d$study[1], d$author[1]), type = d$type[1],
+      reference_percent = 100 * share[i], highest_risk = 100 * risk[i],
       smallest_count = if (is.null(fit[[counts]])) NA else min(fit[[counts]]),
-      dosresmeta = top(correlation(fit[[covariance]])),
-      new_hamling = largest(fit$solved_hamling$correlation),
-      new_gl = largest(fit$solved_gl$correlation),
-      published = top(correlation(published)),
-      smallest_eigenvalue = if (is.null(fit[[covariance]])) {
-        NA
-      } else {
-        min(eigen(fit[[covariance]])$values)
-      }
+      dosresmeta = if (anyNA(original)) NA else top(original),
+      new_hamling = top(fit$solved_hamling$correlation),
+      new_gl = top(fit$solved_gl$correlation),
+      published = top(correlation(published)), valid_start = !bad_start[i],
+      definite = !is.null(fit[[covariance]]) &&
+        all(is.finite(fit[[covariance]])) &&
+        min(eigen(fit[[covariance]])$values) > 0
     )
   }))
 }
 cat("Hamling\n")
 print(
-  failures(hamling_fails, "hamling", "hamling_covariance"),
+  failures(hamling_fails & hamling_solved, "hamling", "hamling_covariance"),
   digits = 3, row.names = FALSE
 )
 cat("GL (NA: error)\n")
 print(
-  failures(gl_fails, "gl", "gl_covariance"),
+  failures(gl_fails & gl_solved, "gl", "gl_covariance"),
   digits = 3, row.names = FALSE
 )
 
@@ -220,8 +259,13 @@ differences <- data.frame(
 cat("\nLargest differences where both succeed: relative for cases, absolute for")
 cat(" correlations\n")
 print(aggregate(differences, list(type = type), max, na.rm = TRUE), digits = 2)
-far <- pmax(differences$gl_correlation, differences$hamling_correlation) > 0.1
-cat("Correlations differ by more than 0.1:", names(studies)[which(far)], "\n")
+far <- pmax(
+  differences$gl_correlation, differences$hamling_correlation, na.rm = TRUE
+) > 0.1
+cat("Correlations differ by more than 0.1:", sum(far, na.rm = TRUE), "data sets")
+cat(" of type", unique(type[which(far)]), "\n")
+cat("  with a risk of at least 30% in some group:", sum(risk[which(far)] >= 0.3))
+cat("\n")
 
 # How much the choice between GL and Hamling matters, with the new solvers.
 # Slopes use the groups whose exposure is known.
@@ -258,7 +302,6 @@ cat("", round(100 * sapply(c(0.02, 0.05, 0.1), function(x) {
 })), "percent of", sum(!is.na(error_ratio)), "\n")
 
 # The setting in which the simulations of Section 3.4 separate the methods.
-share <- get_each(function(d, fit) d$n[1] / sum(d$n))
 adjustment <- get_each(function(d, fit) {
   crude <- log(d$cases) - log(if (d$type[1] == "cc") d$n - d$cases else d$n)
   max(abs(d$logrr - (crude - crude[1])))
@@ -303,49 +346,7 @@ for (name in c("oc_breast", "coffee_cvd", "coffee_cancer")) {
   print(signif(pool(studies[use], fits[use]), 3))
 }
 
-# A harder test ------------------------------------------------------------
-
-# Data sets from a search for small reference groups and common outcomes, where
-# failures are more likely. data/README.md describes the search.
-hard <- read_studies("data/targeted_search.csv")
-hard_fits <- lapply(hard, compare)
-get_hard <- function(f) unname(mapply(f, hard, hard_fits))
-solutions <- get_hard(function(d, fit) fit$solutions)
-hard_fails <- data.frame(
-  gl = get_hard(function(d, fit) fails(fit$gl, fit$gl_covariance)),
-  hamling = get_hard(function(d, fit) {
-    fails(fit$hamling, fit$hamling_covariance)
-  })
-)
-share <- get_hard(function(d, fit) d$n[1] / sum(d$n))
-risk <- get_hard(function(d, fit) {
-  if (d$type[1] == "ci") max(d$cases / d$n) else 0
-})
-paper <- get_hard(function(d, fit) d$author[1])
-cat("\nTargeted search:", length(hard), "data sets from")
-cat("", length(unique(paper)), "papers\n")
-cat("New GL and Hamling solvers find a valid table:")
-cat("", sum(get_hard(function(d, fit) !is.null(fit$solved_gl))), "and")
-cat("", sum(solutions > 0), "\n")
-cat("No Hamling solution:", names(hard)[solutions == 0], "\n")
-cat("Several Hamling solutions:", names(hard)[solutions > 1], "\n")
-groups <- list(
-  All = TRUE, "Reference group under 10%" = share < 0.1,
-  "Reference group under 5%" = share < 0.05,
-  "Risk of at least 30%" = risk >= 0.3, "Risk of at least 50%" = risk >= 0.5
-)
-cat("Failures of dosresmeta among the data sets with a valid table\n")
-print(t(sapply(groups, function(group) {
-  use <- group & solutions > 0
-  c(
-    data_sets = sum(use), gl = sum(hard_fails$gl[use]),
-    hamling = sum(hard_fails$hamling[use]),
-    hamling_papers = length(unique(paper[use & hard_fails$hamling]))
-  )
-})))
-smallest <- get_hard(function(d, fit) min(fit$hamling))
-cat("Hamling failures with a negative count:")
-cat("", sum(smallest[hard_fails$hamling & solutions > 0] < 0), "\n")
+# Correlations from adjusted prevalences ------------------------------------
 
 # One of the papers with a failure also gives the adjusted prevalence in every
 # group, with an interval on the logit scale. If these are independent, the
@@ -357,12 +358,12 @@ lower <- c(0.614, 0.634, 0.613, 0.479)
 upper <- c(0.783, 0.750, 0.735, 0.731)
 group_variance <- (1 - prevalence)^2 *
   ((qlogis(upper) - qlogis(lower)) / (2 * qnorm(0.975)))^2
-v <- hard[[name]]$v[-1]
+v <- studies[[name]]$v[-1]
 cat("\nCorrelations for", name, "\n")
 cat("Reported variances, relative to the sums of the group variances:")
 cat("", round(v / (group_variance[-1] + group_variance[1]), 2), "\n")
 pairs <- function(correlation) correlation[upper.tri(correlation)]
-fit <- hard_fits[[name]]
+fit <- fits[[name]]
 print(rbind(
   "From the prevalences" = pairs(
     to_correlation(group_variance[1] + diag(v - group_variance[1]))
